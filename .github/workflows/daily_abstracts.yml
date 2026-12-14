@@ -26,6 +26,7 @@ jobs:
         env:
           SITE_URL: https://donghunkim205.github.io/spine-daily/
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
       - name: Commit site
