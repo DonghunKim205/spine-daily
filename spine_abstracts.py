@@ -5,24 +5,22 @@ spine_abstracts.py — 척추 논문 오늘의 초록 10편
 매일 한 번 실행하면:
   1) 이번 달 호(출판일 기준) 척추 논문 중 10편을 무작위로 골라
   2) docs/ 폴더에 웹페이지를 만들고 (GitHub Pages가 이 폴더를 그대로 공개)
-  3) SMTP_PASSWORD가 설정돼 있으면 메일로도 보냅니다.
+  3) 휴대폰 홈 화면에 설치할 수 있는 웹 앱(PWA)으로 보여줍니다.
 
 - 한 번 올린 논문은 다시 고르지 않습니다 (docs/data/*.json 이 곧 기록).
 - 같은 날 두 번 실행해도 새로 뽑지 않습니다 (--force 로 다시 뽑기).
 - 표준 라이브러리만 사용 (pip 설치 필요 없음).
-- 메일 주소·비밀번호는 파일에 적지 말고 환경변수(GitHub Secrets)로 넣으세요.
 
   미리보기만:  python spine_abstracts.py --dry-run
   실제 실행:   python spine_abstracts.py
 """
 import argparse
+import base64
 import calendar
 import json
 import os
 import random
 import re
-import smtplib
-import ssl
 import sys
 import time
 import urllib.error
@@ -30,7 +28,6 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
-from email.message import EmailMessage
 from html import escape, unescape
 from pathlib import Path
 
@@ -118,15 +115,10 @@ NOT_SPINE_TITLE = ["spinal anesthesia", "spinal anaesthesia", "spinal muscular a
 EXCLUDE_TYPES = ["Comment", "Editorial", "Letter", "Published Erratum",
                  "Retracted Publication", "Retraction of Publication"]
 
-# 아래 값은 모두 환경변수(GitHub Secrets)로 넣습니다. 비워두면 기본값 사용.
-DEFAULTS = {
-    "SMTP_HOST": "smtp.gmail.com",
-    "SMTP_PORT": "465",
-}
-# EMAIL_TO, EMAIL_FROM, SMTP_USER, SMTP_PASSWORD : 메일(선택). SMTP_PASSWORD 없으면 메일 생략
-# SITE_URL       : 예) https://spine-daily.netlify.app  (메일 속 링크용)
-# CONTACT_EMAIL  : Crossref/OpenAlex/NCBI에 알려줄 연락처(선택, 있으면 더 안정적)
-# NCBI_API_KEY   : 선택
+# 선택 환경변수(GitHub Secrets): CONTACT_EMAIL(API 예절용 연락처), NCBI_API_KEY
+#   NTFY_TOPIC : 있으면 매일 새 10편이 올라갈 때 ntfy 앱으로 휴대폰 알림을 보냄
+#   SITE_URL   : 알림을 눌렀을 때 열 주소
+DEFAULTS = {}
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"   # GitHub Pages가 이 폴더를 공개
@@ -408,120 +400,233 @@ def pick(n, history):
     return chosen, months
 
 
+MANIFEST = {
+    "name": "Spine Daily 10", "short_name": "Spine 10", "lang": "ko",
+    "start_url": "./", "scope": "./", "display": "standalone",
+    "background_color": "#0a1a33", "theme_color": "#0a1a33",
+    "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+}
+# 네트워크 우선, 오프라인이면 마지막으로 본 페이지를 보여줌
+SW_JS = """const C='spine-daily-v2';
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r})
+.catch(()=>caches.match(e.request)))});
+"""
+ICONS = {
+    "icon-512.png": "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",
+    "icon-192.png": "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",
+    "icon-180.png": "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",
+}
+
+
+def write_app_files():
+    (SITE / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1))
+    (SITE / "sw.js").write_text(SW_JS)
+    for name, b64 in ICONS.items():
+        (SITE / name).write_bytes(base64.b64decode(b64))
+
+
 # ============================================================
-# 웹사이트
+# 웹 앱 화면
 # ============================================================
+ACCENTS = ["#3b82f6", "#14b8a6", "#8b5cf6", "#f59e0b", "#ef4444",
+           "#06b6d4", "#22c55e", "#ec4899", "#6366f1", "#f97316"]
+
 CSS = """
-:root{--fg:#1d2433;--muted:#6b7280;--line:#e5e7eb;--accent:#1f5fa8;--bg:#fafaf8;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--fg:#e6e6e6;--muted:#9aa0a6;--line:#2e3440;--accent:#7fb0ff;--bg:#16181d;--card:#1e2128}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
-font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif}
-.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{font-size:24px;margin:0}h1 a{color:inherit;text-decoration:none}
-.date{color:var(--muted);margin:4px 0 14px}
-nav a,.nav a{color:var(--accent);text-decoration:none;font-size:15px}
-.nav{display:flex;justify-content:space-between;margin:18px 0}
-.tools{text-align:right;margin-bottom:6px}.tools button{background:none;border:1px solid var(--line);
-color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
-summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-.no{font-size:12px;color:var(--muted)}.t{font-weight:600;font-size:17px;line-height:1.4;margin:2px 0 4px}
-.meta{font-size:13px;color:var(--muted)}.meta i{color:var(--fg)}
-.abs{font-size:15px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.abs p{margin:6px 0}.link{font-size:14px;margin-top:8px}.link a{color:var(--accent)}
-.month{margin-top:22px}.month h2{font-size:17px;margin:0 0 6px}
-.month a{display:inline-block;margin:3px 10px 3px 0;color:var(--accent);text-decoration:none}
-footer{margin-top:40px;color:var(--muted);font-size:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#0f172a;
+font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:
+ radial-gradient(900px 520px at 8% -8%,rgba(59,130,246,.55),transparent 60%),
+ radial-gradient(800px 480px at 105% 5%,rgba(20,184,166,.45),transparent 60%),
+ radial-gradient(900px 700px at 50% 115%,rgba(139,92,246,.40),transparent 60%),
+ linear-gradient(160deg,#0a1a33 0%,#11305a 55%,#0b2547 100%);
+background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.wrap{position:relative;max-width:1480px;margin:0 auto;padding:34px 22px 50px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;color:#fff;margin-bottom:26px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;font-weight:600}
+h1{margin:4px 0 2px;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h1 a{color:inherit;text-decoration:none}
+.sub{color:#cbd5e1;font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;
+color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s}
+.pill:hover{background:rgba(255,255,255,.20)}
+.pill.off{opacity:.35;pointer-events:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:28px}.wrap{padding:24px 14px 40px}.card{min-height:0}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:260px;
+padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.94);position:relative;overflow:hidden;
+box-shadow:0 10px 30px rgba(2,8,23,.28);transition:transform .18s ease,box-shadow .18s ease}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 40px rgba(2,8,23,.38)}
+.card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{font-size:26px;font-weight:800;color:var(--c);letter-spacing:-.03em;line-height:1}
+.jr{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;color:var(--c);
+background:color-mix(in srgb,var(--c) 12%,transparent);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl{font-size:15.5px;font-weight:700;line-height:1.4;color:#0f172a;
+display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.au{margin-top:auto;font-size:12.5px;color:#64748b}
+.more{font-size:13px;font-weight:600;color:var(--c)}
+footer{margin-top:34px;color:#94a3b8;font-size:12px;text-align:center;line-height:1.7}
+/* 팝업 */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;
+background:rgba(2,8,23,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.panel{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;
+padding:26px 28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel:before{content:"";position:sticky;display:block;top:-26px;margin:-26px -28px 18px;height:6px;background:var(--c)}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
+.p-top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.p-ttl{font-size:21px;line-height:1.35;font-weight:800;margin:0 40px 6px 0;color:#0f172a}
+.p-meta{color:#64748b;font-size:13.5px;margin-bottom:14px}
+.p-abs p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#1e293b}
+.p-abs b{color:var(--c)}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
+.btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:14px;font-weight:600}
+.btn.go{background:var(--c);color:#fff;text-decoration:none}
+@media(max-width:560px){.ov{padding:0;align-items:flex-end}.panel{max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+.panel:before{top:-22px;margin:-22px -18px 16px}.p-ttl{font-size:19px}}
+/* 지난 날짜 */
+.months{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.month{background:rgba(255,255,255,.94);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.month h2{margin:0 0 10px;font-size:18px}
+.month a{display:inline-block;margin:0 6px 8px 0;padding:6px 11px;border-radius:10px;background:#eff6ff;color:#1d4ed8;
+text-decoration:none;font-size:14px;font-weight:600}
+@media(prefers-color-scheme:dark){
+.card,.month{background:rgba(15,23,42,.88);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ttl,.month h2{color:#e2e8f0}.au{color:#94a3b8}.month a{background:#1e293b;color:#93c5fd}
+.panel{background:#0f172a}.p-ttl{color:#f1f5f9}.p-abs p{color:#cbd5e1}.p-meta{color:#94a3b8}
+.btn,.x{background:#1e293b;color:#cbd5e1}.p-foot{border-color:#1e293b}}
 """
 
+JS = """
+const D=JSON.parse(document.getElementById('data').textContent),A=%s;
+const ov=document.getElementById('ov'),pn=ov.querySelector('.panel');let cur=-1;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(i){cur=(i+D.length)%%D.length;const a=D[cur];pn.style.setProperty('--c',A[cur%%A.length]);
+pn.querySelector('.num').textContent=String(cur+1).padStart(2,'0');
+pn.querySelector('.jr').textContent=a.journal;pn.querySelector('.p-ttl').textContent=a.title;
+pn.querySelector('.p-meta').textContent=[a.year,a.authors].filter(Boolean).join(' · ');
+pn.querySelector('.p-abs').innerHTML=a.abstract.map(([l,t])=>'<p>'+(l?'<b>'+esc(l)+'.</b> ':'')+esc(t)+'</p>').join('');
+pn.querySelector('.go').href=a.url;ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0}
+function hide(){ov.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach((c,i)=>c.addEventListener('click',()=>show(i)));
+ov.addEventListener('click',e=>{if(e.target===ov)hide()});
+ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+"""
 
-def page(title, body, rel=""):
+MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" aria-label="닫기">×</button>
+<div class="p-top"><span class="num"></span><span class="jr"></span></div>
+<h2 class="p-ttl"></h2><div class="p-meta"></div><div class="p-abs"></div>
+<div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
+<a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div>"""
+
+
+def kdate(d):
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.year}년 {dt.month}월 {dt.day}일 {'월화수목금토일'[dt.weekday()]}요일"
+
+
+def page(title, header_html, body, rel="", script=""):
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><style>{CSS}</style></head><body><div class="wrap">
-<header><h1><a href="{rel}index.html">{escape(SITE_TITLE)}</a></h1>
-<nav><a href="{rel}archive.html">지난 날짜 보기</a></nav></header>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{escape(title)}</title>
+<link rel="manifest" href="{rel}manifest.webmanifest"><meta name="theme-color" content="#0a1a33">
+<link rel="icon" href="{rel}icon-192.png"><link rel="apple-touch-icon" href="{rel}icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spine 10">
+<style>{CSS}</style></head><body><div class="wrap">
+<header>{header_html}</header>
 {body}
-<footer>매일 아침 7시(KST) 척추 관련 저널의 이번 달 호에서 무작위로 {N_ARTICLES}편을 고릅니다.
-한 번 실린 논문은 다시 실리지 않습니다. 초록 출처: PubMed · Crossref · OpenAlex.
-저작권은 각 저자와 출판사에 있으며, 전문은 원문 링크에서 확인하세요.</footer>
-</div><script>function toggleAll(o){{document.querySelectorAll('details').forEach(d=>d.open=o)}}</script>
+</div>{script}
+<script>if('serviceWorker' in navigator){{navigator.serviceWorker.register('{rel}sw.js').catch(()=>{{}})}}</script>
 </body></html>"""
 
 
-def day_body(d, arts, prev_d, next_d, rel):
+def day_page(d, arts, prev_d, next_d, rel):
     cards = []
-    for i, a in enumerate(arts, 1):
-        abs_html = "".join(f"<p><b>{escape(l)}.</b> {escape(t)}</p>" if l else f"<p>{escape(t)}</p>"
-                           for l, t in a["abstract"])
-        cards.append(f"""<details><summary><div class="no">{i} / {len(arts)}</div>
-<div class="t">{escape(a['title'])}</div>
-<div class="meta"><i>{escape(a['journal'])}</i> {escape(a['year'])} · {escape(a['authors'])}</div></summary>
-<div class="abs">{abs_html}</div>
-<div class="link"><a href="{escape(a['url'])}" target="_blank" rel="noopener">원문 보기 →</a></div></details>""")
-    nav = ('<div class="nav"><span>'
-           + (f'<a href="{rel}days/{prev_d}.html">← {prev_d}</a>' if prev_d else "")
-           + "</span><span>"
-           + (f'<a href="{rel}days/{next_d}.html">{next_d} →</a>' if next_d else "")
-           + "</span></div>")
-    wd = "월화수목금토일"[datetime.strptime(d, "%Y-%m-%d").weekday()]
-    return (f'<p class="date">{d} ({wd}) · 제목을 누르면 초록이 펼쳐집니다</p>'
-            '<div class="tools"><button onclick="toggleAll(true)">모두 펼치기</button> '
-            '<button onclick="toggleAll(false)">모두 접기</button></div>'
-            + "".join(cards) + nav)
+    for i, a in enumerate(arts):
+        c = ACCENTS[i % len(ACCENTS)]
+        cards.append(f"""<button class="card" style="--c:{c}">
+<div class="top"><span class="num">{i + 1:02d}</span><span class="jr">{escape(a['journal'])}</span></div>
+<div class="ttl">{escape(a['title'])}</div>
+<div class="au">{escape(a['year'])} · {escape(a['authors'])}</div>
+<div class="more">초록 보기 →</div></button>""")
+    def pill(day, label):
+        return (f'<a class="pill" href="{rel}days/{day}.html">{label}</a>' if day
+                else f'<span class="pill off">{label}</span>')
+    header = f"""<div><h1><a href="{rel}index.html">{escape(SITE_TITLE)}</a></h1><div class="sub">{kdate(d)}</div></div>
+<div class="pills">{pill(prev_d, '← 전날')}{pill(next_d, '다음날 →')}
+<a class="pill" href="{rel}archive.html">Archive</a></div>"""
+    data = json.dumps([{k: a[k] for k in ("title", "journal", "year", "authors", "abstract", "url")}
+                       for a in arts], ensure_ascii=False).replace("</", "<\\/")
+    script = (f'<script id="data" type="application/json">{data}</script>'
+              f"<script>{JS % json.dumps(ACCENTS)}</script>")
+    return page(f"{SITE_TITLE} · {d}", header, f'<div class="grid">{"".join(cards)}</div>{MODAL}', rel, script)
 
 
 def build_site():
+    write_app_files()
     days = sorted(f.stem for f in (SITE / "data").glob("*.json"))
     (SITE / "days").mkdir(parents=True, exist_ok=True)
     for i, d in enumerate(days):
         arts = json.loads((SITE / "data" / f"{d}.json").read_text())["articles"]
         prev_d = days[i - 1] if i > 0 else None
         next_d = days[i + 1] if i + 1 < len(days) else None
-        (SITE / "days" / f"{d}.html").write_text(
-            page(f"{SITE_TITLE} · {d}", day_body(d, arts, prev_d, next_d, "../"), "../"))
+        (SITE / "days" / f"{d}.html").write_text(day_page(d, arts, prev_d, next_d, "../"))
         if next_d is None:
-            (SITE / "index.html").write_text(page(SITE_TITLE, day_body(d, arts, prev_d, None, "")))
+            (SITE / "index.html").write_text(day_page(d, arts, prev_d, None, ""))
     by_month = {}
     for d in reversed(days):
         by_month.setdefault(d[:7], []).append(d)
-    body = "".join(f'<div class="month"><h2>{mo}</h2>'
-                   + "".join(f'<a href="days/{d}.html">{int(d[8:])}일</a>' for d in ds) + "</div>"
-                   for mo, ds in by_month.items())
-    (SITE / "archive.html").write_text(page(f"{SITE_TITLE} · 지난 날짜", body or "<p>아직 없음</p>"))
+    body = '<div class="months">' + "".join(
+        f'<div class="month"><h2>{int(mo[:4])}년 {int(mo[5:])}월</h2>'
+        + "".join(f'<a href="days/{d}.html">{int(d[8:])}일</a>' for d in ds) + "</div>"
+        for mo, ds in by_month.items()) + "</div>"
+    header = f"""<div><h1><a href="index.html">{escape(SITE_TITLE)}</a></h1><div class="sub">Archive</div></div>
+<div class="pills"><a class="pill" href="index.html">Today →</a></div>"""
+    (SITE / "archive.html").write_text(page(f"{SITE_TITLE} · 지난 날짜", header, body))
 
 
 # ============================================================
-# 메일 (선택)
+# 휴대폰 알림 (ntfy — 무료 알림 앱)
 # ============================================================
-def send_email(d, arts):
-    msg = EmailMessage()
-    msg["Subject"] = f"[{SITE_TITLE}] {d}"
-    msg["From"], msg["To"] = cfg("EMAIL_FROM"), cfg("EMAIL_TO")
-    lines = [f"{SITE_TITLE} — {d}", cfg("SITE_URL"), ""]
-    for i, a in enumerate(arts, 1):
-        lines += [f"[{i}] {a['title']}", f"{a['journal']} {a['year']} · {a['authors']}", a["url"], ""]
-        lines += [f"{l}: {t}" if l else t for l, t in a["abstract"]] + ["", "-" * 50, ""]
-    msg.set_content("\n".join(lines))
-    base = (cfg("SITE_URL").rstrip("/") + "/") if cfg("SITE_URL") else ""
-    msg.add_alternative(page(d, day_body(d, arts, None, None, base), base)
-                        .replace("<details>", "<details open>"), subtype="html")
-    port = int(cfg("SMTP_PORT"))
-    ctx = ssl.create_default_context()
-    smtp = (smtplib.SMTP_SSL(cfg("SMTP_HOST"), port, context=ctx, timeout=60) if port == 465
-            else smtplib.SMTP(cfg("SMTP_HOST"), port, timeout=60))
-    with smtp as s:
-        if port != 465:
-            s.starttls(context=ctx)
-        s.login(cfg("SMTP_USER") or cfg("EMAIL_FROM"), cfg("SMTP_PASSWORD"))
-        s.send_message(msg)
+def notify(d, arts):
+    topic = cfg("NTFY_TOPIC")
+    if not topic:
+        return
+    lines = [f"{i}. {a['title'][:70]}{'…' if len(a['title']) > 70 else ''}" for i, a in enumerate(arts[:3], 1)]
+    msg = {"topic": topic, "title": f"{SITE_TITLE} · {kdate(d)}",
+           "message": "\n".join(lines) + (f"\n+{len(arts) - 3}" if len(arts) > 3 else ""),
+           "tags": ["books"]}
+    if cfg("SITE_URL"):
+        msg["click"] = cfg("SITE_URL")
+    try:
+        http("https://ntfy.sh/", data=json.dumps(msg, ensure_ascii=False).encode(), retries=3)
+        log("휴대폰 알림 보냄")
+    except Exception as e:
+        log("알림 실패:", e)
 
 
 # ============================================================
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true", help="저장·발송 없이 화면에만 출력")
+    ap.add_argument("--dry-run", action="store_true", help="저장 없이 화면에만 출력")
     ap.add_argument("--force", action="store_true", help="오늘 것을 이미 뽑았어도 다시 뽑기")
     args = ap.parse_args()
 
@@ -545,9 +650,7 @@ def main():
                               ensure_ascii=False, indent=1))
     build_site()
     log(f"{d}: {len(arts)}편 저장, 사이트 갱신 완료")
-    if cfg("SMTP_PASSWORD") and cfg("EMAIL_TO") and cfg("EMAIL_FROM"):
-        send_email(d, arts)
-        log("메일 발송 완료")
+    notify(d, arts)
 
 
 if __name__ == "__main__":
