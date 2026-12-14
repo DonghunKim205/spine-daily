@@ -118,6 +118,8 @@ EXCLUDE_TYPES = ["Comment", "Editorial", "Letter", "Published Erratum",
 # 선택 환경변수(GitHub Secrets): CONTACT_EMAIL(API 예절용 연락처), NCBI_API_KEY
 #   NTFY_TOPIC : 있으면 매일 새 10편이 올라갈 때 ntfy 앱으로 휴대폰 알림을 보냄
 #   SITE_URL   : 알림을 눌렀을 때 열 주소
+#   GEMINI_API_KEY : 있으면 초록마다 한글 요약을 붙임 (Google AI Studio 무료 키)
+#   GEMINI_MODEL   : 비워두면 쓸 수 있는 최신 Flash 모델을 자동 선택
 DEFAULTS = {}
 
 ROOT = Path(__file__).resolve().parent
@@ -360,6 +362,100 @@ def extra_month(y, m, cache):
 
 
 # ============================================================
+# 한글 요약 (Gemini 무료 API)
+# ============================================================
+KO_PROMPT = """다음 척추 관련 의학 논문의 초록을 척추 전문의가 아침에 훑어볼 수 있게 한국어로 요약하라.
+반드시 아래 4줄 형식으로만 출력하라. 각 줄은 1~2문장, '~했다/~이다' 체로 쓴다.
+배경: 연구를 한 이유와 목적
+방법: 연구 설계, 대상과 수, 비교군·주요 측정 항목
+결과: 핵심 결과 (중요한 수치·통계 포함)
+결론: 저자의 결론과 임상적 의미
+- 의학 용어는 한국어로 쓰되 필요하면 괄호 안에 영어 병기
+- 초록에 없는 내용은 지어내지 말고, 해당 정보가 없으면 '초록에 기재 없음'이라고 쓴다
+- 위 4줄 외에 다른 말은 출력하지 않는다
+
+제목: {title}
+
+초록:
+{abstract}"""
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/"
+
+
+def gemini_models():
+    """이 키로 쓸 수 있는 텍스트 모델을 '가벼운 최신 Flash' 순으로"""
+    if cfg("GEMINI_MODEL"):
+        return [cfg("GEMINI_MODEL")]
+    req = urllib.request.Request(GEMINI + "models?pageSize=200",
+                                 headers={"x-goog-api-key": cfg("GEMINI_API_KEY")})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        models = json.loads(r.read()).get("models", [])
+    bad = ("preview", "exp", "image", "tts", "audio", "live", "embedding", "vision", "thinking")
+    names = [m["name"].split("/")[-1] for m in models
+             if "generateContent" in m.get("supportedGenerationMethods", [])
+             and "flash" in m["name"] and not any(b in m["name"] for b in bad)]
+    def key(n):
+        ver = [int(x) for x in re.findall(r"(\d+)", n.split("flash")[0])] or [0]
+        return (0 if "lite" in n else 1, [-v for v in ver], n.endswith("latest"))
+    names.sort(key=key)
+    return names
+
+
+def gemini(prompt, models):
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096}}).encode()
+    for model in list(models):
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(GEMINI + f"models/{model}:generateContent", data=body, headers={
+                    "x-goog-api-key": cfg("GEMINI_API_KEY"), "content-type": "application/json"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    res = json.loads(r.read())
+                parts = (res.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                if text:
+                    return text
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429:              # 무료 등급 분당 제한 → 잠깐 쉬었다가 다시
+                    time.sleep(35)
+                    continue
+                log(f"  {model}: {e.code} → 다른 모델 시도")
+                models.remove(model)           # 이 키로 못 쓰는 모델은 이후 건너뜀
+                break
+            except Exception as e:
+                log(f"  {model}: {e}")
+                time.sleep(10)
+    return ""
+
+
+def add_summaries(arts):
+    """한글 요약이 없는 논문에만 붙임. 새로 붙인 게 있으면 True"""
+    todo = [a for a in arts if not a.get("ko")]
+    if not todo:
+        return False
+    if not cfg("GEMINI_API_KEY"):
+        log("GEMINI_API_KEY가 없어 한글 요약은 건너뜁니다.")
+        return False
+    try:
+        models = gemini_models()
+    except Exception as e:
+        log("Gemini 모델 목록을 못 받음:", e)
+        return False
+    log("요약 모델 후보:", ", ".join(models[:4]) or "없음")
+    changed = False
+    for i, a in enumerate(todo):
+        if not models:
+            break
+        if i:
+            time.sleep(13)                     # 무료 등급: 분당 5회 안쪽으로
+        abstract = "\n".join(f"{l}: {t}" if l else t for l, t in a["abstract"])
+        a["ko"] = gemini(KO_PROMPT.format(title=a["title"], abstract=abstract), models)
+        changed = changed or bool(a["ko"])
+    log(f"한글 요약 {sum(1 for a in arts if a.get('ko'))}/{len(arts)}편")
+    return changed
+
+
+# ============================================================
 # 고르기
 # ============================================================
 def used_ids(exclude_day=None):
@@ -492,6 +588,12 @@ background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
 .p-meta{color:#64748b;font-size:13.5px;margin-bottom:14px}
 .p-abs p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#1e293b}
 .p-abs b{color:var(--c)}
+.p-ko{margin-top:6px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);
+border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.p-ko:empty{display:none}
+.p-ko b{display:block;font-size:12.5px;color:var(--c);margin-bottom:4px;letter-spacing:.02em}
+.p-ko p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:#1e293b;display:flex;gap:10px}.p-ko p:last-child{margin:0}
+.p-ko i{font-style:normal;font-weight:700;color:var(--c);flex:0 0 auto;min-width:34px}
 .p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
 .btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:14px;font-weight:600}
 .btn.go{background:var(--c);color:#fff;text-decoration:none}
@@ -507,7 +609,7 @@ text-decoration:none;font-size:14px;font-weight:600}
 .card,.month{background:rgba(15,23,42,.88);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .ttl,.month h2{color:#e2e8f0}.au{color:#94a3b8}.month a{background:#1e293b;color:#93c5fd}
 .panel{background:#0f172a}.p-ttl{color:#f1f5f9}.p-abs p{color:#cbd5e1}.p-meta{color:#94a3b8}
-.btn,.x{background:#1e293b;color:#cbd5e1}.p-foot{border-color:#1e293b}}
+.btn,.x{background:#1e293b;color:#cbd5e1}.p-ko p{color:#e2e8f0}.p-foot{border-color:#1e293b}}
 """
 
 JS = """
@@ -519,7 +621,7 @@ pn.querySelector('.num').textContent=String(cur+1).padStart(2,'0');
 pn.querySelector('.jr').textContent=a.journal;pn.querySelector('.p-ttl').textContent=a.title;
 pn.querySelector('.p-meta').textContent=[a.year,a.authors].filter(Boolean).join(' · ');
 pn.querySelector('.p-abs').innerHTML=a.abstract.map(([l,t])=>'<p>'+(l?'<b>'+esc(l)+'.</b> ':'')+esc(t)+'</p>').join('');
-pn.querySelector('.go').href=a.url;ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0}
+pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\\n+/).filter(x=>x.trim()).map(x=>{const m=x.replace(/^[-*\\s]+/,'').replace(/\\*\\*/g,'').match(/^(배경|방법|결과|결론)\\s*[:：]\\s*(.*)$/);return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';pn.querySelector('.go').href=a.url;ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0}
 function hide(){ov.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('.card').forEach((c,i)=>c.addEventListener('click',()=>show(i)));
 ov.addEventListener('click',e=>{if(e.target===ov)hide()});
@@ -531,7 +633,7 @@ if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowR
 MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
 <button class="x" aria-label="닫기">×</button>
 <div class="p-top"><span class="num"></span><span class="jr"></span></div>
-<h2 class="p-ttl"></h2><div class="p-meta"></div><div class="p-abs"></div>
+<h2 class="p-ttl"></h2><div class="p-meta"></div><div class="p-abs"></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
 <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div>"""
 
@@ -573,7 +675,7 @@ def day_page(d, arts, prev_d, next_d, rel):
     header = f"""<div><h1><a href="{rel}index.html">{escape(SITE_TITLE)}</a></h1><div class="sub">{kdate(d)}</div></div>
 <div class="pills">{pill(prev_d, '← 전날')}{pill(next_d, '다음날 →')}
 <a class="pill" href="{rel}archive.html">Archive</a></div>"""
-    data = json.dumps([{k: a[k] for k in ("title", "journal", "year", "authors", "abstract", "url")}
+    data = json.dumps([{k: a.get(k, "") for k in ("title", "journal", "year", "authors", "abstract", "url", "ko")}
                        for a in arts], ensure_ascii=False).replace("</", "<\\/")
     script = (f'<script id="data" type="application/json">{data}</script>'
               f"<script>{JS % json.dumps(ACCENTS)}</script>")
@@ -633,7 +735,10 @@ def main():
     d = datetime.now(KST).strftime("%Y-%m-%d")
     out = SITE / "data" / f"{d}.json"
     if out.exists() and not (args.force or args.dry_run):
-        log(f"{d}는 이미 뽑았습니다. 페이지만 다시 만듭니다.")
+        log(f"{d}는 이미 뽑았습니다. 빠진 한글 요약만 채우고 페이지를 다시 만듭니다.")
+        data = json.loads(out.read_text())
+        if add_summaries(data["articles"]):
+            out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
         build_site()
         return
 
@@ -645,6 +750,7 @@ def main():
             print(f"[{i}] {a['title']}\n    {a['journal']} {a['year']} · {a['authors']}\n    {a['url']}")
         return
 
+    add_summaries(arts)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"date": d, "months": months, "articles": arts},
                               ensure_ascii=False, indent=1))
