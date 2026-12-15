@@ -37,8 +37,8 @@ from pathlib import Path
 SITE_TITLE = "Spine Daily 10"
 LIBRARY_NAME = "가톨릭대 도서관"          # 홈 화면 로그인 버튼
 LIBRARY_URL = "https://lib.cuk.ac.kr"
-# 도서관을 거쳐 여는 PubMed 주소 (기관 원문 버튼). 뒤에 PMID나 검색어가 붙음
-LIBRARY_PUBMED = "https://lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/"
+# 도서관 PubMed 입구 (기관 원문 버튼). otool=학교 고유 이름 → PubMed에 원문 찾기 버튼이 붙음
+LIBRARY_PUBMED = "https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib"
 N_ARTICLES = 10      # 하루에 올릴 초록 수
 MAX_MONTHS_BACK = 1  # 이번 달 호로 모자라면 지난달 호까지 몇 달 거슬러 올라갈지
 
@@ -971,8 +971,12 @@ const PKEY='sd-proxy',LIBPM=__LIBPM__;
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
 function proxied(a){if(!a)return'';
- if(LIBPM){const pm=pmidOf(a);if(pm)return LIBPM+pm+'/';
-  const q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';return LIBPM+'?term='+encodeURIComponent(q)}
+ if(LIBPM){/* 도서관 PubMed 입구와 같은 방식: PubMed 주소에 학교 otool을 붙여서 연다 */
+  const om=/[?&]otool=([^&#]+)/.exec(LIBPM),otool=om?om[1]:'',at=LIBPM.search(/https?:\/\/(pubmed\.ncbi|www\.ncbi)/),pre=at>0?LIBPM.slice(0,at):'';
+  const pm=pmidOf(a),q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';
+  let u=pm?'https://pubmed.ncbi.nlm.nih.gov/'+pm+'/':'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+  if(otool)u+=(u.includes('?')?'&':'?')+'otool='+otool;
+  return pre+u}
  const p=proxyPrefix();if(!p)return'';
  if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
   const doi=a.doi||'',pm=pmidOf(a);
@@ -1359,7 +1363,7 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
 <div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
-<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn inst" target="_blank" rel="noopener" title="가톨릭대 도서관을 거쳐 PubMed에서 열기">🏛 기관 원문</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn inst" target="_blank" rel="noopener" title="가톨릭대 도서관 PubMed(원문 찾기 버튼 포함)에서 열기">🏛 기관 원문</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
 <button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
 <a class="btn pdfdl" download="paper.pdf" title="다른 앱으로 열기/저장">⤓ 내보내기</a></div><div class="pdfpages"></div></div>"""
