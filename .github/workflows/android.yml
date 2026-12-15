@@ -1,0 +1,60 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      # 서명 키: 저장소 Secret(ANDROID_KEYSTORE_B64)에서 꺼냄. 같은 키여야 다음 버전이 덮어 설치됨
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 Secret이 없어 임시 키로 서명합니다. 다음 버전은 기존 앱을 지우고 설치해야 합니다."
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias spinedaily -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass spinedaily10 -keypass spinedaily10 -dname "CN=Spine Daily 10"
+          fi
+          echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS || 'spinedaily10' }}
+        run: |
+          gradle -p android assembleRelease --no-daemon
+          cp android/app/build/outputs/apk/release/app-release.apk spine-daily-10.apk
+          ls -la spine-daily-10.apk
+
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: Spine Daily 10 안드로이드 앱
+          body: |
+            안드로이드 10 이상 휴대폰에서 spine-daily-10.apk를 받아 설치하세요.
+            (처음 설치할 때 '출처를 알 수 없는 앱 설치'를 한 번 허용해야 합니다.)
+            빌드 #${{ github.run_number }}
+          files: spine-daily-10.apk
+          make_latest: true\
