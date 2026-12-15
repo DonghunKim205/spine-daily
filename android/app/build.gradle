@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'kr.spinedaily.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'kr.spinedaily.app'
+        minSdk 29          // 안드로이드 10 이상
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_FILE') ?: '../release.jks')
+            storePassword System.getenv('KS_PASS') ?: 'spinedaily10'
+            keyAlias 'spinedaily'
+            keyPassword System.getenv('KS_PASS') ?: 'spinedaily10'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
