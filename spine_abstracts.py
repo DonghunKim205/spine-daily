@@ -37,6 +37,7 @@ from pathlib import Path
 SITE_TITLE = "Spine Daily 10"
 LIBRARY_NAME = "가톨릭대 도서관"          # 홈 화면 로그인 버튼
 LIBRARY_URL = "https://lib.cuk.ac.kr"
+LIBRARY_SESSION_MIN = 120   # 로그인 버튼을 누른 뒤 "로그인됨"으로 표시할 시간(분)
 # 도서관 PubMed 입구 (기관 원문 버튼). otool=학교 고유 이름 → PubMed에 원문 찾기 버튼이 붙음
 LIBRARY_PUBMED = "https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib"
 N_ARTICLES = 10      # 하루에 올릴 초록 수
@@ -526,8 +527,58 @@ ICONS = {
 }
 
 
+USERSCRIPT = r"""// ==UserScript==
+// @name         Spine Daily 10 · 도서관 로그인 확인
+// @namespace    spine-daily
+// @version      1.0
+// @description  가톨릭대 도서관 상단의 로그인/로그아웃 글자를 보고 Spine Daily 10 앱의 로그인 버튼 색을 바꿉니다. 아이디·비밀번호는 읽지도 저장하지도 않습니다.
+// @match        __APPMATCH__
+// @match        https://lib.cuk.ac.kr/*
+// @grant        GM.xmlHttpRequest
+// @grant        GM.getValue
+// @grant        GM.setValue
+// @connect      lib.cuk.ac.kr
+// @run-at       document-idle
+// ==/UserScript==
+(async () => {
+  const LIB = 'https://lib.cuk.ac.kr/', EVERY = 10 * 60 * 1000;
+  // 상단 메뉴 글자로 판단: "로그아웃"이 있으면 로그인된 상태, "로그인"만 있으면 로그아웃 상태
+  function judge(doc) {
+    const t = [...doc.querySelectorAll('a,button,span,li')].map(e => (e.textContent || '').replace(/\s+/g, '')).filter(x => x && x.length < 12);
+    if (t.includes('로그아웃') || t.some(x => /^logout$/i.test(x))) return true;
+    if (t.includes('로그인') || t.some(x => /^login$/i.test(x))) return false;
+    return null;
+  }
+  if (location.hostname.endsWith('lib.cuk.ac.kr')) {          // 도서관 화면을 직접 열었을 때
+    const run = async () => { const r = judge(document); if (r !== null) await GM.setValue('lib', { on: r, t: Date.now() }); };
+    run(); setTimeout(run, 2500); setTimeout(run, 7000);
+    return;
+  }
+  const xhr = () => new Promise(res => {
+    try { GM.xmlHttpRequest({ method: 'GET', url: LIB + '?sd=' + Date.now(), timeout: 15000,
+      onload: r => res(r.responseText || ''), onerror: () => res(''), ontimeout: () => res('') }); } catch (e) { res(''); }
+  });
+  async function check() {
+    let v = null;
+    const html = await xhr();
+    if (html) { const r = judge(new DOMParser().parseFromString(html, 'text/html')); if (r !== null) v = { on: r, t: Date.now(), via: 'check' }; }
+    if (v && v.on) await GM.setValue('xhrOk', true);
+    const seen = await GM.getValue('lib', null), xhrOk = await GM.getValue('xhrOk', false);
+    // 백그라운드 확인에 로그인 쿠키가 안 실리는 기기라면, 도서관 화면에서 직접 본 결과를 씀
+    if (seen && (!v || (!xhrOk && !v.on && seen.on && Date.now() - seen.t < 3 * 3600 * 1000))) v = { on: seen.on, t: seen.t, via: 'page' };
+    window.postMessage({ sdLib: 1, on: v ? v.on : null, t: v ? v.t : 0, via: v ? v.via : '' }, location.origin);
+  }
+  window.addEventListener('message', e => { if (e.source === window && e.data && e.data.sdLibAsk) check(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  check(); setInterval(() => { if (!document.hidden) check(); }, EVERY);
+})();
+"""
+
+
 def write_app_files():
     (SITE / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1))
+    site = (cfg("SITE_URL") or "https://*.github.io/").rstrip("/") + "/*"
+    (SITE / "spine-daily-lib.user.js").write_text(USERSCRIPT.replace("__APPMATCH__", site))
     (SITE / "sw.js").write_text(SW_JS)
     for name, b64 in ICONS.items():
         (SITE / name).write_bytes(base64.b64decode(b64))
@@ -580,7 +631,13 @@ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:backgroun
 .hero h1{font-size:clamp(40px,7vw,76px);margin:6px 0 10px;letter-spacing:-.035em;
 background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats{display:flex;gap:22px;flex-wrap:wrap;color:#cbd5e1;font-size:14px}
-.libbtn{margin-top:14px;background:rgba(255,255,255,.16);font-weight:700}
+.librow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.libbtn{background:rgba(255,255,255,.16);font-weight:700}
+.libbtn.on{background:#16a34a;border-color:#22c55e;color:#fff;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.libx{font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:999px;color:#cbd5e1;background:none;border:1px dashed rgba(255,255,255,.3)}
+.btn.inst.on{background:#16a34a}
+.dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
+.libhow{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
 .tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;
@@ -663,7 +720,7 @@ html.P.short body[data-mode=search] .ttl,html.P.short body[data-mode=fav] .ttl{-
 html.D body[data-mode=search] .ttl,html.D body[data-mode=fav] .ttl{-webkit-line-clamp:4}
 html.D body[data-mode=fav] .au{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html.L body[data-mode=search] .ttl,html.L body[data-mode=fav] .ttl{-webkit-line-clamp:4}
-html.P .libbtn{margin-top:10px;padding:6px 12px;font-size:12.5px}html.L .libbtn{margin:0;padding:5px 11px;font-size:12px}
+html.P .librow{margin-top:10px}html.P .libbtn{padding:6px 12px;font-size:12.5px}html.L .librow{margin:0}html.L .libbtn{padding:5px 11px;font-size:12px}html.P .libx,html.L .libx{padding:4px 8px;font-size:11px}
 html.L .ftools{margin:0 0 6px}html.L .ftools select{font-size:12.5px;padding:5px 9px}html.L .ftools .pill{padding:5px 10px;font-size:12px}
 .advbtn{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 13px;border-radius:999px;color:#e2e8f0;
 background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}.advbtn.on{background:#fbbf24;color:#422006;border-color:#fbbf24}
@@ -967,7 +1024,18 @@ let D=[],cur=-1;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
-const PKEY='sd-proxy',LIBPM=__LIBPM__;
+const PKEY='sd-proxy',LIBPM=__LIBPM__,LKEY='sd-lib-login',LMIN=__LIBMIN__;
+const LIVE={has:false,on:null,t:0};
+function libOn(){if(LIVE.on!==null)return LIVE.on?(LIVE.t||Date.now()):0;
+ try{const t=+localStorage.getItem(LKEY)||0;return t&&Date.now()-t<LMIN*60000?t:0}catch(e){return 0}}
+window.addEventListener('message',e=>{if(e.source!==window||!e.data||!e.data.sdLib)return;LIVE.has=true;
+ if(e.data.on!==null){LIVE.on=!!e.data.on;LIVE.t=e.data.t||Date.now();if(!LIVE.on){try{localStorage.removeItem(LKEY)}catch(x){}}}paintLib()});
+function paintLib(){const t=libOn(),hm=t?new Date(t).toTimeString().slice(0,5):'';
+ document.querySelectorAll('.libbtn').forEach(b=>{b.classList.toggle('on',!!t);const l=b.querySelector('.lt');
+  if(l)l.textContent=t?(LIVE.on?'✓ 도서관 로그인됨 · 확인 '+hm:'✓ 도서관 로그인됨 · '+hm):b.dataset.label});
+ document.querySelectorAll('.libx').forEach(x=>x.hidden=!t||LIVE.on!==null);
+ document.querySelectorAll('.libhow').forEach(x=>x.hidden=LIVE.has);
+ document.querySelectorAll('.btn.inst').forEach(b=>{b.classList.toggle('on',!!t);b.textContent=t?'🏛 기관 원문 ✓':'🏛 기관 원문'})}
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
 function proxied(a){if(!a)return'';
@@ -1047,17 +1115,60 @@ function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cu
  pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
   const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
   return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
- pn.querySelector('.go').href=a.url;pn.querySelector('.inst').href=proxied(a)||'#';pdfBtns(a);pn.querySelector('.p-hint').textContent='';
+ pn.querySelector('.go').href=a.url;pn.querySelector('.inst').href=proxied(a)||'#';pdfBtns(a);paintLib();paintDl();pn.querySelector('.p-hint').textContent='';
  window.getSelection().removeAllRanges();ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
 /* 기기 안 PDF 보관 (IndexedDB) — 서버로 올라가지 않음 */
 let PDFKEYS=new Set(),_pdb=null;
-function pdb(){if(_pdb)return _pdb;_pdb=new Promise((res,rej)=>{const r=indexedDB.open('sd-pdf',1);
- r.onupgradeneeded=()=>r.result.createObjectStore('pdf');r.onsuccess=()=>res(r.result);r.onerror=()=>{_pdb=null;rej(r.error)}});return _pdb}
-function pdbReq(mode,fn){return pdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('pdf',mode),st=tx.objectStore('pdf'),rq=fn(st);
+function pdb(){if(_pdb)return _pdb;_pdb=new Promise((res,rej)=>{const r=indexedDB.open('sd-pdf',2);
+ r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('pdf'))db.createObjectStore('pdf');if(!db.objectStoreNames.contains('meta'))db.createObjectStore('meta')};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>{_pdb=null;rej(r.error)}});return _pdb}
+function storeReq(name,mode,fn){return pdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction(name,mode),st=tx.objectStore(name),rq=fn(st);
  tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)}))}
+function pdbReq(mode,fn){return storeReq('pdf',mode,fn)}
+/* PDF 보관 폴더 (컴퓨터 크롬·엣지에서만: 폴더를 고르면 PDF를 그 안에 복사) */
+const HAS_FS=typeof window.showDirectoryPicker==='function';
+async function dirHandle(){try{return await storeReq('meta','readonly',st=>st.get('dir'))||null}catch(e){return null}}
+async function pickDir(){const h=await window.showDirectoryPicker({id:'spine-daily-pdf',mode:'readwrite'});await storeReq('meta','readwrite',st=>st.put(h,'dir'));paintDir();return h}
+async function paintDir(){const b=document.getElementById('pdfdir'),tip=document.getElementById('pdfdirtip');if(!b)return;
+ if(!HAS_FS){b.hidden=true;if(tip)tip.hidden=false;return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
+function pdfFileName(a){const first=String(a.authors||'').split(/[\s,]+/)[0]||'paper';
+ return (first+'_'+(a.year||'')+'_'+String(a.title||'').slice(0,80)).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf'}
+async function copyToDir(a,file,folder){const h=await dirHandle();if(!h)return'';
+ let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});if(p!=='granted')return'';
+ const sub=await h.getDirectoryHandle(folder||'미분류',{create:true}),name=pdfFileName(a),fh=await sub.getFileHandle(name,{create:true});
+ const w=await fh.createWritable();await w.write(file);await w.close();return h.name+'/'+(folder||'미분류')+'/'+name}
 const pdfPut=(id,rec)=>pdbReq('readwrite',st=>st.put(rec,id)),pdfGet=id=>pdbReq('readonly',st=>st.get(id)),pdfDel=id=>pdbReq('readwrite',st=>st.delete(id));
 async function refreshPdfKeys(){try{PDFKEYS=new Set(await pdbReq('readonly',st=>st.getAllKeys()))}catch(e){PDFKEYS=new Set()}}
 async function pdfUsage(){try{const all=await pdbReq('readonly',st=>st.getAll());return{n:all.length,mb:all.reduce((t,r)=>t+(r.size||0),0)/1048576}}catch(e){return{n:0,mb:0}}}
+/* 자동 첨부: 원문 버튼을 누른 뒤 다운로드 폴더에 새로 생긴 PDF를 그 논문에 붙임 (컴퓨터 크롬·엣지) */
+const WKEY='sd-pdf-wait',WAIT_MIN=30;
+async function dlHandle(){try{return await storeReq('meta','readonly',st=>st.get('dl'))||null}catch(e){return null}}
+async function pickDl(){const h=await window.showDirectoryPicker({id:'spine-daily-dl',startIn:'downloads',mode:'read'});
+ await storeReq('meta','readwrite',st=>st.put(h,'dl'));paintDl();return h}
+async function paintDl(){const h=HAS_FS?await dlHandle():null,on=!!h;
+ const b=document.getElementById('dldir');if(b){b.hidden=!HAS_FS;b.textContent='📥 자동 첨부(다운로드 폴더): '+(on?h.name:'꺼짐')}
+ if(pn){const d=pn.querySelector('.dlset');if(d)d.hidden=!HAS_FS||on}}
+function setWait(a){if(!a)return;try{localStorage.setItem(WKEY,JSON.stringify({a,t:Date.now()}))}catch(e){}}
+function getWait(){try{const w=JSON.parse(localStorage.getItem(WKEY)||'null');return w&&Date.now()-w.t<WAIT_MIN*60000?w:null}catch(e){return null}}
+function dlUsed(){try{return JSON.parse(localStorage.getItem('sd-dl-used')||'[]')}catch(e){return[]}}
+function fkey(f){return f.name+'|'+f.size+'|'+f.lastModified}
+async function newestPdf(h,since){let best=null;const used=new Set(dlUsed());
+ for await(const [n,fh] of h.entries()){if(fh.kind!=='file'||!/\.pdf$/i.test(n))continue;
+  const f=await fh.getFile();if(f.lastModified>=since&&f.size>0&&!used.has(fkey(f))&&(!best||f.lastModified>best.lastModified))best=f}return best}
+let _scan=false;
+async function scanDl(fromClick){if(!HAS_FS||_scan)return false;const w=getWait();if(!w&&!fromClick)return false;
+ const h=await dlHandle();if(!h)return false;_scan=true;
+ try{let p=await h.queryPermission({mode:'read'});
+  if(p!=='granted'){if(!fromClick){const hint=pn&&pn.querySelector('.p-hint');if(hint&&ov.classList.contains('on'))hint.textContent='📎를 한 번 누르면 방금 받은 PDF를 붙여요';return false}
+   p=await h.requestPermission({mode:'read'});if(p!=='granted')return false}
+  const since=w?w.t-5000:Date.now()-15*60000,f=await newestPdf(h,since);if(!f)return false;
+  const a=fromClick?D[cur]:w.a;await new Promise(r=>setTimeout(r,800));
+  const f2=await newestPdf(h,since);if(!f2||f2.name!==f.name||f2.size!==f.size)return false;   // 아직 받는 중
+  if(!fromClick){const i=D.findIndex(x=>x.id===a.id);if(i>=0&&(!ov.classList.contains('on')||cur!==i))show(i);else if(i<0)show(cur)}
+  try{localStorage.removeItem(WKEY)}catch(e){}
+  try{localStorage.setItem('sd-dl-used',JSON.stringify(dlUsed().concat(fkey(f2)).slice(-200)))}catch(e){}
+  await savePdf(a,f2);const hint=pn.querySelector('.p-hint');hint.textContent='📥 자동 첨부: '+f2.name+' · '+hint.textContent;return true}
+ catch(e){console.log(e);return false}finally{_scan=false}}
 function pdfBtns(a){const has=a&&PDFKEYS.has(a.id);pn.querySelector('.pdfopen').hidden=!has;pn.querySelector('.pdfdel').hidden=!has;
  pn.querySelector('.pdfadd').textContent=has?'📎 PDF 바꾸기':'📎 PDF 저장'}
 async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('.p-hint');
@@ -1065,7 +1176,8 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
   const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
-  hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`;pdfBtns(a);paint();markPdf()}
+  let copied='';if(HAS_FS){try{copied=await copyToDir(a,file,(favs()[a.id]||{}).folder||'')}catch(e){console.log(e)}}
+  hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`+(copied?` · 보관 폴더: ${copied}`:'');pdfBtns(a);paint();markPdf()}
  catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
 function markPdf(){document.querySelectorAll('.card').forEach(c=>{const a=D[+c.dataset.i],has=a&&PDFKEYS.has(a.id);
  let b=c.querySelector('.haspdf');if(has&&!b){b=document.createElement('span');b.className='haspdf';b.textContent='📄';b.title='PDF 저장됨';
@@ -1112,13 +1224,18 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  pn.querySelector('.fav').onclick=()=>toggle(D[cur],true);
  pn.querySelector('.sel').onclick=selAll;
  const pfile=pn.querySelector('.pdffile');
- pn.querySelector('.pdfadd').onclick=()=>{pfile.value='';pfile.click()};
+ pn.querySelector('.pdfadd').onclick=async()=>{if(HAS_FS&&await dlHandle()){if(await scanDl(true))return}pfile.value='';pfile.click()};
+ pn.querySelector('.dlset').onclick=()=>{pickDl().then(()=>{pn.querySelector('.p-hint').textContent='자동 첨부 켜짐 · 원문에서 PDF를 받고 이 화면으로 돌아오면 저절로 붙어요'}).catch(e=>console.log(e))};
+ const waitOn=()=>{setWait(D[cur]);if(!HAS_FS)pn.querySelector('.p-hint').textContent='PDF를 받은 뒤 📎 → 최근 항목 맨 위 파일을 고르면 붙어요'};
+ pn.querySelector('.go').addEventListener('click',waitOn);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scanDl(false)});window.addEventListener('focus',()=>scanDl(false));
+ setInterval(()=>{if(!document.hidden&&getWait())scanDl(false)},5000);paintDl();
  pfile.onchange=()=>{if(pfile.files[0])savePdf(D[cur],pfile.files[0])};
  pn.querySelector('.pdfopen').onclick=()=>openPdf(D[cur]);
  pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
   delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
   pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
- pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault()}};pn.querySelector('.cp').onclick=copyAll;
+ pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault();return}waitOn()};pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
@@ -1328,6 +1445,8 @@ if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
   const db=e.target.closest('[data-del]');if(db){if(!db.dataset.sure){db.dataset.sure='1';db.textContent='정말 삭제?';db.classList.add('warn');return}
    const f=favs();Object.values(f).forEach(a=>{if(a.folder===name)a.folder=''});setFavs(f);setFolders(folders().filter(x=>x!==name));
    renderManage();load()}};
+ const dlb=document.getElementById('dldir');if(dlb)dlb.onclick=()=>{pickDl().catch(e=>console.log(e))};
+ const dirb=document.getElementById('pdfdir');if(dirb)dirb.onclick=()=>{pickDir().catch(e=>console.log(e))};paintDir();
  const pfold=document.createElement('button');pfold.className='btn pfold';pfold.type='button';pfold.textContent='📁 폴더';
  pn.querySelector('.fav').before(pfold);pfold.onclick=()=>{if(D[cur]&&favs()[D[cur].id])openMove(D[cur])};
  const ex=document.getElementById('ex'),im=document.getElementById('im');
@@ -1349,6 +1468,10 @@ if(ob)ob.onclick=()=>{const o=['auto','port','land'],m=de.dataset.orient||'auto'
  window.dispatchEvent(new Event('layoutchange'))};
 paintOrient();
 window.addEventListener('layoutchange',()=>{paintOrient();if(MODE==='search'||MODE==='fav'){calcPS();render()}});
+document.querySelectorAll('.libbtn').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(LKEY,String(Date.now()))}catch(e){}setTimeout(paintLib,400)}));
+document.querySelectorAll('.libx').forEach(x=>x.onclick=()=>{try{localStorage.removeItem(LKEY)}catch(e){}paintLib()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintLib()});setInterval(paintLib,60000);paintLib();
+document.querySelectorAll('.libbtn').forEach(b=>b.addEventListener('click',()=>{const ask=()=>window.postMessage({sdLibAsk:1},location.origin);setTimeout(ask,20000);setTimeout(ask,60000)}));
 calcPS();
 refreshPdfKeys().then(load);
 """
@@ -1360,6 +1483,7 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <div class="p-tools"><button class="btn sel">전체 선택</button><button class="btn cp">복사</button>
 <button class="btn pdfadd" type="button">📎 PDF 저장</button><button class="btn pdfopen" type="button" hidden>📄 PDF 열기</button>
 <button class="btn pdfdel" type="button" hidden title="이 기기에서 PDF 지우기">🗑</button>
+<button class="btn dlset" type="button" hidden title="컴퓨터의 다운로드 폴더를 한 번 연결하면, 원문에서 받은 PDF가 이 논문에 저절로 붙어요">📥 자동 첨부 켜기</button>
 <input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
 <div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
@@ -1401,7 +1525,7 @@ def page(title, mode, active, body, rel="", extra=""):
 <style>{CSS}</style></head><body data-mode="{mode}"><div class="wrap">
 {nav(active, rel)}
 {body}
-</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS)).replace("__LIBPM__", json.dumps(LIBRARY_PUBMED))}</script>
+</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS)).replace("__LIBPM__", json.dumps(LIBRARY_PUBMED)).replace("__LIBMIN__", str(int(LIBRARY_SESSION_MIN)))}</script>
 <script>if('serviceWorker' in navigator){{navigator.serviceWorker.register('{rel}sw.js').catch(()=>{{}})}}</script>
 </body></html>"""
 
@@ -1427,7 +1551,9 @@ def home_page(d, arts, total, ndays):
     body = f"""<section class="hero"><div class="date">{kdate(d)}</div><h1>Spine Daily 10</h1>
 <div class="stats"><div><b>{len(arts)}</b>오늘의 논문</div><div><b>{total:,}</b>누적 논문</div>
 <div><b>{ndays}</b>일째</div><div><b class="fc">0</b>즐겨찾기</div></div>
-<a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</a></section>
+<div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
+<button class="libx" type="button" hidden>로그아웃 표시</button>
+<a class="libhow" href="spine-daily-lib.user.js" title="설치하면 10분마다 도서관 상단의 로그인/로그아웃 글자로 실제 상태를 확인해요">🔌 로그인 자동 확인</a></div></section>
 <div class="tiles">
 <a class="tile big" href="today.html" style="--c:#3b82f6"><div class="ic">{ICON['today']}</div><h2>Today's Articles</h2>
 <ol>{top}</ol><div class="go">10편 모두 보기 →</div></a>
@@ -1458,7 +1584,10 @@ def favorites_page():
 <div class="sheet" id="mgsheet"><h3>폴더 관리</h3><div class="flist" id="mglist"></div>
 <div class="fnew"><input id="mgnew" placeholder="새 폴더 이름" maxlength="30"><button type="button" class="btn go2" id="mgadd">만들기</button></div>
 <div class="sheet-end"><button type="button" class="btn" data-close>닫기</button></div></div>
-<div class="backup"><span id="pdfuse" class="pdfuse"></span><span>즐겨찾기는 이 기기에만 저장돼요. 다른 기기로 옮길 때:</span>
+<div class="backup"><span id="pdfuse" class="pdfuse"></span><button id="pdfdir" class="pill" type="button" hidden>💾 PDF 보관 폴더: 지정 안 함</button>
+<button id="dldir" class="pill" type="button" hidden>📥 자동 첨부(다운로드 폴더): 꺼짐</button>
+<em id="pdfdirtip" class="dirtip" hidden>아이폰: 설정 › 앱 › Safari › 다운로드에서 PDF 받을 폴더를 고를 수 있어요</em>
+<span>즐겨찾기는 이 기기에만 저장돼요. 다른 기기로 옮길 때:</span>
 <button id="ex" class="pill">내보내기</button><label class="pill">가져오기<input id="im" type="file" accept="application/json,.json" hidden></label></div>"""
     return page(f"{SITE_TITLE} · 즐겨찾기", "fav", "fav", body)
 
