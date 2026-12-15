@@ -25,7 +25,7 @@ import android.widget.Toast;
 /** 도서관·PubMed·출판사 페이지를 여는 앱 안 브라우저. 로그인 쿠키를 앱 전체가 함께 씀 */
 public class BrowserActivity extends Activity {
     // 도서관 화면 상단 글자로 로그인 여부 판단 (사이트 확인 스크립트와 같은 규칙)
-    private static final String JUDGE =
+    static final String JUDGE =
             "(function(){var t=[].slice.call(document.querySelectorAll('a,button,span,li')).map(function(e){return (e.textContent||'').replace(/\\s+/g,'')})"
             + ".filter(function(x){return x&&x.length<12});"
             + "if(t.indexOf('로그아웃')>=0||t.some(function(x){return /^logout$/i.test(x)}))return 'in';"
@@ -67,7 +67,7 @@ public class BrowserActivity extends Activity {
 
         TextView close = button("✕ 닫기");
         close.setTypeface(Typeface.DEFAULT_BOLD);
-        close.setOnClickListener(v -> finish());
+        close.setOnClickListener(v -> closeAfterCheck());
         title = new TextView(this);
         title.setTextColor(Color.parseColor("#cbd5e1"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
@@ -140,11 +140,17 @@ public class BrowserActivity extends Activity {
                 CookieManager.getInstance().flush();
                 Uri u = Uri.parse(url);
                 if (u.getHost() != null && u.getHost().endsWith("lib.cuk.ac.kr")) {
-                    v.evaluateJavascript(JUDGE, val -> {
-                        if (val == null) return;
-                        if (val.contains("in")) Net.saveLogin(BrowserActivity.this, Boolean.TRUE);
-                        else if (val.contains("out")) Net.saveLogin(BrowserActivity.this, Boolean.FALSE);
-                    });
+                    // 상단 메뉴가 늦게 그려질 수 있어 0.3초·1.5초·4초 뒤 다시 확인 (마지막 결과가 남음)
+                    for (int d : new int[]{300, 1500, 4000}) {
+                        v.postDelayed(() -> {
+                            if (isFinishing()) return;
+                            v.evaluateJavascript(JUDGE, val -> {
+                                if (val == null) return;
+                                if (val.contains("in")) Net.saveLogin(BrowserActivity.this, Boolean.TRUE);
+                                else if (val.contains("out")) Net.saveLogin(BrowserActivity.this, Boolean.FALSE);
+                            });
+                        }, d);
+                    }
                 }
             }
         });
@@ -193,10 +199,23 @@ public class BrowserActivity extends Activity {
         super.onPause();
     }
 
+    /** 도서관 화면이면 닫기 전에 지금 상단 글자를 한 번 더 읽고 닫음 */
+    private void closeAfterCheck() {
+        String url = web.getUrl();
+        Uri u = url == null ? null : Uri.parse(url);
+        if (u == null || u.getHost() == null || !u.getHost().endsWith("lib.cuk.ac.kr")) { finish(); return; }
+        web.evaluateJavascript(JUDGE, val -> {
+            if (val != null && val.contains("in")) Net.saveLogin(this, Boolean.TRUE);
+            else if (val != null && val.contains("out")) Net.saveLogin(this, Boolean.FALSE);
+            CookieManager.getInstance().flush();
+            finish();
+        });
+    }
+
     @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else closeAfterCheck();
     }
 
     @Override

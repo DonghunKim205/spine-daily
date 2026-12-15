@@ -163,13 +163,52 @@ public class MainActivity extends Activity {
         }
     }
 
+    private WebView probe;
+
+    /** 보이지 않는 웹뷰로 도서관 첫 화면을 열어, 실제로 그려진 상단 글자(로그인/로그아웃)를 읽음 */
     private void checkLibrary() {
-        final String ua = web.getSettings().getUserAgentString();
-        new Thread(() -> {
-            Boolean on = Net.checkLibrary(ua);
-            if (on != null) Net.saveLogin(this, on);
-            handler.post(this::pushLogin);
-        }).start();
+        if (probe != null) return;
+        final WebView pv = new WebView(this);
+        probe = pv;
+        WebSettings ps = pv.getSettings();
+        ps.setJavaScriptEnabled(true);
+        ps.setDomStorageEnabled(true);
+        ps.setUserAgentString(Net.cleanUA(ps.getUserAgentString()));
+        CookieManager.getInstance().setAcceptThirdPartyCookies(pv, true);
+        pv.setWebViewClient(new WebViewClient() {
+            boolean started = false;
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                if (started) return;
+                started = true;
+                handler.postDelayed(() -> judge(pv, 0), 1500);
+            }
+        });
+        pv.loadUrl(Net.LIB);
+        handler.postDelayed(() -> { if (probe == pv) endProbe(); }, 40000);
+    }
+
+    private void judge(WebView pv, int n) {
+        if (probe != pv) return;
+        pv.evaluateJavascript(BrowserActivity.JUDGE, val -> {
+            if (probe != pv) return;
+            if (val != null && val.contains("in")) {            // 로그아웃 글자가 보임 → 로그인 상태
+                Net.saveLogin(this, Boolean.TRUE); pushLogin(); endProbe();
+            } else if (n < 3) {                                   // 메뉴가 늦게 그려질 수 있어 몇 번 더 봄
+                handler.postDelayed(() -> judge(pv, n + 1), 2000);
+            } else {
+                if (val != null && val.contains("out")) { Net.saveLogin(this, Boolean.FALSE); pushLogin(); }
+                endProbe();
+            }
+        });
+    }
+
+    private void endProbe() {
+        if (probe == null) return;
+        WebView pv = probe;
+        probe = null;
+        pv.stopLoading();
+        pv.destroy();
     }
 
     /** 최근 확인 결과를 사이트에 알려 버튼 색을 바꿈 */
@@ -214,12 +253,13 @@ public class MainActivity extends Activity {
         pushLogin();
         deliverPdf();
         handler.removeCallbacks(tick);
-        handler.post(tick);
+        handler.postDelayed(tick, 3000);
     }
 
     @Override
     protected void onPause() {
         handler.removeCallbacks(tick);
+        endProbe();
         web.onPause();
         CookieManager.getInstance().flush();
         super.onPause();

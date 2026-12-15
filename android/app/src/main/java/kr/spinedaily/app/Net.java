@@ -56,9 +56,6 @@ final class Net {
             String ck = CookieManager.getInstance().getCookie(cur);
             if (ck != null && !ck.isEmpty()) c.setRequestProperty("Cookie", ck);
             int code = c.getResponseCode();
-            // 응답 쿠키도 웹뷰와 함께 쓰도록 저장
-            java.util.List<String> sc = c.getHeaderFields().get("Set-Cookie");
-            if (sc != null) for (String v : sc) CookieManager.getInstance().setCookie(cur, v);
             if (code >= 300 && code < 400) {
                 String loc = c.getHeaderField("Location");
                 c.disconnect();
@@ -89,30 +86,6 @@ final class Net {
             if (bo.size() > max) break;
         }
         return bo.toByteArray();
-    }
-
-    /** 상단 메뉴 글자로 판단: "로그아웃"이 보이면 로그인 상태, "로그인"만 보이면 로그아웃 상태, 모르면 null */
-    static Boolean judgeHtml(String html) {
-        String t = html.replaceAll("(?is)<script.*?</script>", " ").replaceAll("(?is)<style.*?</style>", " ");
-        if (Pattern.compile(">\\s*(로그아웃|LOGOUT|Logout|Log out)\\s*<").matcher(t).find()) return Boolean.TRUE;
-        if (Pattern.compile(">\\s*(로그인|LOGIN|Login|Log in)\\s*<").matcher(t).find()) return Boolean.FALSE;
-        return null;
-    }
-
-    /** 앱의 쿠키(앱 안에서 로그인한 상태)로 도서관 첫 화면을 받아 판단 */
-    static Boolean checkLibrary(String ua) {
-        HttpURLConnection c = null;
-        try {
-            c = open(LIB, ua, null);
-            if (c.getResponseCode() != 200) return null;
-            byte[] b = readAll(c.getInputStream(), 3 * 1024 * 1024);
-            String html = new String(b, Charset.forName(charsetOf(c)));
-            return judgeHtml(html);
-        } catch (Exception e) {
-            return null;
-        } finally {
-            if (c != null) c.disconnect();
-        }
     }
 
     static void saveLogin(Context ctx, Boolean on) {
