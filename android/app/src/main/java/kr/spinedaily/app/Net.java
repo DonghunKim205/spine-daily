@@ -32,6 +32,13 @@ final class Net {
 
     private Net() {}
 
+    /** 가톨릭대 도서관 쪽 주소인지 (성의교정·성심교정·로그인 서버 포함) */
+    static boolean isLibHost(String host) {
+        if (host == null) return false;
+        host = host.toLowerCase();
+        return host.endsWith("cuk.ac.kr") || host.endsWith("catholic.ac.kr");
+    }
+
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }

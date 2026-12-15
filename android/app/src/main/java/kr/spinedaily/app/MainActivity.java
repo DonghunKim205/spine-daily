@@ -197,7 +197,9 @@ public class MainActivity extends Activity {
             } else if (n < 3) {                                   // 메뉴가 늦게 그려질 수 있어 몇 번 더 봄
                 handler.postDelayed(() -> judge(pv, n + 1), 2000);
             } else {
-                if (val != null && val.contains("out")) { Net.saveLogin(this, Boolean.FALSE); pushLogin(); }
+                long seen = Net.prefs(this).getLong("lib_seen_in", 0);
+                boolean recent = System.currentTimeMillis() - seen < 30 * 60 * 1000L;
+                if (val != null && val.contains("out") && !recent) { Net.saveLogin(this, Boolean.FALSE); pushLogin(); }
                 endProbe();
             }
         });

@@ -25,11 +25,7 @@ import android.widget.Toast;
 /** 도서관·PubMed·출판사 페이지를 여는 앱 안 브라우저. 로그인 쿠키를 앱 전체가 함께 씀 */
 public class BrowserActivity extends Activity {
     // 도서관 화면 상단 글자로 로그인 여부 판단 (사이트 확인 스크립트와 같은 규칙)
-    static final String JUDGE =
-            "(function(){var t=[].slice.call(document.querySelectorAll('a,button,span,li')).map(function(e){return (e.textContent||'').replace(/\\s+/g,'')})"
-            + ".filter(function(x){return x&&x.length<12});"
-            + "if(t.indexOf('로그아웃')>=0||t.some(function(x){return /^logout$/i.test(x)}))return 'in';"
-            + "if(t.indexOf('로그인')>=0||t.some(function(x){return /^login$/i.test(x)}))return 'out';return '';})()";
+    static final String JUDGE = "(function(){ function scan(d,out){try{var els=d.querySelectorAll('a,button,span,li,input,img,div,p,strong,em'); for(var i=0;i<els.length;i++){var e=els[i],v=[]; if(e.tagName==='INPUT')v.push(e.value||'');if(e.tagName==='IMG')v.push(e.alt||''); v.push(e.getAttribute('title')||'',e.getAttribute('aria-label')||'');if(e.children.length<4)v.push(e.textContent||''); for(var k=0;k<v.length;k++){var y=String(v[k]).replace(/\\s+/g,'');if(y&&y.length<14)out.push(y)}} var f=d.querySelectorAll('iframe');for(var j=0;j<f.length;j++){try{scan(f[j].contentDocument,out)}catch(x){}}}catch(x){}return out} var t=scan(document,[]);function hit(re){for(var i=0;i<t.length;i++)if(re.test(t[i]))return true;return false} if(hit(/^(로그아웃|logout|log-?out|signout|sign-?out)$/i))return 'in'; if(hit(/^(로그인|login|log-?in|signin|sign-?in)$/i))return 'out';return '';})()";
 
     private WebView web;
     private TextView title;
@@ -139,15 +135,19 @@ public class BrowserActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 CookieManager.getInstance().flush();
                 Uri u = Uri.parse(url);
-                if (u.getHost() != null && u.getHost().endsWith("lib.cuk.ac.kr")) {
+                if (u.getHost() != null && Net.isLibHost(u.getHost())) {
                     // 상단 메뉴가 늦게 그려질 수 있어 0.3초·1.5초·4초 뒤 다시 확인 (마지막 결과가 남음)
                     for (int d : new int[]{300, 1500, 4000}) {
                         v.postDelayed(() -> {
                             if (isFinishing()) return;
                             v.evaluateJavascript(JUDGE, val -> {
                                 if (val == null) return;
-                                if (val.contains("in")) Net.saveLogin(BrowserActivity.this, Boolean.TRUE);
-                                else if (val.contains("out")) Net.saveLogin(BrowserActivity.this, Boolean.FALSE);
+                                if (val.contains("in")) {
+                                    if (Net.prefs(BrowserActivity.this).getInt("lib_on", 0) != 1)
+                                        Toast.makeText(BrowserActivity.this, "✓ 도서관 로그인 확인됨", Toast.LENGTH_SHORT).show();
+                                    Net.saveLogin(BrowserActivity.this, Boolean.TRUE);
+                                    Net.prefs(BrowserActivity.this).edit().putLong("lib_seen_in", System.currentTimeMillis()).apply();
+                                } else if (val.contains("out")) Net.saveLogin(BrowserActivity.this, Boolean.FALSE);
                             });
                         }, d);
                     }
@@ -203,9 +203,12 @@ public class BrowserActivity extends Activity {
     private void closeAfterCheck() {
         String url = web.getUrl();
         Uri u = url == null ? null : Uri.parse(url);
-        if (u == null || u.getHost() == null || !u.getHost().endsWith("lib.cuk.ac.kr")) { finish(); return; }
+        if (u == null || u.getHost() == null || !Net.isLibHost(u.getHost())) { finish(); return; }
         web.evaluateJavascript(JUDGE, val -> {
-            if (val != null && val.contains("in")) Net.saveLogin(this, Boolean.TRUE);
+            if (val != null && val.contains("in")) {
+                Net.saveLogin(this, Boolean.TRUE);
+                Net.prefs(this).edit().putLong("lib_seen_in", System.currentTimeMillis()).apply();
+            }
             else if (val != null && val.contains("out")) Net.saveLogin(this, Boolean.FALSE);
             CookieManager.getInstance().flush();
             finish();
