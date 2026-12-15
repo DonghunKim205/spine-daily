@@ -438,12 +438,16 @@ let D=[],cur=-1;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
-const PKEY='sd-proxy',LIBPM="https://lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/";
+const PKEY='sd-proxy',LIBPM="https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib";
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
 function proxied(a){if(!a)return'';
- if(LIBPM){const pm=pmidOf(a);if(pm)return LIBPM+pm+'/';
-  const q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';return LIBPM+'?term='+encodeURIComponent(q)}
+ if(LIBPM){/* 도서관 PubMed 입구와 같은 방식: PubMed 주소에 학교 otool을 붙여서 연다 */
+  const om=/[?&]otool=([^&#]+)/.exec(LIBPM),otool=om?om[1]:'',at=LIBPM.search(/https?:\/\/(pubmed\.ncbi|www\.ncbi)/),pre=at>0?LIBPM.slice(0,at):'';
+  const pm=pmidOf(a),q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';
+  let u=pm?'https://pubmed.ncbi.nlm.nih.gov/'+pm+'/':'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+  if(otool)u+=(u.includes('?')?'&':'?')+'otool='+otool;
+  return pre+u}
  const p=proxyPrefix();if(!p)return'';
  if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
   const doi=a.doi||'',pm=pmidOf(a);
