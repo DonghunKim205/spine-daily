@@ -1,0 +1,408 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spine Daily 10 · 즐겨찾기</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1a33">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spine 10">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#0f172a;
+font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:
+ radial-gradient(900px 520px at 8% -8%,rgba(59,130,246,.55),transparent 60%),
+ radial-gradient(800px 480px at 105% 5%,rgba(20,184,166,.45),transparent 60%),
+ radial-gradient(900px 700px at 50% 115%,rgba(139,92,246,.40),transparent 60%),
+ linear-gradient(160deg,#0a1a33 0%,#11305a 55%,#0b2547 100%);
+background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.wrap{position:relative;max-width:1480px;margin:0 auto;
+padding:max(28px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 50px max(22px,env(safe-area-inset-left))}
+a{color:inherit}
+/* 상단 메뉴 */
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+html{background:#0b2547}
+.nav a.tab{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:14px;color:#cbd5e1;
+text-decoration:none;border:1px solid transparent;transition:background .15s}
+.nav a.tab:hover{background:rgba(255,255,255,.10)}
+.nav a.tab.on{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
+.nav svg{width:16px;height:16px;flex:0 0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;color:#fff;margin-bottom:20px}
+h1{margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.sub{color:#cbd5e1;font-size:15px;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;
+color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s;font-family:inherit;cursor:pointer}
+.pill:hover{background:rgba(255,255,255,.20)}.pill.off{opacity:.35;pointer-events:none}
+.pill.on{background:#fff;color:#0f172a;border-color:#fff}
+/* 홈 */
+.hero{color:#fff;padding:26px 0 30px}
+.hero .date{font-size:15px;color:#93c5fd;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(40px,7vw,76px);margin:6px 0 10px;letter-spacing:-.035em;
+background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:22px;flex-wrap:wrap;color:#cbd5e1;font-size:14px}
+.stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;
+color:#0f172a;background:rgba(255,255,255,.94);box-shadow:0 12px 34px rgba(2,8,23,.30);overflow:hidden;
+transition:transform .18s ease,box-shadow .18s ease;min-height:150px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(2,8,23,.4)}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.tile .ic svg{width:22px;height:22px}
+.tile h2{margin:4px 0 0;font-size:21px;letter-spacing:-.01em}
+.tile p{margin:0;color:#64748b;font-size:14px}
+.tile .go{margin-top:auto;font-weight:700;font-size:14px;color:var(--c)}
+.tile.big{grid-row:span 2;background:linear-gradient(150deg,#ffffff 0%,#eef4ff 100%)}
+.tile.wide{grid-column:span 2}
+.tile.big h2{font-size:28px}
+.tile ol{margin:6px 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tile li{display:flex;gap:10px;font-size:14.5px;font-weight:600;line-height:1.4;color:#1e293b}
+.tile li span{flex:0 0 auto;font-weight:800;color:var(--c);min-width:22px}
+.tile li b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile li em{display:block;font-style:normal;font-weight:500;font-size:12px;color:#64748b;margin-top:2px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.tile.big{grid-column:span 2;grid-row:auto}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:0;padding:18px}.tile h2{font-size:19px}
+.tile.big,.tile.wide{grid-column:span 2}.tile.big h2{font-size:24px}}
+/* 카드 */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:27px}.card{min-height:0}
+.wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+padding:6px 4px max(8px,env(safe-area-inset-bottom));background:rgba(8,20,40,.92);border-top:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav a.tab{flex-direction:column;gap:3px;padding:6px 0;font-size:10.5px;border-radius:12px;color:#94a3b8;justify-content:center}
+.nav a.tab.on{background:none;border-color:transparent;color:#fff}.nav a.tab.on svg{color:#60a5fa}
+.nav svg{width:22px;height:22px}}
+.card{box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:250px;outline:none;
+padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.94);position:relative;overflow:hidden;
+box-shadow:0 10px 30px rgba(2,8,23,.28);transition:transform .18s ease,box-shadow .18s ease}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 40px rgba(2,8,23,.38)}
+.card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px}
+.num{font-size:24px;font-weight:800;color:var(--c);letter-spacing:-.03em;line-height:1}
+.jr{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;color:var(--c);min-width:0;
+background:color-mix(in srgb,var(--c) 12%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{all:unset;cursor:pointer;margin-left:auto;font-size:22px;line-height:1;color:#94a3b8;padding:2px 2px 2px 6px;transition:transform .12s}
+.star:hover{transform:scale(1.15)}.star.on{color:#f59e0b}
+.ttl{font-size:15.5px;font-weight:700;line-height:1.4;color:#0f172a;
+display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.au{margin-top:auto;font-size:12.5px;color:#64748b}
+.more{font-size:13px;font-weight:600;color:var(--c)}
+/* 검색 */
+.sbar{display:flex;gap:10px;margin-bottom:12px}
+.search{flex:1;min-width:0;display:block;width:100%;padding:14px 18px;border:0;border-radius:14px;
+font:inherit;font-size:16px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(2,8,23,.28);outline:none}
+.search:focus{box-shadow:0 0 0 3px #93c5fd,0 10px 30px rgba(2,8,23,.28)}
+.sbtn{border:0;border-radius:14px;padding:0 20px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;
+background:linear-gradient(135deg,#3b82f6,#14b8a6);box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;color:#cbd5e1;font-size:14px}
+.opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opts select{font:inherit;font-size:14px;border-radius:999px;padding:7px 12px;border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.10);color:#e2e8f0}
+.opts select option{color:#0f172a}
+.count{color:#cbd5e1;font-size:14px;margin:-4px 0 12px}
+.engines{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 12px;color:#cbd5e1;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;
+color:#cbd5e1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.28);transition:all .15s}
+.chip i{font-style:normal}.chip.on{color:#0f172a;background:#fff;border:1px solid #fff}
+.chip:not(.on) i{opacity:.45}
+.engines i,.srcs i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10.5px;font-weight:800;color:#fff;font-style:normal}
+.s-S{background:#8b5cf6}.s-P{background:#2563eb}.s-O{background:#0d9488}.s-G{background:#ea4335}
+.srcs{display:inline-flex;gap:3px;flex:0 0 auto}.srcs i{width:16px;height:16px;font-size:9.5px}
+.empty{display:none;color:#cbd5e1;text-align:center;padding:50px 10px;font-size:15px}
+.morebtn{display:none;margin:22px auto 0}
+.backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:30px;color:#94a3b8;font-size:13px}
+/* 팝업 */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;
+background:rgba(2,8,23,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.panel{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;
+padding:26px 28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel:before{content:"";position:sticky;display:block;top:-26px;margin:-26px -28px 18px;height:6px;background:var(--c)}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
+.p-top{display:flex;gap:10px;align-items:center;margin-bottom:8px;margin-right:44px}
+.p-ttl{font-size:21px;line-height:1.35;font-weight:800;margin:0 40px 6px 0;color:#0f172a}
+.p-meta{color:#64748b;font-size:13.5px;margin-bottom:14px}
+.p-abs p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#1e293b}
+.p-abs b{color:var(--c)}
+.p-ko{margin-top:6px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);
+border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.p-ko:empty{display:none}
+.p-ko b{display:block;font-size:12.5px;color:var(--c);margin-bottom:4px;letter-spacing:.02em}
+.p-ko p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:#1e293b;display:flex;gap:10px}.p-ko p:last-child{margin:0}
+.p-ko i{font-style:normal;font-weight:700;color:var(--c);flex:0 0 auto;min-width:34px}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
+.btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}
+.btn.go{background:var(--c);color:#fff;text-decoration:none}.btn.sch{text-decoration:none}
+.btn.fav.on{background:#fef3c7;color:#b45309}
+@media(max-width:560px){.ov{padding:0;align-items:flex-end}.panel{max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+.panel:before{top:-22px;margin:-22px -18px 16px}.p-ttl{font-size:19px}}
+/* 지난 날짜 */
+.months{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.month{background:rgba(255,255,255,.94);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.month h2{margin:0 0 10px;font-size:18px}
+.month a{display:inline-block;margin:0 6px 8px 0;padding:6px 11px;border-radius:10px;background:#eff6ff;color:#1d4ed8;
+text-decoration:none;font-size:14px;font-weight:600}
+/* 휴대폰 가로 화면 */
+@media(orientation:landscape) and (max-height:520px){
+.wrap{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:28px}
+.nav{margin-bottom:12px}.head{margin-bottom:12px}h1{font-size:22px}.sub{font-size:13px;margin-top:2px}
+.nav a.tab span{display:inline}
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{min-height:0;padding:13px 14px 12px;gap:7px;border-radius:14px}.num{font-size:19px}
+.ttl{font-size:14px;-webkit-line-clamp:4}.au{font-size:11.5px}
+.hero{padding:6px 0 14px}.hero h1{font-size:40px;margin:2px 0 6px}.stats b{font-size:19px}
+.tiles{grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto}.tile.big,.tile.wide{grid-row:auto;grid-column:auto}
+.tile{min-height:0;padding:16px;border-radius:18px}.tile.big h2,.tile h2{font-size:18px}.tile ol{gap:6px}.tile li{font-size:13px}
+.tile li em{display:none}.tile p{font-size:12.5px}
+.ov{padding:10px}.panel{max-height:96vh;padding:18px 22px 16px}.panel:before{top:-18px;margin:-18px -22px 12px}}
+@media(prefers-color-scheme:dark){
+.card,.month,.tile{background:rgba(15,23,42,.88);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#e2e8f0}
+.tile.big{background:linear-gradient(150deg,rgba(15,23,42,.92),rgba(30,41,59,.92))}.tile li{color:#e2e8f0}
+.ttl,.month h2{color:#e2e8f0}.au,.tile p{color:#94a3b8}.month a{background:#1e293b;color:#93c5fd}
+.panel{background:#0f172a}.p-ttl{color:#f1f5f9}.p-abs p{color:#cbd5e1}.p-meta{color:#94a3b8}
+.search{background:rgba(15,23,42,.9);color:#e2e8f0}
+.btn,.x{background:#1e293b;color:#cbd5e1}.p-ko p{color:#e2e8f0}.p-foot{border-color:#1e293b}
+.btn.fav.on{background:#422006;color:#fbbf24}}
+
+/* ===== 휴대폰: 스크롤 없이 한 화면 ===== */
+@media(max-width:560px){
+.nav{margin-bottom:10px}.brand{font-size:16px}.brand img{width:26px;height:26px}
+.head{margin-bottom:10px;align-items:center}h1{font-size:22px}.sub{font-size:12.5px;margin-top:2px}
+.head .pill{padding:6px 10px;font-size:12.5px}
+.grid{grid-template-columns:1fr 1fr;gap:9px}
+.card{min-height:0;padding:10px 11px 9px;gap:5px;border-radius:13px;overflow:hidden}
+.card:before{height:3px}.num{font-size:16px}.jr{font-size:10px;padding:2px 7px}.star{font-size:18px;padding-left:2px}
+.ttl{font-size:12.5px;line-height:1.32;-webkit-line-clamp:5}.au,.more{display:none}
+body[data-mode=day] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+ padding-top:max(14px,env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+body[data-mode=home] .wrap{padding-top:max(14px,env(safe-area-inset-top))}
+.hero{padding:4px 0 14px}.hero .date{font-size:13px}.hero h1{font-size:38px;margin:2px 0 8px}
+.stats{gap:16px;font-size:12px}.stats b{font-size:20px}
+.tiles{grid-template-columns:repeat(3,1fr);gap:10px}.tile{padding:14px;gap:6px;border-radius:16px}
+.tile.big{grid-column:span 3}.tile.wide{grid-column:auto}.tile .go{display:none}.tile.big .go{display:block}
+.tile .ic{width:34px;height:34px;border-radius:10px}.tile .ic svg{width:18px;height:18px}
+.tile h2{font-size:15px}.tile.big h2{font-size:21px}.tile p{font-size:11.5px}
+.tile ol{gap:8px}.tile li{font-size:13px}
+.sbar{margin-bottom:8px}.search{padding:12px 14px}.sbtn{padding:0 14px}
+body[data-mode=search] .engines{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 10px;padding:0 14px}
+body[data-mode=search] .engines span{flex:0 0 auto}.chip{flex:0 0 auto;font-size:13px;padding:6px 11px 6px 7px}
+.opts{margin-bottom:10px;font-size:12.5px;gap:10px}.count{font-size:12.5px}}
+@media(max-width:560px) and (max-height:720px){
+.hero{padding-bottom:8px}.hero h1{font-size:30px;margin:0 0 6px}.stats b{font-size:17px}.stats{font-size:11px}
+.tile{padding:11px}.tile.big h2{font-size:18px}.tile li:nth-child(3),.tile li em{display:none}.tile ol{gap:6px}
+.tile .ic{width:30px;height:30px}.tile p{display:none}
+.ttl{font-size:12px;line-height:1.3;-webkit-line-clamp:3}}
+@media(orientation:landscape) and (max-height:520px){
+.nav{margin-bottom:6px}.brand{font-size:16px}.brand img{width:26px;height:26px}.nav a.tab{padding:6px 10px;font-size:13px}
+.head{margin-bottom:8px;align-items:center}h1{font-size:20px}.sub{font-size:12px}.head .pill{padding:5px 10px;font-size:12.5px}
+.card{min-height:0;padding:9px 11px 8px;gap:5px;border-radius:12px;overflow:hidden}.card:before{height:3px}
+.num{font-size:15px}.jr{font-size:10px;padding:2px 7px}.star{font-size:17px}
+.ttl{font-size:12.5px;line-height:1.3;-webkit-line-clamp:5}.au,.more{display:none}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+body[data-mode=day] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+ padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+body[data-mode=home] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+.hero{display:flex;align-items:flex-end;gap:26px;padding:0 0 10px;flex-wrap:wrap}.hero .date{width:100%;font-size:12.5px}
+.hero h1{font-size:32px;margin:0}.stats{gap:16px;font-size:11.5px}.stats b{font-size:17px}
+.tiles{flex:1;min-height:0;grid-template-columns:1.7fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px}
+.tile{min-height:0;padding:13px;gap:5px;border-radius:15px}.tile .ic{width:30px;height:30px;border-radius:9px}.tile .ic svg{width:16px;height:16px}
+.tile.big h2,.tile h2{font-size:16px;margin:0}.tile p{font-size:11.5px}.tile ol{gap:6px;margin:2px 0}.tile li{font-size:12px}
+.tile li:nth-child(3),.tile li em{display:none}.tile .go{font-size:12.5px}
+.sbar{margin-bottom:6px}.search{padding:10px 14px}.opts{margin-bottom:6px;font-size:12.5px}.count{margin:0 0 8px;font-size:12.5px}}
+</style></head><body data-mode="fav"><div class="wrap">
+<nav class="nav"><a class="brand" href="index.html"><img src="icon-192.png" alt="">Spine Daily 10</a><div class="tabs"><a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a class="tab" href="today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Today</span></a><a class="tab on" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>즐겨찾기</span></a><a class="tab" href="archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg><span>Archive</span></a><a class="tab" href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a></div></nav>
+<div class="head"><div><h1>즐겨찾기</h1><div class="sub" id="n"></div></div></div>
+<div class="sbar"><input id="q" class="search" type="search" placeholder="제목 · 저널 · 저자 · 초록 · 요약에서 검색" autocomplete="off"></div>
+<div id="empty" class="empty"></div><div class="grid" id="grid"></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" aria-label="닫기">×</button>
+<div class="p-top"><span class="num"></span><span class="jr"></span></div>
+<h2 class="p-ttl"></h2><div class="p-meta"></div><div class="p-abs"></div><div class="p-ko"></div>
+<div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn sch" target="_blank" rel="noopener">Scholar ↗</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div class="backup"><span>즐겨찾기는 이 기기에만 저장돼요. 다른 기기로 옮길 때:</span>
+<button id="ex" class="pill">내보내기</button><label class="pill">가져오기<input id="im" type="file" accept="application/json,.json" hidden></label></div>
+</div><script>
+const A=["#3b82f6", "#14b8a6", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#22c55e", "#ec4899", "#6366f1", "#f97316"],KEY='sd-favs',MODE=document.body.dataset.mode,SPINE_J=["Eur Spine J", "Spine (Phila Pa 1976)", "Global Spine J", "Spine J", "Spine Deform", "J Neurosurg Spine", "Clin Spine Surg", "Int J Spine Surg", "Neurospine", "Spinal Cord", "J Spinal Cord Med", "Asian Spine J", "N Am Spine Soc J", "Spine Surg Relat Res", "J Spine Surg", "J Craniovertebr Junction Spine", "JOR Spine"];
+const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const ov=document.getElementById('ov'),pn=ov?ov.querySelector('.panel'):null;
+let D=[],cur=-1;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
+function scholar(t){return 'https://scholar.google.com/scholar?q='+encodeURIComponent(t)}
+function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
+function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
+function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
+function toggle(a,fromModal){if(!a)return;const f=favs();
+ if(f[a.id])delete f[a.id];else f[a.id]=Object.assign({},a,{saved:Date.now()});
+ setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
+function paint(){const f=favs();
+ document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
+  b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});
+ if(pn){const fb=pn.querySelector('.fav');if(cur>=0&&D[cur]){const on=!!f[D[cur].id];fb.classList.toggle('on',on);fb.textContent=on?'★ 저장됨':'☆ 즐겨찾기'}}
+ counts()}
+function srcs(a){if(MODE!=='search'||!a.src)return'';const L={'보관함':'S','PubMed':'P','OpenAlex':'O'};
+ return '<span class="srcs">'+a.src.map(s=>'<i class="s-'+L[s]+'" title="'+s+'">'+L[s]+'</i>').join('')+'</span>'}
+function render(){if(!grid)return;
+ grid.innerHTML=D.map((a,i)=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
+<div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
+<div class="ttl">${esc(a.title)}</div><div class="au">${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
+<div class="more">초록 보기 →</div></div>`).join('');
+ if(empty)empty.style.display=D.length?'none':'block';paint()}
+function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
+ return words.every(w=>s.includes(w))}
+function words(){return (q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean)}
+function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cur];pn.style.setProperty('--c',A[cur%A.length]);
+ pn.querySelector('.num').textContent=label(cur);
+ pn.querySelector('.jr').textContent=a.journal;pn.querySelector('.p-ttl').textContent=a.title;
+ pn.querySelector('.p-meta').textContent=[a.year,a.authors,a.date?md(a.date)+' 소개':'',a.src&&MODE==='search'?'출처: '+a.src.join(' + '):''].filter(Boolean).join(' · ');
+ pn.querySelector('.p-abs').innerHTML=(a.abstract||[]).length?(a.abstract).map(([l,t])=>'<p>'+(l?'<b>'+esc(l)+'.</b> ':'')+esc(t)+'</p>').join(''):'<p>초록이 없습니다.</p>';
+ pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
+  const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
+  return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
+ pn.querySelector('.go').href=a.url;pn.querySelector('.sch').href=scholar(a.title);ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
+function hide(){ov.classList.remove('on');document.body.style.overflow='';cur=-1;if(MODE==='fav')load()}
+if(grid){
+ grid.addEventListener('click',e=>{const s=e.target.closest('[data-star]');
+  if(s){e.stopPropagation();toggle(D[+s.dataset.star]);return}
+  const c=e.target.closest('.card');if(c)show(+c.dataset.i)});
+ grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();show(+e.target.dataset.i)}});}
+if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
+ ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
+ pn.querySelector('.fav').onclick=()=>toggle(D[cur],true);
+ document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+  if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
+window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
+
+/* ---------- 페이지별 ---------- */
+function load(){
+ if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render()}
+ else if(MODE==='fav'){const all=favs(),w=words();
+  D=Object.values(all).sort((a,b)=>b.saved-a.saved).filter(a=>match(a,w));
+  empty.textContent=Object.keys(all).length?'검색 결과가 없어요.':'아직 즐겨찾기한 논문이 없어요. 카드의 ☆를 누르면 여기에 모여요.';
+  document.getElementById('n').textContent=Object.keys(all).length+'편 저장됨';render()}
+ else if(MODE==='search'){search(false)}
+ else counts()}
+
+/* 검색: 여러 곳을 골라 한꺼번에 (보관함 · PubMed · OpenAlex · Google Scholar) */
+const ENAME={archive:'보관함',pubmed:'PubMed',openalex:'OpenAlex',scholar:'Google Scholar'};
+let ON=(()=>{try{const v=JSON.parse(localStorage.getItem('sd-engines'));if(Array.isArray(v)&&v.length)return new Set(v)}catch(e){}return new Set(['archive','pubmed','openalex'])})();
+let tok=0,busy=false,ALL=null,pm={ids:[],total:0,shown:0},oa={page:0,total:0},stat={};
+const cnt=document.getElementById('cnt'),moreBtn=document.getElementById('more');
+async function getAll(){if(!ALL){const r=await fetch('all.json',{cache:'no-cache'});ALL=await r.json()}return ALL}
+async function eutils(ep,params){
+ const u='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'+ep+'?'+new URLSearchParams(Object.assign({tool:'spine_daily_web'},params));
+ for(let t=0;t<4;t++){const r=await fetch(u);if(r.status===429){await new Promise(z=>setTimeout(z,1200*(t+1)));continue}
+  if(!r.ok)throw new Error('PubMed '+r.status);return r}
+ throw new Error('PubMed가 잠시 바빠요')}
+function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+function parsePM(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');
+ return [...doc.querySelectorAll('PubmedArticle')].map(pa=>{
+  const pmid=txt(pa.querySelector('MedlineCitation>PMID')),art=pa.querySelector('Article');
+  const pd=art.querySelector('JournalIssue PubDate');const year=(txt(pd&&pd.querySelector('Year'))||txt(pd&&pd.querySelector('MedlineDate'))).slice(0,4);
+  const au=[...art.querySelectorAll('AuthorList>Author')].map(x=>{const l=txt(x.querySelector('LastName'));return l?(l+' '+txt(x.querySelector('Initials'))).trim():txt(x.querySelector('CollectiveName'))}).filter(Boolean);
+  const doi=txt(pa.querySelector('PubmedData ArticleId[IdType="doi"]')).toLowerCase();
+  return{id:'pmid:'+pmid,doi,title:txt(art.querySelector('ArticleTitle')),
+   journal:txt(art.querySelector('Journal>ISOAbbreviation'))||txt(art.querySelector('Journal>Title')),year,
+   authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),
+   abstract:[...art.querySelectorAll('Abstract>AbstractText')].map(x=>[x.getAttribute('Label')||'',txt(x)]).filter(x=>x[1]),
+   url:'https://pubmed.ncbi.nlm.nih.gov/'+pmid+'/',src:['PubMed']}})}
+function oaAbs(inv){if(!inv)return'';const pos=[];for(const [w,ps] of Object.entries(inv))for(const p of ps)pos[p]=w;return pos.filter(x=>x!=null).join(' ')}
+function parseOA(r){return (r.results||[]).map(w=>{const doi=(w.doi||'').replace('https://doi.org/','').toLowerCase();
+ const loc=w.primary_location||{},src=loc.source||{},au=(w.authorships||[]).map(a=>a.author&&a.author.display_name).filter(Boolean);
+ return{id:doi?'doi:'+doi:w.id,doi,title:w.display_name||'',journal:src.display_name||'',year:String(w.publication_year||''),
+  authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),abstract:w.abstract_inverted_index?[['',oaAbs(w.abstract_inverted_index)]]:[],
+  url:doi?'https://doi.org/'+doi:(loc.landing_page_url||w.id),src:['OpenAlex']}})}
+const SPINE_WORDS='(spine OR spinal OR vertebral OR lumbar OR cervical OR thoracolumbar OR scoliosis OR disc OR myelopathy)';
+async function fetchPM(first){
+ if(first){let term=q.value.trim();
+  if(document.getElementById('spineOnly').checked)term='('+term+') AND ('+SPINE_J.map(j=>'"'+j+'"[ta]').join(' OR ')+')';
+  if(document.getElementById('absOnly').checked)term+=' AND hasabstract';
+  const r=await(await eutils('esearch.fcgi',{db:'pubmed',retmode:'json',retmax:200,sort:document.getElementById('sort').value,term})).json();
+  pm={ids:r.esearchresult.idlist||[],total:+r.esearchresult.count||0,shown:0}}
+ const next=pm.ids.slice(pm.shown,pm.shown+20);if(!next.length)return[];
+ const xml=await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:next.join(',')})).text();
+ pm.shown+=next.length;const by=Object.fromEntries(parsePM(xml).map(a=>[a.id,a]));
+ return next.map(i=>by['pmid:'+i]).filter(Boolean)}
+async function fetchOA(first){
+ if(first)oa={page:0,total:0};oa.page++;const w=q.value.trim();
+ const prm={search:document.getElementById('spineOnly').checked?'('+w+') AND '+SPINE_WORDS:w,'per-page':25,page:oa.page,
+  select:'id,doi,display_name,publication_year,primary_location,authorships,abstract_inverted_index'};
+ if(document.getElementById('absOnly').checked)prm.filter='has_abstract:true';
+ if(document.getElementById('sort').value==='pub_date')prm.sort='publication_date:desc';
+ const r=await fetch('https://api.openalex.org/works?'+new URLSearchParams(prm));if(!r.ok)throw new Error('OpenAlex '+r.status);
+ const j=await r.json();oa.total=(j.meta&&j.meta.count)||0;return parseOA(j)}
+function key(a){const d=String(a.doi||'').toLowerCase().trim();return d?'doi:'+d:a.id}
+function merge(list){const seen=new Map(D.map((a,i)=>[key(a),i]));
+ for(const a of list){const k=key(a);
+  if(seen.has(k)){const b=D[seen.get(k)];b.src=[...new Set([...(b.src||[]),...(a.src||[])])];
+   if(!(b.abstract||[]).length&&(a.abstract||[]).length)b.abstract=a.abstract}
+  else{seen.set(k,D.length);D.push(a)}}}
+function interleave(a,b){const r=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])r.push(a[i]);if(b[i])r.push(b[i])}return r}
+function remoteOn(){return ON.has('pubmed')||ON.has('openalex')}
+function paintChips(){document.querySelectorAll('[data-eng]').forEach(b=>b.classList.toggle('on',ON.has(b.dataset.eng)));
+ document.getElementById('pmopts').style.display=remoteOn()?'flex':'none';
+ q.placeholder=remoteOn()?'검색어 (예: ACDF subsidence)':'제목 · 저널 · 저자 · 초록 · 요약에서 검색'}
+function scholar_open(){if(ON.has('scholar')&&q.value.trim())window.open(scholar(q.value.trim()),'_blank','noopener')}
+async function search(more){
+ if(MODE!=='search'||(more&&busy))return;const w=words(),my=++tok;
+ if(!more){D=[];stat={}}
+ if(!w.length){moreBtn.style.display='none';
+  if(ON.has('archive')){const all=await getAll();if(my!==tok)return;
+   D=all.slice().reverse().map(a=>Object.assign({},a,{src:['보관함']}));render();
+   cnt.textContent=`보관함 전체 ${all.length}편 · 최근 순`+(remoteOn()?' — 검색어를 넣고 검색을 누르면 고른 곳에서 함께 찾아요':'');return}
+  render();empty.style.display='none';cnt.textContent='검색어를 입력하고 검색을 누르세요.';return}
+ busy=true;cnt.textContent='검색 중… '+[...ON].filter(e=>e!=='scholar').map(e=>ENAME[e]).join(' · ');
+ try{
+  if(!more&&ON.has('archive')){const all=await getAll();
+   const hit=all.filter(a=>match(a,w)).map(a=>Object.assign({},a,{src:['보관함']}));stat.archive=hit.length;merge(hit)}
+  const P=ON.has('pubmed')?fetchPM(!more).catch(e=>{stat.err=(stat.err||'')+' PubMed 연결 오류';return[]}):Promise.resolve([]);
+  const O=ON.has('openalex')?fetchOA(!more).catch(e=>{stat.err=(stat.err||'')+' OpenAlex 연결 오류';return[]}):Promise.resolve([]);
+  const [pl,ol]=await Promise.all([P,O]);if(my!==tok){busy=false;return}
+  merge(interleave(pl,ol));
+  const parts=[];if(ON.has('archive'))parts.push('보관함 '+(stat.archive||0));
+  if(ON.has('pubmed'))parts.push('PubMed '+pm.total.toLocaleString());
+  if(ON.has('openalex'))parts.push('OpenAlex '+oa.total.toLocaleString());
+  cnt.textContent=parts.join(' · ')+`건 중 ${D.length}건 표시 (같은 논문은 하나로)`+(stat.err||'');
+  empty.textContent='검색 결과가 없어요.';render();
+  moreBtn.style.display=((ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500)))?'block':'none'
+ }catch(e){cnt.textContent=String(e.message||e)}
+ busy=false}
+if(MODE==='search'){
+ const p=new URLSearchParams(location.search);
+ if(p.get('eng')){const v=p.get('eng').split(',').filter(x=>ENAME[x]);if(v.length)ON=new Set(v)}
+ if(p.get('q'))q.value=p.get('q');
+ document.querySelectorAll('[data-eng]').forEach(b=>b.onclick=()=>{const e=b.dataset.eng;
+  if(ON.has(e)){if(ON.size>1)ON.delete(e)}else ON.add(e);
+  try{localStorage.setItem('sd-engines',JSON.stringify([...ON]))}catch(x){}
+  paintChips();if(!remoteOn()||!words().length)search(false);
+  else cnt.textContent='검색할 곳을 바꿨어요. 검색을 누르면 반영돼요.'});
+ document.getElementById('sform').onsubmit=e=>{e.preventDefault();scholar_open();if(remoteOn()||ON.has('archive'))search(false);q.blur()};
+ q.addEventListener('input',()=>{if(!remoteOn())search(false)});
+ moreBtn.onclick=()=>search(true);
+ paintChips();if(p.get('q')&&remoteOn()){search(false)}}
+
+if(MODE==='fav'){q.addEventListener('input',load);
+ const ex=document.getElementById('ex'),im=document.getElementById('im');
+ ex.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(favs())],{type:'application/json'}));
+  const l=document.createElement('a');l.href=u;l.download='spine-daily-favorites.json';document.body.appendChild(l);l.click();l.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000)};
+ im.onchange=()=>{const fl=im.files[0];if(!fl)return;
+  fl.text().then(t=>{const n=JSON.parse(t),f=favs();if(n&&typeof n==='object'){Object.assign(f,n);setFavs(f);load()}}).catch(e=>console.log(e));im.value=''}}
+load();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body></html>
