@@ -37,6 +37,8 @@ from pathlib import Path
 SITE_TITLE = "Spine Daily 10"
 LIBRARY_NAME = "가톨릭대 도서관"          # 홈 화면 로그인 버튼
 LIBRARY_URL = "https://lib.cuk.ac.kr"
+# 도서관을 거쳐 여는 PubMed 주소 (기관 원문 버튼). 뒤에 PMID나 검색어가 붙음
+LIBRARY_PUBMED = "https://lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/"
 N_ARTICLES = 10      # 하루에 올릴 초록 수
 MAX_MONTHS_BACK = 1  # 이번 달 호로 모자라면 지난달 호까지 몇 달 거슬러 올라갈지
 
@@ -721,7 +723,7 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
 .pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none}
-.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}.btn.instset{padding:9px 9px;margin-left:-4px}
+.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
 /* 지난 날짜 */
@@ -965,10 +967,13 @@ let D=[],cur=-1;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
-const PKEY='sd-proxy';
+const PKEY='sd-proxy',LIBPM=__LIBPM__;
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
-function proxied(a){const p=proxyPrefix();if(!p||!a)return'';
+function proxied(a){if(!a)return'';
+ if(LIBPM){const pm=pmidOf(a);if(pm)return LIBPM+pm+'/';
+  const q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';return LIBPM+'?term='+encodeURIComponent(q)}
+ const p=proxyPrefix();if(!p)return'';
  if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
   const doi=a.doi||'',pm=pmidOf(a);
   if((/\{doi|\{doi_enc/.test(p)&&!doi)&&!(/\{pmid\}/.test(p)&&pm))return a.url;
@@ -1109,8 +1114,7 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
   delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
   pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
- pn.querySelector('.inst').onclick=e=>{if(!proxyPrefix()){e.preventDefault();if(askProxy()&&D[cur]){const u=proxied(D[cur]);pn.querySelector('.inst').href=u;window.open(u,'_blank','noopener')}}};
- pn.querySelector('.instset').onclick=()=>{askProxy();if(D[cur])pn.querySelector('.inst').href=proxied(D[cur])||'#'};pn.querySelector('.cp').onclick=copyAll;
+ pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault()}};pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
@@ -1355,7 +1359,7 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
 <div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
-<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn inst" target="_blank" rel="noopener">🏛 기관 원문</a><button class="btn instset" type="button" title="기관 접속 주소 설정" aria-label="기관 접속 주소 설정">⚙</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn inst" target="_blank" rel="noopener" title="가톨릭대 도서관을 거쳐 PubMed에서 열기">🏛 기관 원문</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
 <button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
 <a class="btn pdfdl" download="paper.pdf" title="다른 앱으로 열기/저장">⤓ 내보내기</a></div><div class="pdfpages"></div></div>"""
@@ -1393,7 +1397,7 @@ def page(title, mode, active, body, rel="", extra=""):
 <style>{CSS}</style></head><body data-mode="{mode}"><div class="wrap">
 {nav(active, rel)}
 {body}
-</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS))}</script>
+</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS)).replace("__LIBPM__", json.dumps(LIBRARY_PUBMED))}</script>
 <script>if('serviceWorker' in navigator){{navigator.serviceWorker.register('{rel}sw.js').catch(()=>{{}})}}</script>
 </body></html>"""
 
