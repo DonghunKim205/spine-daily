@@ -110,13 +110,23 @@ background:linear-gradient(135deg,#3b82f6,#14b8a6);box-shadow:0 10px 30px rgba(2
 background:rgba(255,255,255,.10);color:#e2e8f0}
 .opts select option{color:#0f172a}
 .count{color:#cbd5e1;font-size:14px;margin:-4px 0 12px}
+.advbtn{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 13px;border-radius:999px;color:#e2e8f0;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}.advbtn.on{background:#fbbf24;color:#422006;border-color:#fbbf24}
+.advp{display:none;margin:-4px 0 16px;padding:16px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.advp.open{display:block}
+.advp .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.advp label{flex:0 0 46px;font-weight:700;font-size:13.5px;color:#334155}
+.advp input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a}
+.advp #a-from,.advp #a-to{flex:0 0 96px}
+.advp .yrs{display:flex;gap:6px;flex-wrap:wrap}.advp .yrs button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:#334155}
+.advp .row.end{justify-content:flex-end;margin:4px 0 0}.sbtn.small{padding:10px 16px;font-size:14px}
 .engines{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 12px;color:#cbd5e1;font-size:13px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;
 color:#cbd5e1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.28);transition:all .15s}
 .chip i{font-style:normal}.chip.on{color:#0f172a;background:#fff;border:1px solid #fff}
 .chip:not(.on) i{opacity:.45}
 .engines i,.srcs i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10.5px;font-weight:800;color:#fff;font-style:normal}
-.s-S{background:#8b5cf6}.s-P{background:#2563eb}.s-O{background:#0d9488}.s-G{background:#ea4335}
+.s-D{background:#8b5cf6}.s-S{background:#d97706}.s-P{background:#2563eb}.s-O{background:#0d9488}.s-G{background:#ea4335}
 .srcs{display:inline-flex;gap:3px;flex:0 0 auto}.srcs i{width:16px;height:16px;font-size:9.5px}
 .empty{display:none;color:#cbd5e1;text-align:center;padding:50px 10px;font-size:15px}
 .morebtn{display:none;margin:22px auto 0}
@@ -132,7 +142,12 @@ padding:26px 28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
 .p-top{display:flex;gap:10px;align-items:center;margin-bottom:8px;margin-right:44px}
 .p-ttl{font-size:21px;line-height:1.35;font-weight:800;margin:0 40px 6px 0;color:#0f172a}
-.p-meta{color:#64748b;font-size:13.5px;margin-bottom:14px}
+.p-meta{color:#64748b;font-size:13.5px;margin:0 40px 10px 0}
+.p-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.p-tools .btn{padding:7px 12px;font-size:13px}.p-tools .sel{background:var(--c);color:#fff}
+.p-hint{font-size:12.5px;color:#64748b}
+.p-sel{-webkit-user-select:text;user-select:text}
+.p-sel .p-ttl{margin-bottom:12px}
 .p-abs p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#1e293b}
 .p-abs b{color:var(--c)}
 .p-ko{margin-top:6px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);
@@ -172,6 +187,8 @@ text-decoration:none;font-size:14px;font-weight:600}
 .ttl,.month h2{color:#e2e8f0}.au,.tile p{color:#94a3b8}.month a{background:#1e293b;color:#93c5fd}
 .panel{background:#0f172a}.p-ttl{color:#f1f5f9}.p-abs p{color:#cbd5e1}.p-meta{color:#94a3b8}
 .search{background:rgba(15,23,42,.9);color:#e2e8f0}
+.advp{background:rgba(15,23,42,.94)}.advp label{color:#cbd5e1}.advp input{background:#0f172a;border-color:#334155;color:#e2e8f0}
+.advp .yrs button{background:#1e293b;border-color:#334155;color:#cbd5e1}
 .btn,.x{background:#1e293b;color:#cbd5e1}.p-ko p{color:#e2e8f0}.p-foot{border-color:#1e293b}
 .btn.fav.on{background:#422006;color:#fbbf24}}
 
@@ -229,7 +246,9 @@ body[data-mode=home] .wrap{height:100vh;height:100dvh;display:flex;flex-directio
 <div id="empty" class="empty"></div><div class="grid" id="grid"></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
 <button class="x" aria-label="닫기">×</button>
 <div class="p-top"><span class="num"></span><span class="jr"></span></div>
-<h2 class="p-ttl"></h2><div class="p-meta"></div><div class="p-abs"></div><div class="p-ko"></div>
+<div class="p-meta"></div>
+<div class="p-tools"><button class="btn sel">전체 선택</button><button class="btn cp">복사</button><span class="p-hint"></span></div>
+<div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
 <div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn sch" target="_blank" rel="noopener">Scholar ↗</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="backup"><span>즐겨찾기는 이 기기에만 저장돼요. 다른 기기로 옮길 때:</span>
@@ -254,7 +273,7 @@ function paint(){const f=favs();
   b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});
  if(pn){const fb=pn.querySelector('.fav');if(cur>=0&&D[cur]){const on=!!f[D[cur].id];fb.classList.toggle('on',on);fb.textContent=on?'★ 저장됨':'☆ 즐겨찾기'}}
  counts()}
-function srcs(a){if(MODE!=='search'||!a.src)return'';const L={'보관함':'S','PubMed':'P','OpenAlex':'O'};
+function srcs(a){if(MODE!=='search'||!a.src)return'';const L={'보관함':'D','PubMed':'P','OpenAlex':'O','Semantic Scholar':'S'};
  return '<span class="srcs">'+a.src.map(s=>'<i class="s-'+L[s]+'" title="'+s+'">'+L[s]+'</i>').join('')+'</span>'}
 function render(){if(!grid)return;
  grid.innerHTML=D.map((a,i)=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
@@ -273,8 +292,16 @@ function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cu
  pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
   const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
   return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
- pn.querySelector('.go').href=a.url;pn.querySelector('.sch').href=scholar(a.title);ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
-function hide(){ov.classList.remove('on');document.body.style.overflow='';cur=-1;if(MODE==='fav')load()}
+ pn.querySelector('.go').href=a.url;pn.querySelector('.sch').href=scholar(a.title);pn.querySelector('.p-hint').textContent='';
+ window.getSelection().removeAllRanges();ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
+function selAll(){const el=pn.querySelector('.p-sel'),r=document.createRange();r.selectNodeContents(el);
+ const sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+ pn.querySelector('.p-hint').textContent='선택됨 · 선택 부분을 한 번 누르면 번역 메뉴가 나와요'}
+function plain(){const a=D[cur];return a.title+'\n\n'+(a.abstract||[]).map(([l,t])=>(l?l+': ':'')+t).join('\n\n')}
+async function copyAll(){const t=plain();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){selAll();try{ok=document.execCommand('copy')}catch(x){}}
+ pn.querySelector('.p-hint').textContent=ok?'복사됨 · 번역 앱에 붙여넣으세요':'복사가 안 되면 전체 선택 후 직접 복사해주세요'}
+function hide(){ov.classList.remove('on');window.getSelection().removeAllRanges();document.body.style.overflow='';cur=-1;if(MODE==='fav')load()}
 if(grid){
  grid.addEventListener('click',e=>{const s=e.target.closest('[data-star]');
   if(s){e.stopPropagation();toggle(D[+s.dataset.star]);return}
@@ -283,6 +310,7 @@ if(grid){
 if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
  pn.querySelector('.fav').onclick=()=>toggle(D[cur],true);
+ pn.querySelector('.sel').onclick=selAll;pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
@@ -297,11 +325,16 @@ function load(){
  else if(MODE==='search'){search(false)}
  else counts()}
 
-/* 검색: 여러 곳을 골라 한꺼번에 (보관함 · PubMed · OpenAlex · Google Scholar) */
-const ENAME={archive:'보관함',pubmed:'PubMed',openalex:'OpenAlex',scholar:'Google Scholar'};
-let ON=(()=>{try{const v=JSON.parse(localStorage.getItem('sd-engines'));if(Array.isArray(v)&&v.length)return new Set(v)}catch(e){}return new Set(['archive','pubmed','openalex'])})();
-let tok=0,busy=false,ALL=null,pm={ids:[],total:0,shown:0},oa={page:0,total:0},stat={};
+/* 검색: 여러 곳을 골라 한꺼번에 + Advanced 조건 */
+const ENAME={archive:'보관함',pubmed:'PubMed',openalex:'OpenAlex',semantic:'Semantic Scholar',scholar:'Google Scholar'};
+let ON=(()=>{try{const v=JSON.parse(localStorage.getItem('sd-engines'));if(Array.isArray(v)&&v.length)return new Set(v.filter(x=>ENAME[x]))}catch(e){}return new Set(['archive','pubmed','openalex'])})();
+let tok=0,busy=false,ALL=null,pm={ids:[],total:0,shown:0},oa={page:0,total:0},s2={off:0,total:0},stat={};
 const cnt=document.getElementById('cnt'),moreBtn=document.getElementById('more');
+const $=id=>document.getElementById(id);
+function adv(){const v=id=>($(id)?$(id).value:'').trim();
+ const a={from:v('a-from'),to:v('a-to'),au:v('a-au'),jr:v('a-jr'),doi:v('a-doi').replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase(),ti:v('a-ti')};
+ a.n=['au','jr','doi','ti'].filter(k=>a[k]).length+((a.from||a.to)?1:0);return a}
+function hasQuery(){return words().length>0||adv().n>0}
 async function getAll(){if(!ALL){const r=await fetch('all.json',{cache:'no-cache'});ALL=await r.json()}return ALL}
 async function eutils(ep,params){
  const u='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'+ep+'?'+new URLSearchParams(Object.assign({tool:'spine_daily_web'},params));
@@ -326,59 +359,107 @@ function parseOA(r){return (r.results||[]).map(w=>{const doi=(w.doi||'').replace
  return{id:doi?'doi:'+doi:w.id,doi,title:w.display_name||'',journal:src.display_name||'',year:String(w.publication_year||''),
   authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),abstract:w.abstract_inverted_index?[['',oaAbs(w.abstract_inverted_index)]]:[],
   url:doi?'https://doi.org/'+doi:(loc.landing_page_url||w.id),src:['OpenAlex']}})}
+function parseS2(list){return (list||[]).filter(Boolean).map(p=>{const ex=p.externalIds||{},doi=String(ex.DOI||'').toLowerCase();
+ const au=(p.authors||[]).map(a=>a.name).filter(Boolean);
+ return{id:doi?'doi:'+doi:(ex.PubMed?'pmid:'+ex.PubMed:'s2:'+p.paperId),doi,title:p.title||'',journal:p.venue||(p.journal&&p.journal.name)||'',
+  year:String(p.year||''),authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),abstract:p.abstract?[['',p.abstract]]:[],
+  url:doi?'https://doi.org/'+doi:(p.url||'https://www.semanticscholar.org/paper/'+p.paperId),src:['Semantic Scholar']}})}
 const SPINE_WORDS='(spine OR spinal OR vertebral OR lumbar OR cervical OR thoracolumbar OR scoliosis OR disc OR myelopathy)';
-async function fetchPM(first){
- if(first){let term=q.value.trim();
-  if(document.getElementById('spineOnly').checked)term='('+term+') AND ('+SPINE_J.map(j=>'"'+j+'"[ta]').join(' OR ')+')';
-  if(document.getElementById('absOnly').checked)term+=' AND hasabstract';
-  const r=await(await eutils('esearch.fcgi',{db:'pubmed',retmode:'json',retmax:200,sort:document.getElementById('sort').value,term})).json();
+function opt(id){return $(id)&&$(id).checked}
+async function fetchPM(first,my){
+ if(first){const a=adv(),parts=[];const kw=q.value.trim();if(kw)parts.push('('+kw+')');
+  if(a.au)parts.push(a.au.split(/[;,]/).map(x=>'"'+x.trim()+'"[au]').filter(x=>x!=='""[au]').join(' AND '));
+  if(a.jr)parts.push('"'+a.jr+'"[journal]');if(a.ti)parts.push('('+a.ti+')[ti]');if(a.doi)parts.push('"'+a.doi+'"[aid]');
+  if(opt('spineOnly')&&!a.jr&&!a.doi)parts.push('('+SPINE_J.map(j=>'"'+j+'"[ta]').join(' OR ')+')');
+  if(opt('absOnly')&&!a.doi)parts.push('hasabstract');
+  const prm={db:'pubmed',retmode:'json',retmax:200,sort:$('sort').value,term:parts.join(' AND ')};
+  if(a.from||a.to){prm.datetype='pdat';prm.mindate=a.from||'1800';prm.maxdate=a.to||'3000'}
+  const r=await(await eutils('esearch.fcgi',prm)).json();if(my!==tok)return[];
   pm={ids:r.esearchresult.idlist||[],total:+r.esearchresult.count||0,shown:0}}
  const next=pm.ids.slice(pm.shown,pm.shown+20);if(!next.length)return[];
  const xml=await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:next.join(',')})).text();
- pm.shown+=next.length;const by=Object.fromEntries(parsePM(xml).map(a=>[a.id,a]));
+ if(my!==tok)return[];pm.shown+=next.length;const by=Object.fromEntries(parsePM(xml).map(a=>[a.id,a]));
  return next.map(i=>by['pmid:'+i]).filter(Boolean)}
-async function fetchOA(first){
- if(first)oa={page:0,total:0};oa.page++;const w=q.value.trim();
- const prm={search:document.getElementById('spineOnly').checked?'('+w+') AND '+SPINE_WORDS:w,'per-page':25,page:oa.page,
-  select:'id,doi,display_name,publication_year,primary_location,authorships,abstract_inverted_index'};
- if(document.getElementById('absOnly').checked)prm.filter='has_abstract:true';
- if(document.getElementById('sort').value==='pub_date')prm.sort='publication_date:desc';
+const srcCache={};
+async function oaSource(name){if(name in srcCache)return srcCache[name];
+ const r=await fetch('https://api.openalex.org/sources?'+new URLSearchParams({search:name,'per-page':1,select:'id,display_name'}));
+ const j=r.ok?await r.json():{};const id=((j.results||[])[0]||{}).id||'';return srcCache[name]=id.split('/').pop()}
+async function fetchOA(first,my){
+ const page=first?1:oa.page+1;const a=adv(),kw=q.value.trim(),f=[];
+ const clean=s=>s.replace(/[,|:]/g,' ').trim();
+ if(opt('absOnly')&&!a.doi)f.push('has_abstract:true');
+ if(a.from)f.push('from_publication_date:'+a.from+'-01-01');if(a.to)f.push('to_publication_date:'+a.to+'-12-31');
+ if(a.au)a.au.split(/[;,]/).map(clean).filter(Boolean).forEach(x=>f.push('raw_author_name.search:'+x));
+ if(a.ti)f.push('title.search:'+clean(a.ti));if(a.doi)f.push('doi:https://doi.org/'+a.doi);
+ if(a.jr){const sid=await oaSource(a.jr);if(sid)f.push('primary_location.source.id:'+sid)}
+ const prm={'per-page':25,page,select:'id,doi,display_name,publication_year,primary_location,authorships,abstract_inverted_index'};
+ let search=kw;if(opt('spineOnly')&&!a.jr&&!a.doi)search=kw?'('+kw+') AND '+SPINE_WORDS:SPINE_WORDS;
+ if(search)prm.search=search;if(f.length)prm.filter=f.join(',');
+ if($('sort').value==='pub_date'||!search)prm.sort='publication_date:desc';
  const r=await fetch('https://api.openalex.org/works?'+new URLSearchParams(prm));if(!r.ok)throw new Error('OpenAlex '+r.status);
- const j=await r.json();oa.total=(j.meta&&j.meta.count)||0;return parseOA(j)}
+ const j=await r.json();if(my!==tok)return[];oa={page,total:(j.meta&&j.meta.count)||0};return parseOA(j)}
+const S2F='title,abstract,year,venue,journal,authors,externalIds,url';
+async function s2get(url){for(let t=0;t<3;t++){const r=await fetch(url);if(r.status===429){await new Promise(z=>setTimeout(z,1500*(t+1)));continue}
+ if(!r.ok)throw new Error('Semantic Scholar '+r.status);return r.json()}throw new Error('Semantic Scholar가 잠시 바빠요')}
+async function fetchS2(first,my){
+ const off=first?0:s2.off;const a=adv();
+ if(a.doi){if(!first)return[];const p=await s2get('https://api.semanticscholar.org/graph/v1/paper/DOI:'+encodeURIComponent(a.doi)+'?fields='+S2F).catch(()=>null);
+  if(my!==tok)return[];s2={off:0,total:p?1:0};return parseS2([p])}
+ let query=[q.value.trim(),a.ti,a.au.replace(/[;,]/g,' ')].filter(Boolean).join(' ');if(opt('spineOnly')&&!a.jr)query+=' spine';
+ if(!query.trim())return[];
+ const prm={query,offset:off,limit:20,fields:S2F};
+ if(a.from||a.to)prm.year=(a.from||'')+'-'+(a.to||'');if(a.jr)prm.venue=a.jr;
+ const j=await s2get('https://api.semanticscholar.org/graph/v1/paper/search?'+new URLSearchParams(prm));
+ if(my!==tok)return[];s2={off:off+20,total:j.total||0};return parseS2(j.data)}
 function key(a){const d=String(a.doi||'').toLowerCase().trim();return d?'doi:'+d:a.id}
 function merge(list){const seen=new Map(D.map((a,i)=>[key(a),i]));
  for(const a of list){const k=key(a);
   if(seen.has(k)){const b=D[seen.get(k)];b.src=[...new Set([...(b.src||[]),...(a.src||[])])];
    if(!(b.abstract||[]).length&&(a.abstract||[]).length)b.abstract=a.abstract}
   else{seen.set(k,D.length);D.push(a)}}}
-function interleave(a,b){const r=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])r.push(a[i]);if(b[i])r.push(b[i])}return r}
-function remoteOn(){return ON.has('pubmed')||ON.has('openalex')}
+function interleave(...ls){const r=[],n=Math.max(0,...ls.map(l=>l.length));for(let i=0;i<n;i++)for(const l of ls)if(l[i])r.push(l[i]);return r}
+function remoteOn(){return ON.has('pubmed')||ON.has('openalex')||ON.has('semantic')}
+function archMatch(a,w,ad){if(!match(a,w))return false;const low=s=>String(s||'').toLowerCase();
+ const y=parseInt(a.year)||0;if(ad.from&&y<+ad.from)return false;if(ad.to&&y>+ad.to)return false;
+ if(ad.au&&!ad.au.split(/[;,]/).every(x=>low(a.authors).replace(/\./g,'').includes(low(x).replace(/\./g,'').trim())))return false;
+ if(ad.jr&&!low(a.journal).includes(low(ad.jr)))return false;if(ad.ti&&!ad.ti.toLowerCase().split(/\s+/).every(x=>low(a.title).includes(x)))return false;
+ if(ad.doi&&low(a.doi)!==ad.doi)return false;return true}
 function paintChips(){document.querySelectorAll('[data-eng]').forEach(b=>b.classList.toggle('on',ON.has(b.dataset.eng)));
- document.getElementById('pmopts').style.display=remoteOn()?'flex':'none';
- q.placeholder=remoteOn()?'검색어 (예: ACDF subsidence)':'제목 · 저널 · 저자 · 초록 · 요약에서 검색'}
-function scholar_open(){if(ON.has('scholar')&&q.value.trim())window.open(scholar(q.value.trim()),'_blank','noopener')}
+ $('pmopts').style.display=remoteOn()?'flex':'none';
+ q.placeholder=remoteOn()?'검색어 (예: ACDF subsidence)':'제목 · 저널 · 저자 · 초록 · 요약에서 검색';
+ const n=adv().n;$('advbtn').textContent='Advanced'+(n?' ('+n+')':'')+($('advp').classList.contains('open')?' ▴':' ▾');$('advbtn').classList.toggle('on',n>0)}
+function scholarURL(){const a=adv(),prm={q:[q.value.trim(),a.ti?'intitle:"'+a.ti+'"':'',a.doi].filter(Boolean).join(' ')};
+ if(a.au)prm.as_sauthors=a.au;if(a.jr)prm.as_publication=a.jr;if(a.from)prm.as_ylo=a.from;if(a.to)prm.as_yhi=a.to;
+ return 'https://scholar.google.com/scholar?'+new URLSearchParams(prm)}
+function scholar_open(){if(ON.has('scholar')&&hasQuery())window.open(scholarURL(),'_blank','noopener')}
 async function search(more){
- if(MODE!=='search'||(more&&busy))return;const w=words(),my=++tok;
- if(!more){D=[];stat={}}
- if(!w.length){moreBtn.style.display='none';
+ if(MODE!=='search'||(more&&busy))return;const w=words(),ad=adv(),my=++tok;
+ if(!more){D=[];stat={};pm={ids:[],total:0,shown:0};oa={page:0,total:0};s2={off:0,total:0}}
+ if(!hasQuery()){moreBtn.style.display='none';
   if(ON.has('archive')){const all=await getAll();if(my!==tok)return;
    D=all.slice().reverse().map(a=>Object.assign({},a,{src:['보관함']}));render();
-   cnt.textContent=`보관함 전체 ${all.length}편 · 최근 순`+(remoteOn()?' — 검색어를 넣고 검색을 누르면 고른 곳에서 함께 찾아요':'');return}
-  render();empty.style.display='none';cnt.textContent='검색어를 입력하고 검색을 누르세요.';return}
+   cnt.textContent=`보관함 전체 ${all.length}편 · 최근 순`+(remoteOn()?' — 검색어나 Advanced 조건을 넣고 검색을 누르면 고른 곳에서 함께 찾아요':'');return}
+  render();empty.style.display='none';cnt.textContent='검색어나 Advanced 조건을 넣고 검색을 누르세요.';return}
  busy=true;cnt.textContent='검색 중… '+[...ON].filter(e=>e!=='scholar').map(e=>ENAME[e]).join(' · ');
  try{
   if(!more&&ON.has('archive')){const all=await getAll();
-   const hit=all.filter(a=>match(a,w)).map(a=>Object.assign({},a,{src:['보관함']}));stat.archive=hit.length;merge(hit)}
-  const P=ON.has('pubmed')?fetchPM(!more).catch(e=>{stat.err=(stat.err||'')+' PubMed 연결 오류';return[]}):Promise.resolve([]);
-  const O=ON.has('openalex')?fetchOA(!more).catch(e=>{stat.err=(stat.err||'')+' OpenAlex 연결 오류';return[]}):Promise.resolve([]);
-  const [pl,ol]=await Promise.all([P,O]);if(my!==tok){busy=false;return}
-  merge(interleave(pl,ol));
+   const hit=all.filter(a=>archMatch(a,w,ad)).map(a=>Object.assign({},a,{src:['보관함']}));stat.archive=hit.length;merge(hit)}
+  stat.err='';
+  const err=n=>e=>{console.log(e);stat.err=(stat.err||'')+' · '+n+' 연결 오류';return[]};
+  const P=ON.has('pubmed')?fetchPM(!more,my).catch(err('PubMed')):Promise.resolve([]);
+  const O=ON.has('openalex')?fetchOA(!more,my).catch(err('OpenAlex')):Promise.resolve([]);
+  const S=ON.has('semantic')?fetchS2(!more,my).catch(err('Semantic Scholar')):Promise.resolve([]);
+  const [pl,ol,sl]=await Promise.all([P,O,S]);if(my!==tok){busy=false;return}
+  merge(interleave(pl,ol,sl));
   const parts=[];if(ON.has('archive'))parts.push('보관함 '+(stat.archive||0));
   if(ON.has('pubmed'))parts.push('PubMed '+pm.total.toLocaleString());
   if(ON.has('openalex'))parts.push('OpenAlex '+oa.total.toLocaleString());
-  cnt.textContent=parts.join(' · ')+`건 중 ${D.length}건 표시 (같은 논문은 하나로)`+(stat.err||'');
+  if(ON.has('semantic'))parts.push('Semantic Scholar '+s2.total.toLocaleString());
+  cnt.innerHTML=esc(parts.join(' · ')+`건 중 ${D.length}건 표시 (같은 논문은 하나로)`+(stat.err||''))+
+   (ON.has('semantic')?' <a href="https://www.semanticscholar.org/?utm_source=api" target="_blank" rel="noopener" style="color:#93c5fd">Semantic Scholar 데이터</a>':'');
   empty.textContent='검색 결과가 없어요.';render();
-  moreBtn.style.display=((ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500)))?'block':'none'
+  moreBtn.style.display=((ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500))||
+   (ON.has('semantic')&&!ad.doi&&s2.off<Math.min(s2.total,300)))?'block':'none'
  }catch(e){cnt.textContent=String(e.message||e)}
  busy=false}
 if(MODE==='search'){
@@ -388,9 +469,16 @@ if(MODE==='search'){
  document.querySelectorAll('[data-eng]').forEach(b=>b.onclick=()=>{const e=b.dataset.eng;
   if(ON.has(e)){if(ON.size>1)ON.delete(e)}else ON.add(e);
   try{localStorage.setItem('sd-engines',JSON.stringify([...ON]))}catch(x){}
-  paintChips();if(!remoteOn()||!words().length)search(false);
+  paintChips();if(!remoteOn()||!hasQuery())search(false);
   else cnt.textContent='검색할 곳을 바꿨어요. 검색을 누르면 반영돼요.'});
- document.getElementById('sform').onsubmit=e=>{e.preventDefault();scholar_open();if(remoteOn()||ON.has('archive'))search(false);q.blur()};
+ $('advbtn').onclick=()=>{$('advp').classList.toggle('open');paintChips()};
+ document.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{const n=+b.dataset.yr,y=new Date().getFullYear();
+  $('a-from').value=n?String(y-n+1):'';$('a-to').value=n?String(y):'';paintChips();if(!remoteOn())search(false)});
+ $('advclear').onclick=()=>{['a-from','a-to','a-au','a-jr','a-doi','a-ti'].forEach(i=>$(i).value='');paintChips();
+  if(!remoteOn())search(false);else{tok++;busy=false;cnt.textContent='조건을 지웠어요. 검색을 누르면 반영돼요.'}};
+ $('advp').addEventListener('input',()=>{paintChips();if(!remoteOn())search(false)});
+ $('advp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scholar_open();search(false)}});
+ $('sform').onsubmit=e=>{e.preventDefault();scholar_open();search(false);q.blur()};
  q.addEventListener('input',()=>{if(!remoteOn())search(false)});
  moreBtn.onclick=()=>search(true);
  paintChips();if(p.get('q')&&remoteOn()){search(false)}}
