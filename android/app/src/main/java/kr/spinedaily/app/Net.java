@@ -143,8 +143,33 @@ final class Net {
         return Environment.DIRECTORY_DOWNLOADS + "/" + FOLDER + "/" + name;
     }
 
+    /** 받기 결과: PDF 저장됨 / 다른 파일 저장됨 / 웹페이지만 받아짐(브라우저로 다시 시도) / 실패 */
+    static final int SAVED_PDF = 1, SAVED_OTHER = 0, GOT_HTML = 2, FAILED = 3;
+
     interface Done {
-        void run(String message, boolean pdf);
+        void run(String message, int kind);
+    }
+
+    /** 출판사 '중간 페이지'(예: ScienceDirect pdfft)에 숨어 있는 진짜 PDF 주소 찾기 */
+    static String findPdfUrl(String html, String base) {
+        String[] pats = {
+                "http-equiv=[\"']?refresh[\"']?[^>]*url=([^\"'>\\s]+)",
+                "(https?:[^\"'\\s<>]*pdf\\.sciencedirectassets\\.com[^\"'\\s<>]*)",
+                "(?:window\\.)?location(?:\\.href)?\\s*=\\s*[\"']([^\"']+)[\"']",
+                "<(?:iframe|embed)[^>]+src=[\"']([^\"']+)[\"']",
+                "<meta[^>]+name=[\"']citation_pdf_url[\"'][^>]+content=[\"']([^\"']+)[\"']",
+                "(https?:[^\"'\\s<>]+\\.pdf(?:\\?[^\"'\\s<>]*)?)"
+        };
+        for (String p : pats) {
+            Matcher m = Pattern.compile(p, Pattern.CASE_INSENSITIVE).matcher(html);
+            if (m.find()) {
+                String u = m.group(1).replace("&amp;", "&").replace("\\/", "/");
+                try {
+                    return new URL(new URL(base), u).toString();
+                } catch (Exception ignored) { }
+            }
+        }
+        return null;
     }
 
     /** 출판사 페이지에서 받은 파일: 웹뷰 쿠키로 받아서 저장. PDF면 앱 화면에 붙일 수 있게 따로 보관 */
@@ -153,37 +178,50 @@ final class Net {
             File tmp = new File(ctx.getCacheDir(), "dl.part");
             HttpURLConnection c = null;
             try {
-                c = open(url, ua, referer);
-                int code = c.getResponseCode();
-                if (code != 200) throw new IOException("HTTP " + code);
-                String cd = c.getHeaderField("Content-Disposition");
-                if (cd == null) cd = disposition;
-                String ct = c.getContentType();
-                if (ct == null) ct = mime;
-                try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(tmp)) {
-                    byte[] buf = new byte[65536];
-                    int n;
-                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                }
-                boolean pdf = isPdf(tmp);
-                String name = safeName(URLUtil.guessFileName(c.getURL().toString(), cd, ct));
-                if (pdf && !name.toLowerCase().endsWith(".pdf")) name = name.replaceAll("\\.[A-Za-z0-9]{1,5}$", "") + ".pdf";
-                if (!pdf && ct != null && ct.contains("text/html")) {
-                    done.run("PDF가 아니라 웹페이지가 받아졌어요. 도서관 로그인이나 출판사 권한을 확인해 주세요.", false);
+                String cur = url, ref = referer;
+                for (int hop = 0; hop < 3; hop++) {
+                    if (c != null) c.disconnect();
+                    c = open(cur, ua, ref);
+                    int code = c.getResponseCode();
+                    if (code != 200) throw new IOException("HTTP " + code);
+                    String cd = c.getHeaderField("Content-Disposition");
+                    if (cd == null && hop == 0) cd = disposition;
+                    String ct = c.getContentType();
+                    if (ct == null) ct = mime;
+                    try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(tmp)) {
+                        byte[] buf = new byte[65536];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    }
+                    boolean pdf = isPdf(tmp);
+                    if (!pdf && ct != null && ct.contains("text/html")) {
+                        // 중간 페이지면 그 안의 PDF 주소로 한 번 더
+                        String html;
+                        try (InputStream in = new java.io.FileInputStream(tmp)) {
+                            html = new String(readAll(in, 2 * 1024 * 1024), Charset.forName(charsetOf(c)));
+                        }
+                        String next = findPdfUrl(html, c.getURL().toString());
+                        if (next != null && !next.equals(cur)) { ref = c.getURL().toString(); cur = next; continue; }
+                        done.run("브라우저 화면에서 다시 여는 중…", GOT_HTML);
+                        return;
+                    }
+                    String name = safeName(URLUtil.guessFileName(c.getURL().toString(), cd, ct));
+                    if (pdf && !name.toLowerCase().endsWith(".pdf")) name = name.replaceAll("\\.[A-Za-z0-9]{1,5}$", "") + ".pdf";
+                    String where = saveToDownloads(ctx, tmp, name, pdf ? "application/pdf" : ct);
+                    if (pdf) {
+                        File keep = new File(ctx.getCacheDir(), "incoming.pdf");
+                        if (keep.exists()) keep.delete();
+                        if (!tmp.renameTo(keep)) throw new IOException("cache");
+                        prefs(ctx).edit().putString("pdf_pending", name).putLong("pdf_t", System.currentTimeMillis()).apply();
+                        done.run("저장했어요: " + where + "\n앱 화면으로 돌아가면 논문에 붙어요", SAVED_PDF);
+                    } else {
+                        done.run("저장했어요: " + where, SAVED_OTHER);
+                    }
                     return;
                 }
-                String where = saveToDownloads(ctx, tmp, name, pdf ? "application/pdf" : ct);
-                if (pdf) {
-                    File keep = new File(ctx.getCacheDir(), "incoming.pdf");
-                    if (keep.exists()) keep.delete();
-                    if (!tmp.renameTo(keep)) throw new IOException("cache");
-                    prefs(ctx).edit().putString("pdf_pending", name).putLong("pdf_t", System.currentTimeMillis()).apply();
-                    done.run("저장했어요: " + where + "\n앱 화면으로 돌아가면 논문에 붙어요", true);
-                } else {
-                    done.run("저장했어요: " + where, false);
-                }
+                done.run("브라우저 화면에서 다시 여는 중…", GOT_HTML);
             } catch (Exception e) {
-                done.run("받지 못했어요: " + e.getMessage(), false);
+                done.run("받지 못했어요: " + e.getMessage(), FAILED);
             } finally {
                 if (c != null) c.disconnect();
                 if (tmp.exists()) tmp.delete();

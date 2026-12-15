@@ -303,11 +303,28 @@ public class MainActivity extends Activity {
             }
             Toast.makeText(this, "받는 중…", Toast.LENGTH_SHORT).show();
             Net.download(getApplicationContext(), url, bweb.getSettings().getUserAgentString(), bweb.getUrl(), cd, mime,
-                    (msg, pdf) -> handler.post(() -> {
-                        Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
-                        if (pdf) { hideBrowser(); deliverPdf(); }   // 받은 뒤 앱 화면으로 돌아가 논문에 붙임
-                    }));
+                    (msg, kind) -> handler.post(() -> afterDownload(url, msg, kind)));
         });
+    }
+
+    private String retried;   // 웹페이지만 받아져 브라우저로 다시 열어 본 주소
+
+    private void afterDownload(String url, String msg, int kind) {
+        if (kind == Net.GOT_HTML) {
+            if (!url.equals(retried) && !url.equals(bweb.getUrl())) {
+                // 출판사가 중간 확인 화면을 거치게 하는 경우: 브라우저가 직접 열어 따라가게 함
+                retried = url;
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+                bweb.loadUrl(url);
+            } else {
+                retried = null;
+                Toast.makeText(this, "이 출판사는 앱 안에서 PDF를 받을 수 없어요. ↗ 버튼으로 크롬에서 받은 뒤 📎로 붙여 주세요.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        retried = null;
+        Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
+        if (kind == Net.SAVED_PDF) { hideBrowser(); deliverPdf(); }   // 받은 뒤 앱 화면으로 돌아가 논문에 붙임
     }
 
     private void openBrowser(String url) {
