@@ -201,7 +201,7 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
 .pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none}
-.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}.btn.instset{padding:9px 9px;margin-left:-4px}
+.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
 /* 지난 날짜 */
@@ -451,10 +451,13 @@ let D=[],cur=-1;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
-const PKEY='sd-proxy';
+const PKEY='sd-proxy',LIBPM="https://lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/";
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
-function proxied(a){const p=proxyPrefix();if(!p||!a)return'';
+function proxied(a){if(!a)return'';
+ if(LIBPM){const pm=pmidOf(a);if(pm)return LIBPM+pm+'/';
+  const q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';return LIBPM+'?term='+encodeURIComponent(q)}
+ const p=proxyPrefix();if(!p)return'';
  if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
   const doi=a.doi||'',pm=pmidOf(a);
   if((/\{doi|\{doi_enc/.test(p)&&!doi)&&!(/\{pmid\}/.test(p)&&pm))return a.url;
@@ -595,8 +598,7 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
   delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
   pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
- pn.querySelector('.inst').onclick=e=>{if(!proxyPrefix()){e.preventDefault();if(askProxy()&&D[cur]){const u=proxied(D[cur]);pn.querySelector('.inst').href=u;window.open(u,'_blank','noopener')}}};
- pn.querySelector('.instset').onclick=()=>{askProxy();if(D[cur])pn.querySelector('.inst').href=proxied(D[cur])||'#'};pn.querySelector('.cp').onclick=copyAll;
+ pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault()}};pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
