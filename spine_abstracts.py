@@ -37,7 +37,9 @@ from pathlib import Path
 SITE_TITLE = "Spine Daily 10"
 LIBRARY_NAME = "가톨릭대 도서관"          # 홈 화면 로그인 버튼
 LIBRARY_URL = "https://lib.cuk.ac.kr"
-LIBRARY_SESSION_MIN = 120   # 로그인 버튼을 누른 뒤 "로그인됨"으로 표시할 시간(분)
+LIBRARY_SESSION_MIN = 120
+# 안드로이드 앱(APK) 받는 주소 (GitHub Actions의 Android APK 작업이 Releases에 올림). 비우면 링크를 숨김
+ANDROID_APK_URL = "https://github.com/DonghunKim205/spine-daily/releases/latest/download/spine-daily-10.apk"   # 로그인 버튼을 누른 뒤 "로그인됨"으로 표시할 시간(분)
 # 도서관 PubMed 입구 (기관 원문 버튼). otool=학교 고유 이름 → PubMed에 원문 찾기 버튼이 붙음
 LIBRARY_PUBMED = "https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib"
 N_ARTICLES = 10      # 하루에 올릴 초록 수
@@ -637,7 +639,8 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .libx{font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:999px;color:#cbd5e1;background:none;border:1px dashed rgba(255,255,255,.3)}
 .btn.inst.on{background:#16a34a;color:#fff}
 .dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
-.libhow{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+.libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
 .tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;
@@ -769,6 +772,7 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .p-ko p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:#1e293b;display:flex;gap:10px}.p-ko p:last-child{margin:0}
 .p-ko i{font-style:normal;font-weight:700;color:var(--c);flex:0 0 auto;min-width:34px}
 .p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
+.p-foot>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.p-foot .btn,.p-tools .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}
 .btn.go{background:var(--c);color:#fff;text-decoration:none}
 .btn.inst{text-decoration:none;background:#0f172a;color:#fff}
@@ -994,7 +998,7 @@ html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:
 html.L body[data-mode=fav] .head{margin-bottom:6px}
 html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
 html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
-html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow{font-size:11px}html.short .lhow{display:none}html.P .librow{gap:6px}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .lhow{display:none}html.P .librow{gap:6px}
 html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
 html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
 html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1130,7 +1134,7 @@ const HAS_FS=typeof window.showDirectoryPicker==='function';
 async function dirHandle(){try{return await storeReq('meta','readonly',st=>st.get('dir'))||null}catch(e){return null}}
 async function pickDir(){const h=await window.showDirectoryPicker({id:'spine-daily-pdf',mode:'readwrite'});await storeReq('meta','readwrite',st=>st.put(h,'dir'));paintDir();return h}
 async function paintDir(){const b=document.getElementById('pdfdir'),tip=document.getElementById('pdfdirtip');if(!b)return;
- if(!HAS_FS){b.hidden=true;if(tip)tip.hidden=false;return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
+ if(!HAS_FS){b.hidden=true;if(tip){tip.hidden=false;if(window.SDApp)tip.textContent='📱 앱에서 받은 PDF는 다운로드/spine 10 폴더에도 저장돼요'}return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
 function pdfFileName(a){const first=String(a.authors||'').split(/[\s,]+/)[0]||'paper';
  return (first+'_'+(a.year||'')+'_'+String(a.title||'').slice(0,80)).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf'}
 async function copyToDir(a,file,folder){const h=await dirHandle();if(!h)return'';
@@ -1150,6 +1154,19 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
   let copied='';if(HAS_FS){try{copied=await copyToDir(a,file,(favs()[a.id]||{}).folder||'')}catch(e){console.log(e)}}
   hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`+(copied?` · 보관 폴더: ${copied}`:'');pdfBtns(a);paint();markPdf()}
  catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
+/* 안드로이드 앱: 앱 안 브라우저에서 받은 PDF를 마지막으로 원문을 연 논문에 붙임 */
+function lastOpen(a){if(a&&window.SDApp)try{localStorage.setItem('sd-last-open',JSON.stringify({a,t:Date.now()}))}catch(e){}}
+function appToast(m){try{window.SDApp?SDApp.toast(m):console.log(m)}catch(e){}}
+async function attachPdf(a,file){await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
+ const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+ try{if(pn&&ov.classList.contains('on')&&D[cur]&&D[cur].id===a.id){pdfBtns(a);pn.querySelector('.p-hint').textContent='📥 받은 PDF를 붙였어요'}}catch(e){}
+ try{markPdf();if(typeof paint==='function')paint()}catch(e){}}
+window.sdAppPdf=async function(name){try{const r=await fetch('__app_pdf__/'+encodeURIComponent(name)+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+ const file=new File([await r.blob()],name,{type:'application/pdf'});let a=null;
+ try{const w=JSON.parse(localStorage.getItem('sd-last-open')||'null');if(w&&Date.now()-w.t<3*3600000)a=w.a}catch(e){}
+ if(!a){appToast('PDF는 다운로드/spine 10에 저장했어요. 논문 창의 📎로 붙여 주세요');return}
+ await attachPdf(a,file);try{localStorage.removeItem('sd-last-open')}catch(e){}
+ appToast('📎 PDF를 붙였어요: '+String(a.title||'').slice(0,50))}catch(e){console.log(e)}};
 function markPdf(){document.querySelectorAll('.card').forEach(c=>{const a=D[+c.dataset.i],has=a&&PDFKEYS.has(a.id);
  let b=c.querySelector('.haspdf');if(has&&!b){b=document.createElement('span');b.className='haspdf';b.textContent='📄';b.title='PDF 저장됨';
   c.querySelector('.top .jr').after(b)}else if(!has&&b)b.remove()})}
@@ -1203,7 +1220,7 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
   delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
   pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
- pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault()}};pn.querySelector('.cp').onclick=copyAll;
+ pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault();return}lastOpen(D[cur])};pn.querySelector('.go').addEventListener('click',()=>lastOpen(D[cur]));pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
@@ -1459,7 +1476,7 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <a class="btn pdfdl" download="paper.pdf" title="다른 앱으로 열기/저장">⤓ 내보내기</a></div><div class="pdfpages"></div></div>"""
 
 
-HEAD_JS = "<script>(function(){var K='sd-orient',de=document.documentElement;\nfunction ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}\nfunction apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;\n var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;\n ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}\n var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;\n if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}\n c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}\nwindow.__applyOrient=apply;apply();\nfunction again(){apply();window.dispatchEvent(new Event('layoutchange'))}\naddEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>"
+HEAD_JS = "<script>(function(){try{if(window.SDApp)document.documentElement.classList.add('app');if(/iPhone|iPad|iPod|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}})();(function(){var K='sd-orient',de=document.documentElement;\nfunction ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}\nfunction apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;\n var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;\n ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}\n var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;\n if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}\n c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}\nwindow.__applyOrient=apply;apply();\nfunction again(){apply();window.dispatchEvent(new Event('layoutchange'))}\naddEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>"
 
 
 def kdate(d):
@@ -1519,6 +1536,7 @@ def home_page(d, arts, total, ndays):
 <div><b>{ndays}</b>일째</div><div><b class="fc">0</b>즐겨찾기</div></div>
 <div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
+{(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
 <a class="libhow" href="spine-daily-lib.user.js" title="설치하면 10분마다 도서관 상단의 로그인/로그아웃 글자로 실제 상태를 확인해요">🔌 <span class="lhow">로그인 </span>자동 확인</a></div></section>
 <div class="tiles">
 <a class="tile big" href="today.html" style="--c:#3b82f6"><div class="ic">{ICON['today']}</div><h2>Today's Articles</h2>
