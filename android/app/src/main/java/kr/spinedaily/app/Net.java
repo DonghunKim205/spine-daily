@@ -162,8 +162,12 @@ final class Net {
         };
         for (String p : pats) {
             Matcher m = Pattern.compile(p, Pattern.CASE_INSENSITIVE).matcher(html);
-            if (m.find()) {
+            while (m.find()) {
                 String u = m.group(1).replace("&amp;", "&").replace("\\/", "/");
+                String low = u.toLowerCase();
+                // PDF 주소처럼 보이는 것만 (추적용 1px 그림·스크립트 등은 건너뜀)
+                if (!low.contains("pdf")) continue;
+                if (low.matches(".*\\.(png|gif|jpe?g|svg|webp|js|css|ico)(\\?.*)?$")) continue;
                 try {
                     return new URL(new URL(base), u).toString();
                 } catch (Exception ignored) { }
@@ -202,6 +206,10 @@ final class Net {
                         }
                         String next = findPdfUrl(html, c.getURL().toString());
                         if (next != null && !next.equals(cur)) { ref = c.getURL().toString(); cur = next; continue; }
+                        done.run("브라우저 화면에서 다시 여는 중…", GOT_HTML);
+                        return;
+                    }
+                    if (!pdf && (hop > 0 || "application/pdf".equals(mime) || url.toLowerCase().contains("pdf"))) {
                         done.run("브라우저 화면에서 다시 여는 중…", GOT_HTML);
                         return;
                     }
