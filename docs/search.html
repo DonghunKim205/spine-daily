@@ -6,6 +6,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Spine 10">
+<script>(function(){var K='sd-orient',de=document.documentElement;
+function ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
+function apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;
+ var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;
+ ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}
+ var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;
+ if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}
+ c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}
+window.__applyOrient=apply;apply();
+function again(){apply();window.dispatchEvent(new Event('layoutchange'))}
+addEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:#0f172a;
@@ -67,20 +78,12 @@ transition:transform .18s ease,box-shadow .18s ease;min-height:150px}
 .tile li b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile li em{display:block;font-style:normal;font-weight:500;font-size:12px;color:#64748b;margin-top:2px}
 @media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.tile.big{grid-column:span 2;grid-row:auto}}
-@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:0;padding:18px}.tile h2{font-size:19px}
-.tile.big,.tile.wide{grid-column:span 2}.tile.big h2{font-size:24px}}
+
 /* 카드 */
 .grid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:27px}.card{min-height:0}
-.wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.tabs{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
-padding:6px 4px max(8px,env(safe-area-inset-bottom));background:rgba(8,20,40,.92);border-top:1px solid rgba(255,255,255,.12);
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav a.tab{flex-direction:column;gap:3px;padding:6px 0;font-size:10.5px;border-radius:12px;color:#94a3b8;justify-content:center}
-.nav a.tab.on{background:none;border-color:transparent;color:#fff}.nav a.tab.on svg{color:#60a5fa}
-.nav svg{width:22px;height:22px}}
+
 .card{box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:250px;outline:none;
 padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.94);position:relative;overflow:hidden;
 box-shadow:0 10px 30px rgba(2,8,23,.28);transition:transform .18s ease,box-shadow .18s ease}
@@ -160,8 +163,7 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}
 .btn.go{background:var(--c);color:#fff;text-decoration:none}
 .btn.fav.on{background:#fef3c7;color:#b45309}
-@media(max-width:560px){.ov{padding:0;align-items:flex-end}.panel{max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 18px}
-.panel:before{top:-22px;margin:-22px -18px 16px}.p-ttl{font-size:19px}}
+
 /* 지난 날짜 */
 .months{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .month{background:rgba(255,255,255,.94);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
@@ -169,18 +171,7 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .month a{display:inline-block;margin:0 6px 8px 0;padding:6px 11px;border-radius:10px;background:#eff6ff;color:#1d4ed8;
 text-decoration:none;font-size:14px;font-weight:600}
 /* 휴대폰 가로 화면 */
-@media(orientation:landscape) and (max-height:520px){
-.wrap{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:28px}
-.nav{margin-bottom:12px}.head{margin-bottom:12px}h1{font-size:22px}.sub{font-size:13px;margin-top:2px}
-.nav a.tab span{display:inline}
-.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.card{min-height:0;padding:13px 14px 12px;gap:7px;border-radius:14px}.num{font-size:19px}
-.ttl{font-size:14px;-webkit-line-clamp:4}.au{font-size:11.5px}
-.hero{padding:6px 0 14px}.hero h1{font-size:40px;margin:2px 0 6px}.stats b{font-size:19px}
-.tiles{grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto}.tile.big,.tile.wide{grid-row:auto;grid-column:auto}
-.tile{min-height:0;padding:16px;border-radius:18px}.tile.big h2,.tile h2{font-size:18px}.tile ol{gap:6px}.tile li{font-size:13px}
-.tile li em{display:none}.tile p{font-size:12.5px}
-.ov{padding:10px}.panel{max-height:96vh;padding:18px 22px 16px}.panel:before{top:-18px;margin:-18px -22px 12px}}
+
 @media(prefers-color-scheme:dark){
 .card,.month,.tile{background:rgba(15,23,42,.88);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#e2e8f0}
 .tile.big{background:linear-gradient(150deg,rgba(15,23,42,.92),rgba(30,41,59,.92))}.tile li{color:#e2e8f0}
@@ -193,54 +184,209 @@ text-decoration:none;font-size:14px;font-weight:600}
 .btn.fav.on{background:#422006;color:#fbbf24}}
 
 /* ===== 휴대폰: 스크롤 없이 한 화면 ===== */
-@media(max-width:560px){
-.nav{margin-bottom:10px}.brand{font-size:16px}.brand img{width:26px;height:26px}
-.head{margin-bottom:10px;align-items:center}h1{font-size:22px}.sub{font-size:12.5px;margin-top:2px}
-.head .pill{padding:6px 10px;font-size:12.5px}
-.grid{grid-template-columns:1fr 1fr;gap:9px}
-.card{min-height:0;padding:10px 11px 9px;gap:5px;border-radius:13px;overflow:hidden}
-.card:before{height:3px}.num{font-size:16px}.jr{font-size:10px;padding:2px 7px}.star{font-size:18px;padding-left:2px}
-.ttl{font-size:12.5px;line-height:1.32;-webkit-line-clamp:5}.au,.more{display:none}
-body[data-mode=day] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+
+
+
+
+/* ===== 휴대폰 세로(P) / 가로(L) — 앱이 정한 방향에 따라 ===== */
+html.P .tiles{grid-template-columns:1fr 1fr;gap:12px}
+html.P .tile{min-height:0;padding:18px}
+html.P .tile h2{font-size:19px}
+html.P .tile.big,html.P .tile.wide{grid-column:span 2}
+html.P .tile.big h2{font-size:24px}
+html.P .grid{grid-template-columns:1fr}
+html.P h1{font-size:27px}
+html.P .card{min-height:0}
+html.P .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+html.P .tabs{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+padding:6px 4px max(8px,env(safe-area-inset-bottom));background:rgba(8,20,40,.92);border-top:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.P .nav a.tab{flex-direction:column;gap:3px;padding:6px 0;font-size:10.5px;border-radius:12px;color:#94a3b8;justify-content:center}
+html.P .nav a.tab.on{background:none;border-color:transparent;color:#fff}
+html.P .nav a.tab.on svg{color:#60a5fa}
+html.P .nav svg{width:22px;height:22px}
+html.P .ov{padding:0;align-items:flex-end}
+html.P .panel{max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+html.P .panel:before{top:-22px;margin:-22px -18px 16px}
+html.P .p-ttl{font-size:19px}
+html.P .nav{margin-bottom:10px}
+html.P .brand{font-size:16px}
+html.P .brand img{width:26px;height:26px}
+html.P .head{margin-bottom:10px;align-items:center}
+html.P h1{font-size:22px}
+html.P .sub{font-size:12.5px;margin-top:2px}
+html.P .head .pill{padding:6px 10px;font-size:12.5px}
+html.P .grid{grid-template-columns:1fr 1fr;gap:9px}
+html.P .card{min-height:0;padding:10px 11px 9px;gap:5px;border-radius:13px;overflow:hidden}
+html.P .card:before{height:3px}
+html.P .num{font-size:16px}
+html.P .jr{font-size:10px;padding:2px 7px}
+html.P .star{font-size:18px;padding-left:2px}
+html.P .ttl{font-size:12.5px;line-height:1.32;-webkit-line-clamp:5}
+html.P .au,html.P .more{display:none}
+html.P body[data-mode=day] .wrap{height:100%;display:flex;flex-direction:column;
  padding-top:max(14px,env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
-body[data-mode=home] .wrap{padding-top:max(14px,env(safe-area-inset-top))}
-.hero{padding:4px 0 14px}.hero .date{font-size:13px}.hero h1{font-size:38px;margin:2px 0 8px}
-.stats{gap:16px;font-size:12px}.stats b{font-size:20px}
-.tiles{grid-template-columns:repeat(3,1fr);gap:10px}.tile{padding:14px;gap:6px;border-radius:16px}
-.tile.big{grid-column:span 3}.tile.wide{grid-column:auto}.tile .go{display:none}.tile.big .go{display:block}
-.tile .ic{width:34px;height:34px;border-radius:10px}.tile .ic svg{width:18px;height:18px}
-.tile h2{font-size:15px}.tile.big h2{font-size:21px}.tile p{font-size:11.5px}
-.tile ol{gap:8px}.tile li{font-size:13px}
-.sbar{margin-bottom:8px}.search{padding:12px 14px}.sbtn{padding:0 14px}
-body[data-mode=search] .engines{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 10px;padding:0 14px}
-body[data-mode=search] .engines span{flex:0 0 auto}.chip{flex:0 0 auto;font-size:13px;padding:6px 11px 6px 7px}
-.opts{margin-bottom:10px;font-size:12.5px;gap:10px}.count{font-size:12.5px}}
-@media(max-width:560px) and (max-height:720px){
-.hero{padding-bottom:8px}.hero h1{font-size:30px;margin:0 0 6px}.stats b{font-size:17px}.stats{font-size:11px}
-.tile{padding:11px}.tile.big h2{font-size:18px}.tile li:nth-child(3),.tile li em{display:none}.tile ol{gap:6px}
-.tile .ic{width:30px;height:30px}.tile p{display:none}
-.ttl{font-size:12px;line-height:1.3;-webkit-line-clamp:3}}
-@media(orientation:landscape) and (max-height:520px){
-.nav{margin-bottom:6px}.brand{font-size:16px}.brand img{width:26px;height:26px}.nav a.tab{padding:6px 10px;font-size:13px}
-.head{margin-bottom:8px;align-items:center}h1{font-size:20px}.sub{font-size:12px}.head .pill{padding:5px 10px;font-size:12.5px}
-.card{min-height:0;padding:9px 11px 8px;gap:5px;border-radius:12px;overflow:hidden}.card:before{height:3px}
-.num{font-size:15px}.jr{font-size:10px;padding:2px 7px}.star{font-size:17px}
-.ttl{font-size:12.5px;line-height:1.3;-webkit-line-clamp:5}.au,.more{display:none}
-.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-body[data-mode=day] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+html.P body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+html.P body[data-mode=home] .wrap{padding-top:max(14px,env(safe-area-inset-top))}
+html.P .hero{padding:4px 0 14px}
+html.P .hero .date{font-size:13px}
+html.P .hero h1{font-size:38px;margin:2px 0 8px}
+html.P .stats{gap:16px;font-size:12px}
+html.P .stats b{font-size:20px}
+html.P .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+html.P .tile{padding:14px;gap:6px;border-radius:16px}
+html.P .tile.big{grid-column:span 3}
+html.P .tile.wide{grid-column:auto}
+html.P .tile .go{display:none}
+html.P .tile.big .go{display:block}
+html.P .tile .ic{width:34px;height:34px;border-radius:10px}
+html.P .tile .ic svg{width:18px;height:18px}
+html.P .tile h2{font-size:15px}
+html.P .tile.big h2{font-size:21px}
+html.P .tile p{font-size:11.5px}
+html.P .tile ol{gap:8px}
+html.P .tile li{font-size:13px}
+html.P .sbar{margin-bottom:8px}
+html.P .search{padding:12px 14px}
+html.P .sbtn{padding:0 14px}
+html.P body[data-mode=search] .engines{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 10px;padding:0 14px}
+html.P body[data-mode=search] .engines span{flex:0 0 auto}
+html.P .chip{flex:0 0 auto;font-size:13px;padding:6px 11px 6px 7px}
+html.P .opts{margin-bottom:10px;font-size:12.5px;gap:10px}
+html.P .count{font-size:12.5px}
+html.L .wrap{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:28px}
+html.L .nav{margin-bottom:12px}
+html.L .head{margin-bottom:12px}
+html.L h1{font-size:22px}
+html.L .sub{font-size:13px;margin-top:2px}
+html.L .nav a.tab span{display:inline}
+html.L .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+html.L .card{min-height:0;padding:13px 14px 12px;gap:7px;border-radius:14px}
+html.L .num{font-size:19px}
+html.L .ttl{font-size:14px;-webkit-line-clamp:4}
+html.L .au{font-size:11.5px}
+html.L .hero{padding:6px 0 14px}
+html.L .hero h1{font-size:40px;margin:2px 0 6px}
+html.L .stats b{font-size:19px}
+html.L .tiles{grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto}
+html.L .tile.big,html.L .tile.wide{grid-row:auto;grid-column:auto}
+html.L .tile{min-height:0;padding:16px;border-radius:18px}
+html.L .tile.big h2,html.L .tile h2{font-size:18px}
+html.L .tile ol{gap:6px}
+html.L .tile li{font-size:13px}
+html.L .tile li em{display:none}
+html.L .tile p{font-size:12.5px}
+html.L .ov{padding:10px}
+html.L .panel{max-height:96vh;padding:18px 22px 16px}
+html.L .panel:before{top:-18px;margin:-18px -22px 12px}
+html.L .nav{margin-bottom:6px}
+html.L .brand{font-size:16px}
+html.L .brand img{width:26px;height:26px}
+html.L .nav a.tab{padding:6px 10px;font-size:13px}
+html.L .head{margin-bottom:8px;align-items:center}
+html.L h1{font-size:20px}
+html.L .sub{font-size:12px}
+html.L .head .pill{padding:5px 10px;font-size:12.5px}
+html.L .card{min-height:0;padding:9px 11px 8px;gap:5px;border-radius:12px;overflow:hidden}
+html.L .card:before{height:3px}
+html.L .num{font-size:15px}
+html.L .jr{font-size:10px;padding:2px 7px}
+html.L .star{font-size:17px}
+html.L .ttl{font-size:12.5px;line-height:1.3;-webkit-line-clamp:5}
+html.L .au,html.L .more{display:none}
+html.L .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+html.L body[data-mode=day] .wrap{height:100%;display:flex;flex-direction:column;
  padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
-body[data-mode=home] .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
-.hero{display:flex;align-items:flex-end;gap:26px;padding:0 0 10px;flex-wrap:wrap}.hero .date{width:100%;font-size:12.5px}
-.hero h1{font-size:32px;margin:0}.stats{gap:16px;font-size:11.5px}.stats b{font-size:17px}
-.tiles{flex:1;min-height:0;grid-template-columns:1.7fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px}
-.tile{min-height:0;padding:13px;gap:5px;border-radius:15px}.tile .ic{width:30px;height:30px;border-radius:9px}.tile .ic svg{width:16px;height:16px}
-.tile.big h2,.tile h2{font-size:16px;margin:0}.tile p{font-size:11.5px}.tile ol{gap:6px;margin:2px 0}.tile li{font-size:12px}
-.tile li:nth-child(3),.tile li em{display:none}.tile .go{font-size:12.5px}
-.sbar{margin-bottom:6px}.search{padding:10px 14px}.opts{margin-bottom:6px;font-size:12.5px}.count{margin:0 0 8px;font-size:12.5px}}
+html.L body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+html.L body[data-mode=home] .wrap{height:100%;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+html.L .hero{display:flex;align-items:flex-end;gap:26px;padding:0 0 10px;flex-wrap:wrap}
+html.L .hero .date{width:100%;font-size:12.5px}
+html.L .hero h1{font-size:32px;margin:0}
+html.L .stats{gap:16px;font-size:11.5px}
+html.L .stats b{font-size:17px}
+html.L .tiles{flex:1;min-height:0;grid-template-columns:1.7fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px}
+html.L .tile{min-height:0;padding:13px;gap:5px;border-radius:15px}
+html.L .tile .ic{width:30px;height:30px;border-radius:9px}
+html.L .tile .ic svg{width:16px;height:16px}
+html.L .tile.big h2,html.L .tile h2{font-size:16px;margin:0}
+html.L .tile p{font-size:11.5px}
+html.L .tile ol{gap:6px;margin:2px 0}
+html.L .tile li{font-size:12px}
+html.L .tile li:nth-child(3),html.L .tile li em{display:none}
+html.L .tile .go{font-size:12.5px}
+html.L .sbar{margin-bottom:6px}
+html.L .search{padding:10px 14px}
+html.L .opts{margin-bottom:6px;font-size:12.5px}
+html.L .count{margin:0 0 8px;font-size:12.5px}
+html.P.short .hero{padding-bottom:8px}
+html.P.short .hero h1{font-size:30px;margin:0 0 6px}
+html.P.short .stats b{font-size:17px}
+html.P.short .stats{font-size:11px}
+html.P.short .tile{padding:11px}
+html.P.short .tile.big h2{font-size:18px}
+html.P.short .tile li:nth-child(3),html.P.short .tile li em{display:none}
+html.P.short .tile ol{gap:6px}
+html.P.short .tile .ic{width:30px;height:30px}
+html.P.short .tile p{display:none}
+html.P.short .ttl{font-size:12px;line-height:1.3;-webkit-line-clamp:3}
+
+/* 앱 화면 틀: 페이지 전체는 움직이지 않고 한 화면에 고정 */
+html.P body,html.L body{position:fixed;top:0;left:0;margin:0;min-height:0;width:var(--aw,100vw);height:var(--ah,100vh);overflow:hidden}
+html.P .wrap,html.L .wrap{height:100%;overflow-y:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+html.rot body{transform-origin:0 0}
+html.rot.r90 body{transform:rotate(90deg) translateY(-100%)}
+html.rot.rm90 body{transform:rotate(-90deg) translateX(-100%)}
+/* 컴퓨터(D): 모든 페이지를 한 화면에 */
+html.D body{height:100vh;min-height:0;overflow:hidden}
+html.D .wrap{height:100vh;display:flex;flex-direction:column;overflow-y:auto;padding-top:22px;padding-bottom:18px}
+html.D .nav{margin-bottom:14px}
+html.D .card{min-height:0;overflow:hidden}
+html.D body[data-mode=day] .grid{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+html.D body[data-mode=day] .head{margin-bottom:14px}
+html.D body[data-mode=home] .hero{padding:4px 0 18px}
+html.D body[data-mode=home] .tiles{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+html.D body[data-mode=home] .tile{min-height:0;overflow:hidden}
+html.D body[data-mode=search] .grid,html.D body[data-mode=fav] .grid{flex:1;min-height:0;align-content:stretch}
+html.D body[data-mode=search] .head{display:none}
+html.D .pager{display:flex}html.D .morebtn{display:none!important}
+html.D .advp.open{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,92%);max-height:90%;
+overflow:auto;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+html.D .advbg.on{display:block}
+html.D body[data-mode=fav] .backup{margin-top:10px}
+@media(max-height:760px){html.D body[data-mode=home] .hero h1{font-size:54px}html.D body[data-mode=home] .tile li em{display:none}
+html.D .ttl{-webkit-line-clamp:4}}
+/* 화면 방향 버튼 */
+.orient{display:none;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:6px 11px;border-radius:999px;
+color:#e2e8f0;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);margin-left:8px}
+html.P .orient,html.L .orient{display:inline-flex}
+html.P .nav{flex-wrap:nowrap}
+/* 검색·즐겨찾기: 결과를 한 화면에 맞추고 페이지로 넘김 */
+.pager{display:none;align-items:center;justify-content:center;gap:12px;margin-top:9px;color:#e2e8f0;font-size:13.5px}
+.pager button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 16px;border-radius:999px;color:#e2e8f0;
+background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.pager button:disabled{opacity:.3}
+html.P .pager,html.L .pager{display:flex}
+html.P .morebtn,html.L .morebtn{display:none!important}
+html.P body[data-mode=search] .grid,html.P body[data-mode=fav] .grid,
+html.L body[data-mode=search] .grid,html.L body[data-mode=fav] .grid{flex:1;min-height:0;align-content:stretch}
+html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:none}
+html.L body[data-mode=fav] .head{margin-bottom:6px}
+html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
+html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}
+html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
+html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
+html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.P .opts{gap:8px;font-size:12px;flex-wrap:nowrap;overflow-x:auto}html.P .opts select{padding:5px 8px;font-size:12px}
+html.P .advbtn,html.L .advbtn{padding:5px 11px;font-size:12.5px;flex:0 0 auto}
+/* Advanced 조건 창: 화면을 밀지 않고 위에 뜸 */
+.advbg{display:none;position:fixed;inset:0;z-index:29;background:rgba(2,8,23,.55)}
+html.P .advp.open,html.L .advp.open{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
+width:min(680px,92%);max-height:90%;overflow:auto;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+html.P .advbg.on,html.L .advbg.on{display:block}
+html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-size:14px}
 </style></head><body data-mode="search"><div class="wrap">
-<nav class="nav"><a class="brand" href="index.html"><img src="icon-192.png" alt="">Spine Daily 10</a><div class="tabs"><a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a class="tab" href="today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Today</span></a><a class="tab" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>즐겨찾기</span></a><a class="tab" href="archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg><span>Archive</span></a><a class="tab on" href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a></div></nav>
+<nav class="nav"><a class="brand" href="index.html"><img src="icon-192.png" alt="">Spine Daily 10</a><div class="tabs"><a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a class="tab" href="today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Today</span></a><a class="tab" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>즐겨찾기</span></a><a class="tab" href="archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg><span>Archive</span></a><a class="tab on" href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a></div><button class="orient" id="orient" type="button" aria-label="화면 방향">⟳ 자동</button></nav>
 <div class="head"><div><h1>Search</h1><div class="sub">여러 곳을 골라 한 번에 찾을 수 있어요</div></div>
 </div>
 <div class="engines"><span>검색할 곳</span><button class="chip" data-eng="archive"><i class="s-D">D</i>보관함</button>
@@ -263,7 +409,9 @@ placeholder="제목 · 저널 · 저자 · 초록 · 요약에서 검색" autoco
 <div class="row end"><button type="button" class="btn" id="advclear">조건 지우기</button><button class="sbtn small">이 조건으로 검색</button></div>
 </div></form>
 <div class="count" id="cnt"></div><div id="empty" class="empty"></div><div class="grid" id="grid"></div>
-<button class="pill morebtn" id="more">더 보기</button><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="pill morebtn" id="more">더 보기</button>
+<div class="pager" id="pager"><button id="pprev" type="button">◀ 이전</button><span id="pinfo">1 / 1</span><button id="pnext" type="button">다음 ▶</button></div>
+<div class="advbg" id="advbg"></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
 <button class="x" aria-label="닫기">×</button>
 <div class="p-top"><span class="num"></span><span class="jr"></span></div>
 <div class="p-meta"></div>
@@ -292,12 +440,30 @@ function paint(){const f=favs();
  counts()}
 function srcs(a){if(MODE!=='search'||!a.src)return'';const L={'보관함':'D','PubMed':'P','OpenAlex':'O'};
  return '<span class="srcs">'+a.src.map(s=>'<i class="s-'+L[s]+'" title="'+s+'">'+L[s]+'</i>').join('')+'</span>'}
+let PG=0,PS=0,CANMORE=false;
+const de=document.documentElement;
+function paged(){return (MODE==='search'||MODE==='fav')&&!!grid&&['P','L','D'].some(c=>de.classList.contains(c))}
+function calcPS(){if(!paged()){PS=0;if(grid)grid.style.gridTemplateRows='';return}
+ const P=de.classList.contains('P'),Dk=de.classList.contains('D');
+ const cols=P?2:(Dk?Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(' ').length):5);
+ const gap=Dk?16:9,minH=P?(de.classList.contains('short')?82:98):(Dk?(innerHeight<760?170:205):100);
+ grid.style.gridTemplateRows='';const keep=grid.innerHTML;grid.innerHTML='';
+ const h=grid.clientHeight;grid.innerHTML=keep;
+ const rows=Math.max(1,Math.min(Dk?3:6,Math.floor((h+gap)/(minH+gap))));PS=rows*cols;
+ grid.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`}
+function pager(){const pg=document.getElementById('pager');if(!pg)return;
+ const pages=Math.max(1,Math.ceil(D.length/(PS||1)));
+ document.getElementById('pinfo').textContent=D.length?`${PG+1} / ${pages}${CANMORE?'+':''}`:'0';
+ document.getElementById('pprev').disabled=PG<=0;
+ document.getElementById('pnext').disabled=!(PG<pages-1||CANMORE)}
 function render(){if(!grid)return;
- grid.innerHTML=D.map((a,i)=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
+ let idx=D.map((a,i)=>i);
+ if(PS){const pages=Math.max(1,Math.ceil(D.length/PS));if(PG>pages-1)PG=pages-1;if(PG<0)PG=0;idx=idx.slice(PG*PS,(PG+1)*PS)}
+ grid.innerHTML=idx.map(i=>[D[i],i]).map(([a,i])=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
 <div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
 <div class="ttl">${esc(a.title)}</div><div class="au">${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
 <div class="more">초록 보기 →</div></div>`).join('');
- if(empty)empty.style.display=D.length?'none':'block';paint()}
+ if(empty)empty.style.display=D.length?'none':'block';pager();paint()}
 function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
  return words.every(w=>s.includes(w))}
 function words(){return (q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean)}
@@ -436,7 +602,7 @@ function paintChips(){document.querySelectorAll('[data-eng]').forEach(b=>b.class
  const n=adv().n;$('advbtn').textContent='Advanced'+(n?' ('+n+')':'')+($('advp').classList.contains('open')?' ▴':' ▾');$('advbtn').classList.toggle('on',n>0)}
 async function search(more){
  if(MODE!=='search'||(more&&busy))return;const w=words(),ad=adv(),my=++tok;
- if(!more){D=[];stat={};pm={ids:[],total:0,shown:0};oa={page:0,total:0}}
+ if(!more){D=[];stat={};PG=0;CANMORE=false;pm={ids:[],total:0,shown:0};oa={page:0,total:0}}
  if(!hasQuery()){moreBtn.style.display='none';
   if(ON.has('archive')){const all=await getAll();if(my!==tok)return;
    D=all.slice().reverse().map(a=>Object.assign({},a,{src:['보관함']}));render();
@@ -457,7 +623,8 @@ async function search(more){
   if(ON.has('openalex'))parts.push('OpenAlex '+oa.total.toLocaleString());
   cnt.textContent=parts.join(' · ')+`건 중 ${D.length}건 표시 (같은 논문은 하나로)`+(stat.err||'');
   empty.textContent='검색 결과가 없어요.';render();
-  moreBtn.style.display=((ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500)))?'block':'none'
+  CANMORE=(ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500));
+  moreBtn.style.display=CANMORE?'block':'none';pager()
  }catch(e){cnt.textContent=String(e.message||e)}
  busy=false}
 if(MODE==='search'){
@@ -469,7 +636,9 @@ if(MODE==='search'){
   try{localStorage.setItem('sd-engines',JSON.stringify([...ON]))}catch(x){}
   paintChips();if(!remoteOn()||!hasQuery())search(false);
   else cnt.textContent='검색할 곳을 바꿨어요. 검색을 누르면 반영돼요.'});
- $('advbtn').onclick=()=>{$('advp').classList.toggle('open');paintChips()};
+ const advClose=()=>{$('advp').classList.remove('open');$('advbg').classList.remove('on');paintChips()};
+ $('advbtn').onclick=()=>{const o=$('advp').classList.toggle('open');$('advbg').classList.toggle('on',o);paintChips()};
+ $('advbg').onclick=advClose;
  document.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{const n=+b.dataset.yr,y=new Date().getFullYear();
   const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
   $('a-from').value=n?`${cy-n}-${pad(cm===12?1:cm+1)}`.replace(/^(\d+)-01$/,'$1-01'):'';
@@ -479,18 +648,31 @@ if(MODE==='search'){
   if(!remoteOn())search(false);else{tok++;busy=false;cnt.textContent='조건을 지웠어요. 검색을 누르면 반영돼요.'}};
  $('advp').addEventListener('input',()=>{paintChips();if(!remoteOn())search(false)});
  $('advp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search(false)}});
- $('sform').onsubmit=e=>{e.preventDefault();search(false);q.blur()};
+ $('sform').onsubmit=e=>{e.preventDefault();if(paged())advClose();search(false);q.blur()};
  q.addEventListener('input',()=>{if(!remoteOn())search(false)});
  moreBtn.onclick=()=>search(true);
  paintChips();if(p.get('q')&&remoteOn()){search(false)}}
 
-if(MODE==='fav'){q.addEventListener('input',load);
+if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
  const ex=document.getElementById('ex'),im=document.getElementById('im');
  ex.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(favs())],{type:'application/json'}));
   const l=document.createElement('a');l.href=u;l.download='spine-daily-favorites.json';document.body.appendChild(l);l.click();l.remove();
   setTimeout(()=>URL.revokeObjectURL(u),2000)};
  im.onchange=()=>{const fl=im.files[0];if(!fl)return;
   fl.text().then(t=>{const n=JSON.parse(t),f=favs();if(n&&typeof n==='object'){Object.assign(f,n);setFavs(f);load()}}).catch(e=>console.log(e));im.value=''}}
+const pp=document.getElementById('pprev'),pn2=document.getElementById('pnext');
+if(pp)pp.onclick=()=>{if(PG>0){PG--;render()}};
+if(pn2)pn2.onclick=async()=>{if((PG+1)*PS<D.length){PG++;render();return}
+ if(CANMORE&&MODE==='search'){const before=D.length;await search(true);if(D.length>before){PG++;render()}}};
+function paintOrient(){const b=document.getElementById('orient');if(!b)return;
+ b.textContent={auto:'⟳ 자동',port:'▯ 세로',land:'▭ 가로'}[de.dataset.orient||'auto']||'⟳ 자동'}
+const ob=document.getElementById('orient');
+if(ob)ob.onclick=()=>{const o=['auto','port','land'],m=de.dataset.orient||'auto',n=o[(o.indexOf(m)+1)%3];
+ try{localStorage.setItem('sd-orient',n)}catch(e){}window.__applyOrient&&window.__applyOrient();paintOrient();
+ window.dispatchEvent(new Event('layoutchange'))};
+paintOrient();
+window.addEventListener('layoutchange',()=>{paintOrient();if(MODE==='search'||MODE==='fav'){calcPS();render()}});
+calcPS();
 load();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
