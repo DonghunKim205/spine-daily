@@ -205,8 +205,8 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .pdfbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#0f172a;color:#e2e8f0}
 .pdfbar .pdft{flex:1;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
-.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none}
+.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none;flex:none;margin:0 auto}
 .pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
@@ -630,8 +630,10 @@ async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!re
  catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
- pv.querySelector('.pzin').onclick=()=>{PV.zoom=Math.min(3,PV.zoom*1.25);drawPdf()};
- pv.querySelector('.pzout').onclick=()=>{PV.zoom=Math.max(.5,PV.zoom/1.25);drawPdf()}}
+ const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
+  PV.zoom=Math.min(3,Math.max(.5,PV.zoom*f));await drawPdf();b.scrollLeft=rx*b.scrollWidth-b.clientWidth/2;b.scrollTop=ry*b.scrollHeight-b.clientHeight/2};
+ pv.querySelector('.pzin').onclick=()=>keepZoom(1.25);
+ pv.querySelector('.pzout').onclick=()=>keepZoom(1/1.25)}
 function selAll(){const el=pn.querySelector('.p-sel'),r=document.createRange();r.selectNodeContents(el);
  const sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
  pn.querySelector('.p-hint').textContent='선택됨 · 선택 부분을 한 번 누르면 번역 메뉴가 나와요'}
