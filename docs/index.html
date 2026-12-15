@@ -192,7 +192,16 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
 .btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}
 .btn.go{background:var(--c);color:#fff;text-decoration:none}
-.btn.inst{text-decoration:none;background:#0f172a;color:#fff}.btn.instset{padding:9px 9px;margin-left:-4px}
+.btn.inst{text-decoration:none;background:#0f172a;color:#fff}
+.p-tools .pdfadd,.p-tools .pdfopen{background:#fef3c7;color:#92400e}.p-tools .pdfdel{padding:7px 9px}
+.haspdf{font-size:13px;flex:0 0 auto}.pdfuse{color:#fbbf24;font-weight:700}
+.pdfv{display:none;position:fixed;inset:0;z-index:60;background:#1e293b;flex-direction:column}.pdfv.on{display:flex}
+.pdfbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#0f172a;color:#e2e8f0}
+.pdfbar .pdft{flex:1;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
+.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none}
+.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}.btn.instset{padding:9px 9px;margin-left:-4px}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
 /* 지난 날짜 */
@@ -444,11 +453,29 @@ function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
 const PKEY='sd-proxy';
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
-function proxied(a){const p=proxyPrefix();if(!p||!a)return'';const t=a.doi?'https://doi.org/'+a.doi:a.url;
- return p.includes('{url}')?p.replace('{url}',t):p+t}
+function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
+function proxied(a){const p=proxyPrefix();if(!p||!a)return'';
+ if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
+  const doi=a.doi||'',pm=pmidOf(a);
+  if((/\{doi|\{doi_enc/.test(p)&&!doi)&&!(/\{pmid\}/.test(p)&&pm))return a.url;
+  return p.replace(/\{doi_enc\}/g,encodeURIComponent(doi)).replace(/\{doi\}/g,doi).replace(/\{pmid\}/g,pm)}
+ if(p.includes('{hostpath}')){/* lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/… 처럼 주소 뒤에 사이트 주소를 붙이는 방식 */
+  const t=String(a.url||'').startsWith('https://pubmed.ncbi.nlm.nih.gov/')||!a.doi?a.url:'https://doi.org/'+a.doi;
+  return p.replace('{hostpath}',t.replace(/^https?:\/\//,''))}
+ const t=a.doi?'https://doi.org/'+a.doi:a.url;return p.includes('{url}')?p.replace('{url}',t):p+t}
+function normProxy(v,a){v=String(v||'').trim();if(!v)return'';
+ if(a){const doi=String(a.doi||''),pm=pmidOf(a);let t=v,hit=false;
+  if(doi){const forms=[[encodeURIComponent(doi),'{doi_enc}'],[encodeURIComponent(doi).toLowerCase(),'{doi_enc}'],[doi,'{doi}']];
+   const rx=x=>new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+   for(const [f,ph] of forms){if(f&&rx(f).test(t)){t=t.replace(rx(f),ph);hit=true}}}
+  if(pm){const r=new RegExp('(^|[^0-9])'+pm+'(?![0-9])','g');if(r.test(t)){t=t.replace(new RegExp('(^|[^0-9])'+pm+'(?![0-9])','g'),'$1{pmid}');hit=true}}
+  if(hit)return t}
+ if(/link\.n2s\?url=|_Lib_Proxy_Url|\{url\}|\{hostpath\}|login\?url=/i.test(v))return v;
+ const m=/^(https?:\/\/[^/]+\/)((?:[a-z0-9-]+\.)+[a-z]{2,}(?:[\/?#].*)?)$/i.exec(v);   /* 예시 주소 전체를 붙여넣은 경우 */
+ return m?m[1]+'{hostpath}':v}
 function askProxy(){const cur=proxyPrefix();
- const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n(지우려면 빈칸으로 확인)',cur);
- if(v===null)return false;try{v.trim()?localStorage.setItem(PKEY,v.trim()):localStorage.removeItem(PKEY)}catch(e){}return !!v.trim()}
+ const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 '원문 찾기' 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
+ if(v===null)return false;const nv=normProxy(v,cur>=0?D[cur]:null);try{nv?localStorage.setItem(PKEY,nv):localStorage.removeItem(PKEY)}catch(e){}return !!nv}
 function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
 function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
 function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
@@ -485,7 +512,7 @@ function render(){if(!grid)return;
 <div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}${MODE==='fav'?`<button class="fold" data-fold="${i}" aria-label="폴더 옮기기" title="${esc(a.folder||'미분류')}">📁</button>`:''}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
 <div class="ttl">${esc(a.title)}</div><div class="au">${MODE==='fav'?`<b class="ftag">📁 ${esc(a.folder||'미분류')}</b> `:''}${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
 <div class="more">초록 보기 →</div></div>`).join('');
- if(empty)empty.style.display=D.length?'none':'block';pager();paint()}
+ if(empty)empty.style.display=D.length?'none':'block';pager();paint();markPdf()}
 function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
  return words.every(w=>s.includes(w))}
 function words(){return (q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean)}
@@ -497,8 +524,51 @@ function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cu
  pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
   const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
   return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
- pn.querySelector('.go').href=a.url;pn.querySelector('.inst').href=proxied(a)||'#';pn.querySelector('.p-hint').textContent='';
+ pn.querySelector('.go').href=a.url;pn.querySelector('.inst').href=proxied(a)||'#';pdfBtns(a);pn.querySelector('.p-hint').textContent='';
  window.getSelection().removeAllRanges();ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
+/* 기기 안 PDF 보관 (IndexedDB) — 서버로 올라가지 않음 */
+let PDFKEYS=new Set(),_pdb=null;
+function pdb(){if(_pdb)return _pdb;_pdb=new Promise((res,rej)=>{const r=indexedDB.open('sd-pdf',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('pdf');r.onsuccess=()=>res(r.result);r.onerror=()=>{_pdb=null;rej(r.error)}});return _pdb}
+function pdbReq(mode,fn){return pdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('pdf',mode),st=tx.objectStore('pdf'),rq=fn(st);
+ tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)}))}
+const pdfPut=(id,rec)=>pdbReq('readwrite',st=>st.put(rec,id)),pdfGet=id=>pdbReq('readonly',st=>st.get(id)),pdfDel=id=>pdbReq('readwrite',st=>st.delete(id));
+async function refreshPdfKeys(){try{PDFKEYS=new Set(await pdbReq('readonly',st=>st.getAllKeys()))}catch(e){PDFKEYS=new Set()}}
+async function pdfUsage(){try{const all=await pdbReq('readonly',st=>st.getAll());return{n:all.length,mb:all.reduce((t,r)=>t+(r.size||0),0)/1048576}}catch(e){return{n:0,mb:0}}}
+function pdfBtns(a){const has=a&&PDFKEYS.has(a.id);pn.querySelector('.pdfopen').hidden=!has;pn.querySelector('.pdfdel').hidden=!has;
+ pn.querySelector('.pdfadd').textContent=has?'📎 PDF 바꾸기':'📎 PDF 저장'}
+async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('.p-hint');
+ if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){hint.textContent='PDF 파일만 저장할 수 있어요';return}
+ try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
+  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+  hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`;pdfBtns(a);paint();markPdf()}
+ catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
+function markPdf(){document.querySelectorAll('.card').forEach(c=>{const a=D[+c.dataset.i],has=a&&PDFKEYS.has(a.id);
+ let b=c.querySelector('.haspdf');if(has&&!b){b=document.createElement('span');b.className='haspdf';b.textContent='📄';b.title='PDF 저장됨';
+  c.querySelector('.top .jr').after(b)}else if(!has&&b)b.remove()})}
+/* PDF 뷰어: pdf.js로 모든 페이지를 그려서 아이폰에서도 전체가 보이게 */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let _pdfjs=null,PV={doc:null,zoom:1,url:''};
+function loadPdfJs(){if(_pdfjs)return _pdfjs;_pdfjs=new Promise((res,rej)=>{if(window.pdfjsLib)return res(window.pdfjsLib);
+ const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
+ sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';res(window.pdfjsLib)};
+ sc.onerror=()=>{_pdfjs=null;rej(new Error('viewer'))};document.head.appendChild(sc)});return _pdfjs}
+const pv=document.getElementById('pdfv');
+async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages');box.innerHTML='';
+ const cw=Math.max(200,Math.min(900,box.clientWidth-24)),dpr=Math.min(2.5,window.devicePixelRatio||1);
+ for(let i=1;i<=PV.doc.numPages;i++){const pg=await PV.doc.getPage(i),v1=pg.getViewport({scale:1}),sc=cw*PV.zoom/v1.width,vp=pg.getViewport({scale:sc*dpr});
+  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/dpr)+'px';cv.style.height=(vp.height/dpr)+'px';
+  box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}
+async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
+ if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;
+ pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';
+ const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
+ try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
+ catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
+function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
+if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
+ pv.querySelector('.pzin').onclick=()=>{PV.zoom=Math.min(3,PV.zoom*1.25);drawPdf()};
+ pv.querySelector('.pzout').onclick=()=>{PV.zoom=Math.max(.5,PV.zoom/1.25);drawPdf()}}
 function selAll(){const el=pn.querySelector('.p-sel'),r=document.createRange();r.selectNodeContents(el);
  const sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
  pn.querySelector('.p-hint').textContent='선택됨 · 선택 부분을 한 번 누르면 번역 메뉴가 나와요'}
@@ -518,9 +588,16 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
  pn.querySelector('.fav').onclick=()=>toggle(D[cur],true);
  pn.querySelector('.sel').onclick=selAll;
+ const pfile=pn.querySelector('.pdffile');
+ pn.querySelector('.pdfadd').onclick=()=>{pfile.value='';pfile.click()};
+ pfile.onchange=()=>{if(pfile.files[0])savePdf(D[cur],pfile.files[0])};
+ pn.querySelector('.pdfopen').onclick=()=>openPdf(D[cur]);
+ pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
+  delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
+  pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
  pn.querySelector('.inst').onclick=e=>{if(!proxyPrefix()){e.preventDefault();if(askProxy()&&D[cur]){const u=proxied(D[cur]);pn.querySelector('.inst').href=u;window.open(u,'_blank','noopener')}}};
  pn.querySelector('.instset').onclick=()=>{askProxy();if(D[cur])pn.querySelector('.inst').href=proxied(D[cur])||'#'};pn.querySelector('.cp').onclick=copyAll;
- document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
 
@@ -533,7 +610,8 @@ function load(){
   const cmp={saved_desc:(a,b)=>(b.saved||0)-(a.saved||0),saved_asc:(a,b)=>(a.saved||0)-(b.saved||0),
    year_desc:(a,b)=>yr(b)-yr(a)||(b.saved||0)-(a.saved||0),year_asc:(a,b)=>yr(a)-yr(b)||(a.saved||0)-(b.saved||0),
    journal:(a,b)=>txt2(a.journal).localeCompare(txt2(b.journal))||yr(b)-yr(a),title:(a,b)=>txt2(a.title).localeCompare(txt2(b.title))}[so];
-  D=Object.values(all).filter(a=>cf==='__all'||(cf==='__none'?!a.folder:a.folder===cf)).filter(a=>match(a,w)).sort(cmp);
+  D=Object.values(all).filter(a=>cf==='__all'||(cf==='__pdf'?PDFKEYS.has(a.id):cf==='__none'?!a.folder:a.folder===cf)).filter(a=>match(a,w)).sort(cmp);
+  pdfUsage().then(u=>{const el=document.getElementById('pdfuse');if(el)el.textContent=u.n?`PDF ${u.n}개 · ${u.mb.toFixed(1)}MB (이 기기)`:''});
   empty.textContent=Object.keys(all).length?'검색 결과가 없어요.':'아직 즐겨찾기한 논문이 없어요. 카드의 ☆를 누르면 여기에 모여요.';
   document.getElementById('n').textContent=Object.keys(all).length+'편 저장됨';render()}
  else if(MODE==='search'){search(false)}
@@ -691,7 +769,9 @@ function setFolders(a){try{localStorage.setItem(FKEY,JSON.stringify([...new Set(
 function fillFolderSel(all){const sel=$f('fsel');if(!sel)return;const cur=sel.value||(()=>{try{return JSON.parse(localStorage.getItem(VKEY)).f}catch(e){return'__all'}})()||'__all';
  const list=Object.values(all),cnt=f=>list.filter(a=>f==='__all'||(f==='__none'?!a.folder:a.folder===f)).length;
  const fs=folders();list.forEach(a=>{if(a.folder&&!fs.includes(a.folder))fs.push(a.folder)});
- sel.innerHTML=[['__all','전체'],['__none','미분류'],...fs.map(f=>[f,f])].map(([v,t])=>`<option value="${esc(v)}">📁 ${esc(t)} (${cnt(v)})</option>`).join('');
+ const pc=list.filter(a=>PDFKEYS.has(a.id)).length;
+ sel.innerHTML=[['__all','📁 전체',cnt('__all')],['__none','📁 미분류',cnt('__none')],['__pdf','📄 PDF 저장됨',pc],...fs.map(f=>['','📁 '+f,cnt(f),f])].map(([v,t,n,f])=>
+  `<option value="${esc(f||v)}">${esc(t)} (${n})</option>`).join('');
  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'__all'}
 function saveView(){try{localStorage.setItem(VKEY,JSON.stringify({f:$f('fsel').value,s:$f('fsort').value}))}catch(e){}}
 let MV=null;
@@ -748,7 +828,7 @@ if(ob)ob.onclick=()=>{const o=['auto','port','land'],m=de.dataset.orient||'auto'
 paintOrient();
 window.addEventListener('layoutchange',()=>{paintOrient();if(MODE==='search'||MODE==='fav'){calcPS();render()}});
 calcPS();
-load();
+refreshPdfKeys().then(load);
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body></html>
