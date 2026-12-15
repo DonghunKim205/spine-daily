@@ -988,7 +988,7 @@ function normProxy(v,a){v=String(v||'').trim();if(!v)return'';
  const m=/^(https?:\/\/[^/]+\/)((?:[a-z0-9-]+\.)+[a-z]{2,}(?:[\/?#].*)?)$/i.exec(v);   /* 예시 주소 전체를 붙여넣은 경우 */
  return m?m[1]+'{hostpath}':v}
 function askProxy(){const cur=proxyPrefix();
- const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 '원문 찾기' 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
+ const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 「원문 찾기」 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
  if(v===null)return false;const nv=normProxy(v,cur>=0?D[cur]:null);try{nv?localStorage.setItem(PKEY,nv):localStorage.removeItem(PKEY)}catch(e){}return !!nv}
 function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
 function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
