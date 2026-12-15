@@ -5,11 +5,17 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Base64;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ServiceWorkerClient;
@@ -21,6 +27,10 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import org.json.JSONObject;
@@ -30,12 +40,20 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-/** Spine Daily 10 사이트를 보여주는 메인 화면 */
+/**
+ * Spine Daily 10 앱 화면.
+ * 사이트(web) 위에 앱 안 브라우저(panel)를 겹쳐 두고, ✕ 닫기는 브라우저를 '숨기기'만 함.
+ * 그래서 도서관 로그인 상태(쿠키·세션)와 보던 페이지가 그대로 유지됨.
+ */
 public class MainActivity extends Activity {
     private static final int FILE_REQ = 7;
     private static final long EVERY = 10 * 60 * 1000L;   // 도서관 로그인 확인 간격
 
-    private WebView web;
+    private WebView web;          // Spine Daily 10 사이트
+    private LinearLayout panel;   // 앱 안 브라우저 (도서관·PubMed·출판사)
+    private WebView bweb;
+    private TextView btitle;
+    private ProgressBar bbar;
     private ValueCallback<Uri[]> fileCb;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -45,13 +63,37 @@ public class MainActivity extends Activity {
         }
     };
 
+    private int dp(int v) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+    }
+
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#0f172a"));
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0f172a"));
-        setContentView(web);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        buildPanel();
+        root.addView(panel, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
 
+        CookieManager.getInstance().setAcceptCookie(true);
+        setupSite();
+
+        if (saved != null) {
+            web.restoreState(saved);
+            Bundle b = saved.getBundle("browser");
+            if (b != null) bweb.restoreState(b);
+            if (saved.getBoolean("browserOpen", false)) panel.setVisibility(View.VISIBLE);
+        } else {
+            web.loadUrl(Net.SITE);
+        }
+    }
+
+    // ------------------------------------------------------------------ 사이트 화면
+    private void setupSite() {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -59,8 +101,6 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         s.setAllowFileAccess(false);
         s.setUserAgentString(Net.cleanUA(s.getUserAgentString()) + " SpineDailyApp/1");
-
-        CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
         web.addJavascriptInterface(new Bridge(), "SDApp");
@@ -121,9 +161,6 @@ public class MainActivity extends Activity {
                 openBrowser(url);
             }
         });
-
-        if (saved != null) web.restoreState(saved);
-        else web.loadUrl(Net.SITE);
     }
 
     /** 우리 사이트는 이 화면에서, 다른 사이트(도서관·PubMed·출판사)는 앱 안 브라우저에서 */
@@ -144,12 +181,178 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    private void openBrowser(String url) {
-        Intent i = new Intent(this, BrowserActivity.class);
-        i.putExtra("url", url);
-        startActivity(i);
+    // ------------------------------------------------------------------ 앱 안 브라우저 (닫아도 유지)
+    private TextView barButton(String text) {
+        TextView b = new TextView(this);
+        b.setText(text);
+        b.setTextColor(Color.WHITE);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(14), 0, dp(14), 0);
+        b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
+        b.setBackgroundResource(tv.resourceId);
+        return b;
     }
 
+    private void buildPanel() {
+        panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setBackgroundColor(Color.parseColor("#0f172a"));
+        panel.setVisibility(View.GONE);
+        panel.setClickable(true);
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
+        TextView close = barButton("✕ 닫기");
+        close.setTypeface(Typeface.DEFAULT_BOLD);
+        close.setOnClickListener(v -> hideBrowser());
+        btitle = new TextView(this);
+        btitle.setTextColor(Color.parseColor("#cbd5e1"));
+        btitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        btitle.setSingleLine(true);
+        btitle.setEllipsize(TextUtils.TruncateAt.END);
+        btitle.setGravity(Gravity.CENTER_VERTICAL);
+        btitle.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        TextView ext = barButton("↗");
+        ext.setContentDescription("다른 브라우저로 열기");
+        ext.setOnClickListener(v -> {
+            String u = bweb.getUrl();
+            if (u == null) return;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
+            } catch (Exception e) {
+                Toast.makeText(this, "열 수 없어요", Toast.LENGTH_SHORT).show();
+            }
+        });
+        top.addView(close);
+        top.addView(btitle);
+        top.addView(ext);
+
+        bbar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bbar.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
+        bbar.setMax(100);
+
+        bweb = new WebView(this);
+        bweb.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        panel.addView(top);
+        panel.addView(bbar);
+        panel.addView(bweb);
+
+        WebSettings s = bweb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportMultipleWindows(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setAllowFileAccess(false);
+        s.setUserAgentString(Net.cleanUA(s.getUserAgentString()));
+        CookieManager.getInstance().setAcceptThirdPartyCookies(bweb, true);
+
+        bweb.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                String sc = u.getScheme() == null ? "" : u.getScheme();
+                if (sc.equals("http") || sc.equals("https")) return false;
+                try {
+                    if (sc.equals("intent")) {
+                        Intent i = Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME);
+                        String fb = i.getStringExtra("browser_fallback_url");
+                        if (fb != null) { v.loadUrl(fb); return true; }
+                        startActivity(i);
+                    } else {
+                        startActivity(new Intent(Intent.ACTION_VIEW, u));
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "열 수 없는 주소예요", Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                CookieManager.getInstance().flush();
+                if (isLibPage()) {
+                    // 상단 메뉴가 늦게 그려질 수 있어 0.3초·1.5초·4초 뒤 다시 확인 (마지막 결과가 남음)
+                    for (int d : new int[]{300, 1500, 4000}) v.postDelayed(() -> judgeBrowser(false), d);
+                }
+            }
+        });
+        bweb.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onReceivedTitle(WebView v, String t) {
+                btitle.setText(t);
+            }
+
+            @Override
+            public void onProgressChanged(WebView v, int p) {
+                bbar.setProgress(p);
+                bbar.setVisibility(p >= 100 ? View.INVISIBLE : View.VISIBLE);
+            }
+        });
+        // PDF 받기: 앱 안 로그인 그대로 받아서 다운로드/spine 10에 저장
+        bweb.setDownloadListener((url, ua, cd, mime, len) -> {
+            if (url.startsWith("blob:") || url.startsWith("data:")) {
+                Toast.makeText(this, "이 사이트는 앱 안에서 바로 받을 수 없어요. ↗ 버튼으로 다른 브라우저에서 받아 주세요.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            Toast.makeText(this, "받는 중…", Toast.LENGTH_SHORT).show();
+            Net.download(getApplicationContext(), url, bweb.getSettings().getUserAgentString(), bweb.getUrl(), cd, mime,
+                    (msg, pdf) -> handler.post(() -> {
+                        Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
+                        if (pdf) { hideBrowser(); deliverPdf(); }   // 받은 뒤 앱 화면으로 돌아가 논문에 붙임
+                    }));
+        });
+    }
+
+    private void openBrowser(String url) {
+        panel.setVisibility(View.VISIBLE);
+        String cur = bweb.getUrl();
+        if (cur == null || !cur.equals(url)) bweb.loadUrl(url);
+    }
+
+    /** ✕ 닫기: 브라우저를 없애지 않고 숨김 (도서관 로그인·보던 페이지 유지) */
+    private void hideBrowser() {
+        if (isLibPage()) judgeBrowser(false);
+        CookieManager.getInstance().flush();
+        panel.setVisibility(View.GONE);
+        pushLogin();
+    }
+
+    private boolean isLibPage() {
+        String url = bweb.getUrl();
+        if (url == null) return false;
+        return Net.isLibHost(Uri.parse(url).getHost());
+    }
+
+    /** 브라우저에 떠 있는 도서관 화면의 상단 글자로 판단 */
+    private void judgeBrowser(boolean quiet) {
+        if (!isLibPage()) return;
+        bweb.evaluateJavascript(Net.JUDGE, val -> {
+            if (val == null) return;
+            SharedPreferences p = Net.prefs(this);
+            if (val.contains("in")) {
+                if (!quiet && p.getInt("lib_on", 0) != 1)
+                    Toast.makeText(this, "✓ 도서관 로그인 확인됨", Toast.LENGTH_SHORT).show();
+                Net.saveLogin(this, Boolean.TRUE);
+            } else if (val.contains("out")) {
+                Net.saveLogin(this, Boolean.FALSE);
+            }
+            pushLogin();
+        });
+    }
+
+    /** 10분마다: 브라우저가 숨겨진 채 도서관 화면에 있으면 새로 고쳐서 다시 확인 */
+    private void checkLibrary() {
+        if (panel.getVisibility() != View.VISIBLE && isLibPage()) bweb.reload();
+    }
+
+    // ------------------------------------------------------------------ 사이트와 주고받기
     /** 앱 안 브라우저에서 받은 PDF를 사이트가 가져갈 수 있게 제공 (…/__app_pdf__/이름) */
     private WebResourceResponse incomingPdf(Uri u) {
         String path = u.getPath();
@@ -161,56 +364,6 @@ public class MainActivity extends Activity {
         } catch (IOException e) {
             return null;
         }
-    }
-
-    private WebView probe;
-
-    /** 보이지 않는 웹뷰로 도서관 첫 화면을 열어, 실제로 그려진 상단 글자(로그인/로그아웃)를 읽음 */
-    private void checkLibrary() {
-        if (probe != null) return;
-        final WebView pv = new WebView(this);
-        probe = pv;
-        WebSettings ps = pv.getSettings();
-        ps.setJavaScriptEnabled(true);
-        ps.setDomStorageEnabled(true);
-        ps.setUserAgentString(Net.cleanUA(ps.getUserAgentString()));
-        CookieManager.getInstance().setAcceptThirdPartyCookies(pv, true);
-        pv.setWebViewClient(new WebViewClient() {
-            boolean started = false;
-            @Override
-            public void onPageFinished(WebView v, String url) {
-                if (started) return;
-                started = true;
-                handler.postDelayed(() -> judge(pv, 0), 1500);
-            }
-        });
-        pv.loadUrl(Net.LIB);
-        handler.postDelayed(() -> { if (probe == pv) endProbe(); }, 40000);
-    }
-
-    private void judge(WebView pv, int n) {
-        if (probe != pv) return;
-        pv.evaluateJavascript(BrowserActivity.JUDGE, val -> {
-            if (probe != pv) return;
-            if (val != null && val.contains("in")) {            // 로그아웃 글자가 보임 → 로그인 상태
-                Net.saveLogin(this, Boolean.TRUE); pushLogin(); endProbe();
-            } else if (n < 3) {                                   // 메뉴가 늦게 그려질 수 있어 몇 번 더 봄
-                handler.postDelayed(() -> judge(pv, n + 1), 2000);
-            } else {
-                long seen = Net.prefs(this).getLong("lib_seen_in", 0);
-                boolean recent = System.currentTimeMillis() - seen < 30 * 60 * 1000L;
-                if (val != null && val.contains("out") && !recent) { Net.saveLogin(this, Boolean.FALSE); pushLogin(); }
-                endProbe();
-            }
-        });
-    }
-
-    private void endProbe() {
-        if (probe == null) return;
-        WebView pv = probe;
-        probe = null;
-        pv.stopLoading();
-        pv.destroy();
     }
 
     /** 최근 확인 결과를 사이트에 알려 버튼 색을 바꿈 */
@@ -232,6 +385,7 @@ public class MainActivity extends Activity {
         });
     }
 
+    // ------------------------------------------------------------------ 화면 생명주기
     @Override
     protected void onActivityResult(int req, int code, Intent data) {
         if (req == FILE_REQ && fileCb != null) {
@@ -243,26 +397,21 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-    }
-
-    @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
+        bweb.onResume();
         pushLogin();
         deliverPdf();
         handler.removeCallbacks(tick);
-        handler.postDelayed(tick, 3000);
+        handler.postDelayed(tick, EVERY);
     }
 
     @Override
     protected void onPause() {
         handler.removeCallbacks(tick);
-        endProbe();
         web.onPause();
+        bweb.onPause();
         CookieManager.getInstance().flush();
         super.onPause();
     }
@@ -271,12 +420,21 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
+        Bundle b = new Bundle();
+        bweb.saveState(b);
+        out.putBundle("browser", b);
+        out.putBoolean("browserOpen", panel.getVisibility() == View.VISIBLE);
     }
 
     @Override
     public void onBackPressed() {
+        if (panel.getVisibility() == View.VISIBLE) {
+            if (bweb.canGoBack()) bweb.goBack();
+            else hideBrowser();
+            return;
+        }
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else moveTaskToBack(true);   // 앱을 끄지 않고 뒤로 보냄 → 다시 열면 로그인 유지
     }
 
     /** 사이트에서 부르는 앱 기능 (우리 사이트에만 붙어 있음) */
@@ -293,7 +451,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void checkLogin() {
-            handler.post(MainActivity.this::checkLibrary);
+            handler.post(() -> judgeBrowser(true));
         }
 
         @JavascriptInterface

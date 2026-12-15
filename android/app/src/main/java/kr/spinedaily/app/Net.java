@@ -39,6 +39,9 @@ final class Net {
         return host.endsWith("cuk.ac.kr") || host.endsWith("catholic.ac.kr");
     }
 
+    /** 도서관 화면 상단 글자로 로그인 여부 판단: 'in' / 'out' / '' */
+    static final String JUDGE = "(function(){ function scan(d,out){try{var els=d.querySelectorAll('a,button,span,li,input,img,div,p,strong,em'); for(var i=0;i<els.length;i++){var e=els[i],v=[]; if(e.tagName==='INPUT')v.push(e.value||'');if(e.tagName==='IMG')v.push(e.alt||''); v.push(e.getAttribute('title')||'',e.getAttribute('aria-label')||'');if(e.children.length<4)v.push(e.textContent||''); for(var k=0;k<v.length;k++){var y=String(v[k]).replace(/\\s+/g,'');if(y&&y.length<14)out.push(y)}} var f=d.querySelectorAll('iframe');for(var j=0;j<f.length;j++){try{scan(f[j].contentDocument,out)}catch(x){}}}catch(x){}return out} var t=scan(document,[]);function hit(re){for(var i=0;i<t.length;i++)if(re.test(t[i]))return true;return false} if(hit(/^(로그아웃|logout|log-?out|signout|sign-?out)$/i))return 'in'; if(hit(/^(로그인|login|log-?in|signin|sign-?in)$/i))return 'out';return '';})()";
+
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
