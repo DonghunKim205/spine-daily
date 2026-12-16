@@ -674,6 +674,7 @@ html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .no
 .seg b{display:block;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#475569}.seg input:checked+b{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .altip{margin:0;padding:10px 18px;font-size:12.5px;color:#64748b}
 .alarmbox .al-save{background:var(--c,#2563eb);color:#fff}
+.updchk{font-size:12px;padding:3px 9px;margin-left:4px}
 .pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
 html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
@@ -733,6 +734,17 @@ background:rgba(255,255,255,.10);color:#e2e8f0}
 .count{color:#cbd5e1;font-size:14px;margin:-4px 0 12px}
 .opts .sh{display:none}
 .ftools{display:flex;gap:8px;align-items:center;margin:-4px 0 12px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border-radius:14px;background:rgba(15,118,110,.35);color:#fff}
+.selbar b{font-size:13px;margin-right:4px}.selbar .pill{padding:5px 10px;font-size:12.5px}.selbar .pill:disabled{opacity:.4}
+.selbar .warn{background:rgba(225,29,72,.85);border-color:#fb7185;color:#fff}
+#fselect.on{background:#0f766e;color:#fff;border-color:#14b8a6}
+body.selecting .card{position:relative}
+body.selecting .card::after{content:"";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:2px solid #94a3b8;background:#fff}
+body.selecting .card.sel{outline:3px solid #14b8a6;outline-offset:-3px}
+body.selecting .card.sel::after{content:"✓";background:#14b8a6;border-color:#14b8a6;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+body.selecting .card .star,body.selecting .card .fold{visibility:hidden}
+html.P .selbar{padding:6px 8px;gap:5px;margin-bottom:6px}html.P .selbar .pill{padding:4px 8px;font-size:11.5px}html.P .selbar b{font-size:12px}
+html.L .selbar{padding:4px 8px;gap:5px;margin-bottom:6px}html.L .selbar .pill{padding:3px 8px;font-size:11.5px}
 .ftools select{flex:0 1 auto;min-width:0;font:inherit;font-size:14px;border-radius:999px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);
 background:rgba(255,255,255,.10);color:#e2e8f0}.ftools select option{color:#0f172a}
 .ftools .pill{flex:0 0 auto}
@@ -1274,6 +1286,9 @@ async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
  w.querySelector('.al-save').onclick=()=>{const [h,m]=(tm.value||'07:30').split(':').map(Number);
   const wk=w.querySelector('input[name=al-wk]:checked').value==='1';SDApp.setAlarm(on.checked,h||0,m||0,wk);paintBtn();close()};
  paintBtn()})();
+/* 앱 버전 · 업데이트 확인 */
+(function(){if(!window.SDApp)return;try{const v=SDApp.appVersion?SDApp.appVersion():'';document.querySelectorAll('.appver').forEach(x=>x.textContent=v||'')}catch(e){}
+ document.querySelectorAll('.updchk').forEach(b=>{if(!SDApp.checkUpdate){b.hidden=true;return}b.onclick=()=>SDApp.checkUpdate()})})();
 /* 사용법 창 */
 (function(){const h=document.getElementById('help');if(!h)return;const cards=[...h.querySelectorAll('.hcards section')];let i=0;
  const show=k=>{i=Math.max(0,Math.min(cards.length-1,k));cards.forEach((c,j)=>c.classList.toggle('on',j===i));
@@ -1307,7 +1322,9 @@ if(grid){
   if(fb){e.stopPropagation();openMove(D[+fb.dataset.fold]);return}
   const s=e.target.closest('[data-star]');
   if(s){e.stopPropagation();toggle(D[+s.dataset.star]);return}
-  const c=e.target.closest('.card');if(c)show(+c.dataset.i)});
+  const c=e.target.closest('.card');if(!c)return;
+  if(window.SELMODE){const id=D[+c.dataset.i].id;SEL.has(id)?SEL.delete(id):SEL.add(id);markSel();return}
+  show(+c.dataset.i)});
  grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();show(+e.target.dataset.i)}});}
 if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
@@ -1416,6 +1433,30 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
  // 처음엔 연도가 하나뿐이면 바로 그 해의 월로
  const ys=[...new Set(DAYS.map(d=>+d.slice(0,4)))];if(ys.length===1)st={...st,v:'months',y:ys[0]};
  scan().then(paint);paint()})();
+/* ===== 즐겨찾기 여러 개 선택: 옮기기 · PDF만 지우기 · 삭제 ===== */
+window.SELMODE=false;const SEL=new Set();
+function markSel(){document.querySelectorAll('#grid .card').forEach(c=>{const a=D[+c.dataset.i];c.classList.toggle('sel',!!(a&&SEL.has(a.id)))});
+ const n=document.getElementById('seln');if(n)n.textContent=SEL.size+'개 선택';
+ ['selpdf','seldel','selmove'].forEach(k=>{const b=document.getElementById(k);if(b){b.disabled=!SEL.size;delete b.dataset.sure;b.textContent=b.dataset.label||b.textContent}})}
+(function(){const btn=document.getElementById('fselect'),bar=document.getElementById('selbar');if(!btn||!bar)return;
+ ['selpdf','seldel','selmove'].forEach(k=>{const b=document.getElementById(k);b.dataset.label=b.textContent});
+ const setMode=on=>{window.SELMODE=on;SEL.clear();bar.hidden=!on;btn.classList.toggle('on',on);btn.textContent=on?'✓ 선택 끝':'☑ 선택';
+  document.body.classList.toggle('selecting',on);try{calcPS();render()}catch(e){}markSel()};
+ btn.onclick=()=>setMode(!window.SELMODE);
+ new MutationObserver(()=>{if(window.SELMODE)markSel()}).observe(document.getElementById('grid'),{childList:true});
+ document.getElementById('selall').onclick=()=>{D.forEach(a=>SEL.add(a.id));markSel()};
+ document.getElementById('selnone').onclick=()=>{SEL.clear();markSel()};
+ const sure=(b,txt)=>{if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent=txt;setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.label}},4000);return false};
+ document.getElementById('selpdf').onclick=async e=>{const b=e.currentTarget,ids=[...SEL].filter(i=>PDFKEYS.has(i));
+  if(!ids.length){b.textContent='PDF 없음';setTimeout(()=>b.textContent=b.dataset.label,1500);return}
+  if(!sure(b,`PDF ${ids.length}개 지울까요? 한 번 더`))return;
+  for(const id of ids){try{await pdfDel(id)}catch(x){}PDFKEYS.delete(id)}SEL.clear();load();markSel()};
+ document.getElementById('seldel').onclick=async e=>{const b=e.currentTarget,ids=[...SEL];if(!ids.length)return;
+  if(!sure(b,`${ids.length}편 삭제할까요? 한 번 더`))return;
+  const f=favs();for(const id of ids){delete f[id];if(PDFKEYS.has(id)){try{await pdfDel(id)}catch(x){}PDFKEYS.delete(id)}}
+  setFavs(f);SEL.clear();load();markSel()};
+ document.getElementById('selmove').onclick=()=>{if(!SEL.size)return;openMove({id:'__multi__',title:SEL.size+'편 한꺼번에 옮기기'})};
+})();
 function load(){
  if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render()}
  else if(MODE==='fav'){const all=favs(),w=words();fillFolderSel(all);
@@ -1591,7 +1632,7 @@ function saveView(){try{localStorage.setItem(VKEY,JSON.stringify({f:$f('fsel').v
 let MV=null;
 function openSheet(id){$f('sheetbg').classList.add('on');$f(id).classList.add('on')}
 function closeSheets(){$f('sheetbg').classList.remove('on');document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'))}
-function moveTo(name){const f=favs();if(MV&&f[MV.id]){f[MV.id].folder=name||'';setFavs(f)}
+function moveTo(name){const f=favs();if(MV&&MV.id==='__multi__'){SEL.forEach(id=>{if(f[id])f[id].folder=name||''});setFavs(f);SEL.clear()}else if(MV&&f[MV.id]){f[MV.id].folder=name||'';setFavs(f)}
  if(name){setFolders(folders().concat(name))}closeSheets();load()}
 function openMove(a){if(!a)return;MV=a;$f('mvtitle').textContent=a.title;
  const cur=(favs()[a.id]||{}).folder||'';
@@ -1762,7 +1803,8 @@ def home_page(d, arts, total, ndays):
 <li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있어요.</li>
 <li class="only-app">첫 화면의 <b>🔔 알림</b>에서 매일 알림 시간을 정하면 "새 논문 10개가 추가되었습니다" 알림이 와요.</li>
 <li>위쪽 <b>⟳ 자동 / ▯ 세로 / ▭ 가로</b> 버튼으로 화면 방향을 고정해요.</li>
-<li>모든 화면은 스크롤 없이 한 화면이에요. 넘칠 때는 <b>◀ ▶</b>로 넘겨요.</li></ul></section>
+<li>모든 화면은 스크롤 없이 한 화면이에요. 넘칠 때는 <b>◀ ▶</b>로 넘겨요.</li>
+<li class="only-app">앱 버전 <b class="appver"></b> · 새 버전이 나오면 앱을 열 때 알려 드려요. <button class="btn updchk" type="button">업데이트 확인</button></li></ul></section>
 </div>
 <div class="hfoot"><button class="btn hprev" type="button">◀ 이전</button><button class="btn hnext" type="button">다음 ▶</button></div>
 </div></div>
@@ -1786,7 +1828,9 @@ def favorites_page():
 <option value="saved_desc">저장 최신순</option><option value="saved_asc">저장 오래된순</option>
 <option value="year_desc">출판연도 최신순</option><option value="year_asc">출판연도 오래된순</option>
 <option value="journal">저널명순</option><option value="title">제목순</option></select>
-<button type="button" class="pill" id="fmanage">📁 폴더 관리</button></div>
+<button type="button" class="pill" id="fmanage">📁 폴더 관리</button><button type="button" class="pill" id="fselect">☑ 선택</button></div>
+<div class="selbar" id="selbar" hidden><b id="seln">0개 선택</b><button type="button" class="pill" id="selall">전체 선택</button><button type="button" class="pill" id="selnone">해제</button>
+<button type="button" class="pill" id="selmove">📁 옮기기</button><button type="button" class="pill warn" id="selpdf">🗑 PDF만 지우기</button><button type="button" class="pill warn" id="seldel">🗑 즐겨찾기 삭제</button></div>
 <div id="empty" class="empty"></div><div class="grid" id="grid"></div>
 <div class="pager" id="pager"><button id="pprev" type="button">◀ 이전</button><span id="pinfo">1 / 1</span><button id="pnext" type="button">다음 ▶</button></div>{MODAL}
 <div class="sheetbg" id="sheetbg"></div>
