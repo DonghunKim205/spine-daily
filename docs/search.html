@@ -65,6 +65,20 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .btn.inst.on{background:#16a34a;color:#fff}
 .dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
 .libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+.helpbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
+.help{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.helpbox{background:#fff;color:#0f172a;border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.hhead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#0f2a4a,#0f766e);color:#fff}
+.hhead b{font-size:16px}.hpage{flex:1;font-size:12.5px;opacity:.8}
+.hx{font:inherit;font-size:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;width:32px;height:32px;cursor:pointer}
+.hcards{flex:1;min-height:0;overflow:auto;padding:16px 18px}
+.hcards section{display:none}.hcards section.on{display:block}
+.hcards h3{margin:0 0 10px;font-size:17px}
+.hcards ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.55}
+.hfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 14px;border-top:1px solid #e2e8f0}
+.hfoot .btn:disabled{opacity:.35}
+html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .not-ios{display:none}
+.pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
 html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
@@ -423,7 +437,7 @@ html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:
 html.L body[data-mode=fav] .head{margin-bottom:6px}
 html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
 html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
-html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .lhow{display:none}html.P .librow{gap:6px}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .helpbtn,html.L .helpbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
 html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
 html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
 html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -474,7 +488,7 @@ placeholder="제목 · 저널 · 저자 · 초록 · 요약에서 검색" autoco
 <div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
 <button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
-<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤 보내기</a></div><div class="pdfpages"></div></div>
+<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤<span class="bt">보내기</span></a><a class="btn pdfsave" download="paper.pdf" title="원하는 폴더에 파일로 저장">💾<span class="bt">저장</span></a></div><div class="pdfpages"></div></div>
 </div><script>
 const A=["#3b82f6", "#14b8a6", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#22c55e", "#ec4899", "#6366f1", "#f97316"],KEY='sd-favs',MODE=document.body.dataset.mode,SPINE_J=["Eur Spine J", "Spine (Phila Pa 1976)", "Global Spine J", "Spine J", "Spine Deform", "J Neurosurg Spine", "Clin Spine Surg", "Int J Spine Surg", "Neurospine", "Spinal Cord", "J Spinal Cord Med", "Asian Spine J", "N Am Spine Soc J", "Spine Surg Relat Res", "J Spine Surg", "J Craniovertebr Junction Spine", "JOR Spine"];
 const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty');
@@ -637,7 +651,7 @@ async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages
   box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}
 async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
  if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;PV.rec=rec;PV.title=a.title||'';
- pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';
+ pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';const sv=pv.querySelector('.pdfsave');sv.href=PV.url;sv.download=rec.name||'paper.pdf';
  const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
  try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
  catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
@@ -650,8 +664,24 @@ async function sharePdf(){const rec=PV.rec;if(!rec)return false;const name=rec.n
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title});return true}}
  catch(e){if(e&&e.name==='AbortError')return true}
  return false}
+/* 💾 저장: 앱이면 안드로이드 '저장 위치 선택' 창, 브라우저면 파일로 내려받기(위치는 브라우저 설정) */
+async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
+ if(window.SDApp&&SDApp.saveAsEnd){SDApp.shareBegin(rec.name||'paper.pdf');b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveAsEnd();return true}
+ return false}
+/* 사용법 창 */
+(function(){const h=document.getElementById('help');if(!h)return;const cards=[...h.querySelectorAll('.hcards section')];let i=0;
+ const show=k=>{i=Math.max(0,Math.min(cards.length-1,k));cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  h.querySelector('.hpage').textContent=(i+1)+' / '+cards.length;h.querySelector('.hprev').disabled=i===0;
+  const n=h.querySelector('.hnext');n.textContent=i===cards.length-1?'닫기':'다음 ▶'};
+ const close=()=>{h.hidden=true};
+ document.querySelectorAll('.helpbtn').forEach(b=>b.onclick=()=>{show(0);h.hidden=false});
+ h.querySelector('.hx').onclick=close;h.querySelector('.hprev').onclick=()=>show(i-1);
+ h.querySelector('.hnext').onclick=()=>{if(i===cards.length-1)close();else show(i+1)};
+ h.addEventListener('click',e=>{if(e.target===h)close()});
+ document.addEventListener('keydown',e=>{if(h.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})})();
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
+ pv.querySelector('.pdfsave').onclick=e=>{if(window.SDApp&&SDApp.saveAsEnd){e.preventDefault();savePdfAs()}};
  pv.querySelector('.pdfdl').onclick=e=>{if(e.currentTarget.dataset.dl){delete e.currentTarget.dataset.dl;return}e.preventDefault();const a=e.currentTarget;
   sharePdf().then(ok=>{if(!ok){a.dataset.dl='1';a.click()}}).catch(()=>{a.dataset.dl='1';a.click()})};
  const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
