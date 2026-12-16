@@ -18,5 +18,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider
+            android:name=".SharedFiles"
+            android:authorities="kr.spinedaily.app.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>
