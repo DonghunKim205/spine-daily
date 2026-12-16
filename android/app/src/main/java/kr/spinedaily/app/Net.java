@@ -150,6 +150,28 @@ final class Net {
         void run(String message, int kind);
     }
 
+    /** 웹뷰 안에서 받은 파일(tmp)을 PDF면 다운로드/spine 10에 저장하고 앱 화면에 붙일 준비 */
+    static void storeFetched(Context ctx, File tmp, String finalUrl, String cd, String ct, Done done) {
+        try {
+            if (!isPdf(tmp)) {
+                done.run("PDF가 아닌 파일이 왔어요", FAILED);
+                return;
+            }
+            String name = safeName(URLUtil.guessFileName(finalUrl, cd, "application/pdf"));
+            if (!name.toLowerCase().endsWith(".pdf")) name = name.replaceAll("\\.[A-Za-z0-9]{1,5}$", "") + ".pdf";
+            String where = saveToDownloads(ctx, tmp, name, "application/pdf");
+            File keep = new File(ctx.getCacheDir(), "incoming.pdf");
+            if (keep.exists()) keep.delete();
+            if (!tmp.renameTo(keep)) throw new IOException("cache");
+            prefs(ctx).edit().putString("pdf_pending", name).putLong("pdf_t", System.currentTimeMillis()).apply();
+            done.run("저장했어요: " + where + "\n앱 화면으로 돌아가면 논문에 붙어요", SAVED_PDF);
+        } catch (Exception e) {
+            done.run("받지 못했어요: " + e.getMessage(), FAILED);
+        } finally {
+            if (tmp.exists()) tmp.delete();
+        }
+    }
+
     /** 출판사 '중간 페이지'(예: ScienceDirect pdfft)에 숨어 있는 진짜 PDF 주소 찾기 */
     static String findPdfUrl(String html, String base) {
         String[] pats = {
