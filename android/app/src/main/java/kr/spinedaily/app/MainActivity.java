@@ -47,6 +47,8 @@ import java.io.IOException;
  */
 public class MainActivity extends Activity {
     private static final int FILE_REQ = 7;
+    private static final int SAVE_REQ = 8;
+    private File saveSrc;   // 💾 저장할 PDF (위치 고르는 동안 보관)
     private static final long EVERY = 10 * 60 * 1000L;   // 도서관 로그인 확인 간격
 
     private WebView web;          // Spine Daily 10 사이트
@@ -514,6 +516,28 @@ public class MainActivity extends Activity {
     // ------------------------------------------------------------------ 화면 생명주기
     @Override
     protected void onActivityResult(int req, int code, Intent data) {
+        if (req == SAVE_REQ) {
+            final File src = saveSrc;
+            saveSrc = null;
+            if (code == RESULT_OK && data != null && data.getData() != null && src != null) {
+                final Uri dest = data.getData();
+                new Thread(() -> {
+                    String msg = "저장했어요";
+                    try (java.io.InputStream in = new FileInputStream(src);
+                         java.io.OutputStream out = getContentResolver().openOutputStream(dest)) {
+                        if (out == null) throw new IOException("open");
+                        byte[] buf = new byte[65536];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    } catch (IOException e) {
+                        msg = "저장하지 못했어요";
+                    }
+                    final String m = msg;
+                    handler.post(() -> Toast.makeText(this, m, Toast.LENGTH_SHORT).show());
+                }).start();
+            }
+            return;
+        }
         if (req == FILE_REQ && fileCb != null) {
             fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(code, data));
             fileCb = null;
@@ -633,6 +657,32 @@ public class MainActivity extends Activity {
                     startActivity(Intent.createChooser(send, "PDF 보내기"));
                 } catch (ActivityNotFoundException e) {
                     Toast.makeText(MainActivity.this, "보낼 수 있는 앱이 없어요", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        /** 💾 저장: 보내기와 같은 방식으로 받은 파일을, 사용자가 고른 폴더·이름으로 저장 */
+        @JavascriptInterface
+        public void saveAsEnd() {
+            final File f = shareFile;
+            boolean ok = shareOut != null;
+            try { if (shareOut != null) shareOut.close(); } catch (IOException e) { ok = false; }
+            shareOut = null;
+            if (!ok || f == null) {
+                handler.post(() -> Toast.makeText(MainActivity.this, "저장할 파일을 준비하지 못했어요", Toast.LENGTH_SHORT).show());
+                return;
+            }
+            handler.post(() -> {
+                saveSrc = f;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("application/pdf");
+                i.putExtra(Intent.EXTRA_TITLE, f.getName());
+                try {
+                    startActivityForResult(i, SAVE_REQ);
+                } catch (ActivityNotFoundException e) {
+                    saveSrc = null;
+                    Toast.makeText(MainActivity.this, "저장 창을 열 수 없어요", Toast.LENGTH_SHORT).show();
                 }
             });
         }
