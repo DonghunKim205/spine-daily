@@ -1037,9 +1037,7 @@ window.addEventListener('message',e=>{if(e.source!==window||!e.data||!e.data.sdL
 function paintLib(){const t=libOn(),hm=t?new Date(t).toTimeString().slice(0,5):'';
  document.querySelectorAll('.libbtn').forEach(b=>{b.classList.toggle('on',!!t);const l=b.querySelector('.lt');
   if(l)l.textContent=t?(LIVE.on?'✓ 도서관 로그인됨 · 확인 '+hm:'✓ 도서관 로그인됨 · '+hm):b.dataset.label});
- document.querySelectorAll('.libx').forEach(x=>x.hidden=!t||LIVE.on!==null);
- document.querySelectorAll('.libhow').forEach(x=>x.hidden=LIVE.has);
- document.querySelectorAll('.btn.inst').forEach(b=>{b.classList.toggle('on',!!t);b.textContent=t?'🏛 기관 원문 ✓':'🏛 기관 원문'})}
+ document.querySelectorAll('.libx').forEach(x=>x.hidden=!t||LIVE.on!==null);}
 function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
 function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
 function proxied(a){if(!a)return'';
@@ -1119,7 +1117,7 @@ function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cu
  pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
   const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
   return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
- pn.querySelector('.go').href=a.url;pn.querySelector('.inst').href=proxied(a)||'#';pdfBtns(a);paintLib();pn.querySelector('.p-hint').textContent='';
+ pn.querySelector('.go').href=(LIBPM&&pmidOf(a)?proxied(a):'')||a.url;pdfBtns(a);paintLib();pn.querySelector('.p-hint').textContent='';
  window.getSelection().removeAllRanges();ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
 /* 기기 안 PDF 보관 (IndexedDB) — 서버로 올라가지 않음 */
 let PDFKEYS=new Set(),_pdb=null;
@@ -1183,13 +1181,24 @@ async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages
   const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/dpr)+'px';cv.style.height=(vp.height/dpr)+'px';
   box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}
 async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
- if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;
+ if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;PV.rec=rec;PV.title=a.title||'';
  pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';
  const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
  try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
  catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
+/* PDF 보내기: 앱이면 안드로이드 공유창, 브라우저면 기기 공유창(아이폰·안드로이드·윈도우·맥), 안 되면 파일로 내려받기 */
+function b64chunks(buf,fn){const N=786432;for(let i=0;i<buf.length;i+=N){let s='';const c=buf.subarray(i,i+N);
+ for(let j=0;j<c.length;j+=8192)s+=String.fromCharCode.apply(null,c.subarray(j,j+8192));fn(btoa(s))}}
+async function sharePdf(){const rec=PV.rec;if(!rec)return false;const name=rec.name||'paper.pdf',title=PV.title||'';
+ if(window.SDApp&&SDApp.shareBegin){SDApp.shareBegin(name);b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.shareEnd(title);return true}
+ const file=new File([rec.blob],name,{type:'application/pdf'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title});return true}}
+ catch(e){if(e&&e.name==='AbortError')return true}
+ return false}
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
+ pv.querySelector('.pdfdl').onclick=e=>{if(e.currentTarget.dataset.dl){delete e.currentTarget.dataset.dl;return}e.preventDefault();const a=e.currentTarget;
+  sharePdf().then(ok=>{if(!ok){a.dataset.dl='1';a.click()}}).catch(()=>{a.dataset.dl='1';a.click()})};
  const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
   PV.zoom=Math.min(3,Math.max(.5,PV.zoom*f));await drawPdf();b.scrollLeft=rx*b.scrollWidth-b.clientWidth/2;b.scrollTop=ry*b.scrollHeight-b.clientHeight/2};
  pv.querySelector('.pzin').onclick=()=>keepZoom(1.25);
@@ -1220,7 +1229,7 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
  pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
   delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
   pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
- pn.querySelector('.inst').onclick=e=>{if(!proxied(D[cur])){e.preventDefault();return}lastOpen(D[cur])};pn.querySelector('.go').addEventListener('click',()=>lastOpen(D[cur]));pn.querySelector('.cp').onclick=copyAll;
+ pn.querySelector('.go').addEventListener('click',()=>lastOpen(D[cur]));pn.querySelector('.cp').onclick=copyAll;
  document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
   if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
@@ -1470,10 +1479,10 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
 <div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
 <div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
-<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn inst" target="_blank" rel="noopener" title="가톨릭대 도서관 PubMed(원문 찾기 버튼 포함)에서 열기">🏛 기관 원문</a> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
 <button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
-<a class="btn pdfdl" download="paper.pdf" title="다른 앱으로 열기/저장">⤓ 내보내기</a></div><div class="pdfpages"></div></div>"""
+<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤 보내기</a></div><div class="pdfpages"></div></div>"""
 
 
 HEAD_JS = "<script>(function(){try{if(window.SDApp)document.documentElement.classList.add('app');if(/iPhone|iPad|iPod|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}})();(function(){var K='sd-orient',de=document.documentElement;\nfunction ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}\nfunction apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;\n var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;\n ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}\n var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;\n if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}\n c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}\nwindow.__applyOrient=apply;apply();\nfunction again(){apply();window.dispatchEvent(new Event('layoutchange'))}\naddEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>"
@@ -1536,8 +1545,7 @@ def home_page(d, arts, total, ndays):
 <div><b>{ndays}</b>일째</div><div><b class="fc">0</b>즐겨찾기</div></div>
 <div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
-{(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
-<a class="libhow" href="spine-daily-lib.user.js" title="설치하면 10분마다 도서관 상단의 로그인/로그아웃 글자로 실제 상태를 확인해요">🔌 <span class="lhow">로그인 </span>자동 확인</a></div></section>
+{(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}</div></section>
 <div class="tiles">
 <a class="tile big" href="today.html" style="--c:#3b82f6"><div class="ic">{ICON['today']}</div><h2>Today's Articles</h2>
 <ol>{top}</ol><div class="go">10편 모두 보기 →</div></a>
