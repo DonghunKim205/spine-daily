@@ -567,6 +567,7 @@ public class MainActivity extends Activity {
         bweb.onResume();
         pushLogin();
         deliverPdf();
+        Updater.check(this, false);   // 새 버전 안내 (6시간에 한 번)
         handler.removeCallbacks(tick);
         handler.postDelayed(tick, EVERY);
     }
@@ -611,6 +612,22 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void toast(String msg) {
             handler.post(() -> Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show());
+        }
+
+        /** 앱 버전 (사이트 사용법 화면에 표시) */
+        @JavascriptInterface
+        public String appVersion() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        /** 사용자가 직접 '업데이트 확인'을 눌렀을 때 */
+        @JavascriptInterface
+        public void checkUpdate() {
+            handler.post(() -> Updater.check(MainActivity.this, true));
         }
 
         /** 🔔 알림 설정 읽기: {"on":true,"h":7,"m":30,"wk":false} */
@@ -663,7 +680,7 @@ public class MainActivity extends Activity {
                 File[] old = d.listFiles();
                 if (old != null) for (File f : old) f.delete();      // 지난번 보낸 파일 정리
                 String n = Net.safeName(name);
-                if (!n.toLowerCase().endsWith(".pdf")) n = n + ".pdf";
+                if (!n.matches(".*\\.[A-Za-z0-9]{2,5}$")) n = n + ".pdf";   // 확장자가 없을 때만 .pdf
                 shareFile = new File(d, n);
                 shareOut = new FileOutputStream(shareFile);
             } catch (IOException e) {
@@ -707,6 +724,29 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "보낼 수 있는 앱이 없어요", Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+
+        /** 백업 파일 등: 조각으로 받은 파일을 다운로드/spine 10 폴더에 바로 저장 */
+        @JavascriptInterface
+        public void saveDownload(String mime) {
+            final File f = shareFile;
+            boolean ok = shareOut != null;
+            try { if (shareOut != null) shareOut.close(); } catch (IOException e) { ok = false; }
+            shareOut = null;
+            if (!ok || f == null) {
+                handler.post(() -> Toast.makeText(MainActivity.this, "파일을 준비하지 못했어요", Toast.LENGTH_SHORT).show());
+                return;
+            }
+            new Thread(() -> {
+                String msg;
+                try {
+                    msg = "저장했어요: " + Net.saveToDownloads(MainActivity.this, f, f.getName(), mime);
+                } catch (Exception e) {
+                    msg = "저장하지 못했어요";
+                }
+                final String m = msg;
+                handler.post(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show());
+            }).start();
         }
 
         /** 💾 저장: 보내기와 같은 방식으로 받은 파일을, 사용자가 고른 폴더·이름으로 저장 */
