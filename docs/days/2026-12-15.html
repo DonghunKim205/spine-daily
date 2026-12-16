@@ -631,7 +631,7 @@ const HAS_FS=typeof window.showDirectoryPicker==='function';
 async function dirHandle(){try{return await storeReq('meta','readonly',st=>st.get('dir'))||null}catch(e){return null}}
 async function pickDir(){const h=await window.showDirectoryPicker({id:'spine-daily-pdf',mode:'readwrite'});await storeReq('meta','readwrite',st=>st.put(h,'dir'));paintDir();return h}
 async function paintDir(){const b=document.getElementById('pdfdir'),tip=document.getElementById('pdfdirtip');if(!b)return;
- if(!HAS_FS){b.hidden=true;if(tip){tip.hidden=false;if(window.SDApp)tip.textContent='📱 앱에서 받은 PDF는 다운로드/spine 10 폴더에도 저장돼요'}return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
+ if(!HAS_FS||window.SDApp){b.hidden=true;if(tip){tip.hidden=false;if(window.SDApp)tip.textContent='📱 앱에서 받은 PDF는 다운로드/spine 10 폴더에도 저장돼요'}return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
 function pdfFileName(a){const first=String(a.authors||'').split(/[\s,]+/)[0]||'paper';
  return (first+'_'+(a.year||'')+'_'+String(a.title||'').slice(0,80)).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf'}
 async function copyToDir(a,file,folder){const h=await dirHandle();if(!h)return'';
