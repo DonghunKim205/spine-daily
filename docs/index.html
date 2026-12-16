@@ -65,7 +65,7 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .btn.inst.on{background:#16a34a;color:#fff}
 .dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
 .libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
-.helpbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
+.helpbtn,.alarmbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
 .help{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:14px}
 .helpbox{background:#fff;color:#0f172a;border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
 .hhead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#0f2a4a,#0f766e);color:#fff}
@@ -78,6 +78,18 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .hfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 14px;border-top:1px solid #e2e8f0}
 .hfoot .btn:disabled{opacity:.35}
 html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .not-ios{display:none}
+.alarmbtn.on{background:#16a34a;border-color:#22c55e;color:#fff}
+.alarmbox{width:min(420px,100%)}
+.alrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #eef2f7;font-size:15px}
+.alrow input[type=time]{font:inherit;font-size:17px;font-weight:700;padding:6px 10px;border:1px solid #cbd5e1;border-radius:10px;color:#0f172a;background:#f8fafc}
+.sw{position:relative;width:50px;height:30px;flex:none}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s;cursor:pointer}
+.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+i{background:#16a34a}.sw input:checked+i:before{transform:translateX(20px)}
+.seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px}.seg label{cursor:pointer}.seg input{display:none}
+.seg b{display:block;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#475569}.seg input:checked+b{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.altip{margin:0;padding:10px 18px;font-size:12.5px;color:#64748b}
+.alarmbox .al-save{background:var(--c,#2563eb);color:#fff}
 .pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
 html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
@@ -437,7 +449,7 @@ html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:
 html.L body[data-mode=fav] .head{margin-bottom:6px}
 html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
 html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
-html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .helpbtn,html.L .helpbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .helpbtn,html.L .helpbtn,html.P .alarmbtn,html.L .alarmbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
 html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
 html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
 html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -457,7 +469,15 @@ html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-siz
 <div class="librow"><a class="pill libbtn" href="https://lib.cuk.ac.kr" target="_blank" rel="noopener" data-label="🏛 가톨릭대 도서관 로그인 ↗"><span class="lt">🏛 가톨릭대 도서관 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
 <a class="apklink" href="https://github.com/DonghunKim205/spine-daily/releases/latest/download/spine-daily-10.apk">📱 <span class="lhow">안드로이드 </span>앱</a>
-<button class="pill helpbtn" type="button">❓ 사용법</button></div></section>
+<button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill helpbtn" type="button">❓ 사용법</button></div></section>
+<div class="help" id="alarm" hidden><div class="helpbox alarmbox" role="dialog" aria-label="알림 설정">
+<div class="hhead"><b>🔔 알림</b><span class="hpage">새 논문이 올라오면 알려 드려요</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
+<div class="alrow"><span>알림 받기</span><label class="sw"><input type="checkbox" id="al-on"><i></i></label></div>
+<div class="alrow"><span>시간</span><input type="time" id="al-time" value="07:30" step="300"></div>
+<div class="alrow"><span>요일</span><div class="seg"><label><input type="radio" name="al-wk" value="0" checked><b>매일</b></label><label><input type="radio" name="al-wk" value="1"><b>평일만</b></label></div></div>
+<p class="altip">논문은 매일 아침 6시 40분~7시쯤 올라와요. 7시 이후로 맞추세요.</p>
+<div class="hfoot"><button class="btn al-test" type="button">미리 보기</button><button class="btn al-save" type="button">저장</button></div>
+</div></div>
 <div class="help" id="help" hidden><div class="helpbox" role="dialog" aria-label="사용법">
 <div class="hhead"><b>사용법</b><span class="hpage"></span><button class="hx" type="button" aria-label="닫기">✕</button></div>
 <div class="hcards">
@@ -486,6 +506,7 @@ html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-siz
 <section><h3>📱 설치 · 화면</h3><ul>
 <li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요.</li>
 <li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있어요.</li>
+<li class="only-app">첫 화면의 <b>🔔 알림</b>에서 매일 알림 시간을 정하면 "새 논문 10개가 추가되었습니다" 알림이 와요.</li>
 <li>위쪽 <b>⟳ 자동 / ▯ 세로 / ▭ 가로</b> 버튼으로 화면 방향을 고정해요.</li>
 <li>모든 화면은 스크롤 없이 한 화면이에요. 넘칠 때는 <b>◀ ▶</b>로 넘겨요.</li></ul></section>
 </div>
@@ -680,6 +701,20 @@ async function sharePdf(){const rec=PV.rec;if(!rec)return false;const name=rec.n
 async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
  if(window.SDApp&&SDApp.saveAsEnd){SDApp.shareBegin(rec.name||'paper.pdf');b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveAsEnd();return true}
  return false}
+/* 🔔 알림 설정 (안드로이드 앱에서만) */
+(function(){const w=document.getElementById('alarm');if(!w||!window.SDApp||!SDApp.getAlarm)return;
+ const on=w.querySelector('#al-on'),tm=w.querySelector('#al-time'),btn=document.querySelector('.alarmbtn');
+ const read=()=>{try{return JSON.parse(SDApp.getAlarm())}catch(e){return {on:false,h:7,m:30,wk:false}}};
+ const pad=n=>String(n).padStart(2,'0');
+ const paintBtn=()=>{const a=read();if(!btn)return;btn.classList.toggle('on',!!a.on);btn.textContent=a.on?'🔔 '+pad(a.h)+':'+pad(a.m):'🔕 알림'};
+ const load=()=>{const a=read();on.checked=!!a.on;tm.value=pad(a.h)+':'+pad(a.m);w.querySelector('input[name=al-wk][value="'+(a.wk?1:0)+'"]').checked=true};
+ const close=()=>{w.hidden=true};
+ if(btn)btn.onclick=()=>{load();w.hidden=false};
+ w.querySelector('.hx').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
+ w.querySelector('.al-test').onclick=()=>SDApp.testAlarm();
+ w.querySelector('.al-save').onclick=()=>{const [h,m]=(tm.value||'07:30').split(':').map(Number);
+  const wk=w.querySelector('input[name=al-wk]:checked').value==='1';SDApp.setAlarm(on.checked,h||0,m||0,wk);paintBtn();close()};
+ paintBtn()})();
 /* 사용법 창 */
 (function(){const h=document.getElementById('help');if(!h)return;const cards=[...h.querySelectorAll('.hcards section')];let i=0;
  const show=k=>{i=Math.max(0,Math.min(cards.length-1,k));cards.forEach((c,j)=>c.classList.toggle('on',j===i));
