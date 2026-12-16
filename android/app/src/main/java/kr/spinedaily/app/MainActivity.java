@@ -307,24 +307,133 @@ public class MainActivity extends Activity {
         });
     }
 
-    private String retried;   // 웹페이지만 받아져 브라우저로 다시 열어 본 주소
+    private String triedFetch, triedLoad;   // 같은 주소로 다시 시도한 단계 기억
 
+    /**
+     * 받기 순서: ① 앱이 직접 받기 → ② (출판사가 403 등으로 막으면) 보이지 않는 브라우저 창이
+     * 그 출판사 주소 안에서 직접 받기 → ③ 브라우저 화면이 주소를 열어 따라가기 → ④ 크롬 안내
+     */
     private void afterDownload(String url, String msg, int kind) {
-        if (kind == Net.GOT_HTML) {
-            if (!url.equals(retried) && !url.equals(bweb.getUrl())) {
-                // 출판사가 중간 확인 화면을 거치게 하는 경우: 브라우저가 직접 열어 따라가게 함
-                retried = url;
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
-                bweb.loadUrl(url);
-            } else {
-                retried = null;
-                Toast.makeText(this, "이 출판사는 앱 안에서 PDF를 받을 수 없어요. ↗ 버튼으로 크롬에서 받은 뒤 📎로 붙여 주세요.", Toast.LENGTH_LONG).show();
-            }
+        if (kind == Net.SAVED_PDF || kind == Net.SAVED_OTHER) {
+            triedFetch = triedLoad = null;
+            Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
+            if (kind == Net.SAVED_PDF) { hideBrowser(); deliverPdf(); }   // 받은 뒤 앱 화면으로 돌아가 논문에 붙임
             return;
         }
-        retried = null;
-        Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG).show();
-        if (kind == Net.SAVED_PDF) { hideBrowser(); deliverPdf(); }   // 받은 뒤 앱 화면으로 돌아가 논문에 붙임
+        if (!url.equals(triedFetch)) {
+            triedFetch = url;
+            Toast.makeText(this, "다른 방식으로 다시 받는 중…", Toast.LENGTH_SHORT).show();
+            fetchInBrowser(url);
+            return;
+        }
+        if (!url.equals(triedLoad) && !url.equals(bweb.getUrl())) {
+            triedLoad = url;
+            Toast.makeText(this, "브라우저 화면에서 다시 여는 중…", Toast.LENGTH_SHORT).show();
+            bweb.loadUrl(url);
+            return;
+        }
+        triedFetch = triedLoad = null;
+        Toast.makeText(this, "이 출판사는 앱 안에서 PDF를 받을 수 없어요 (" + msg + "). ↗ 버튼으로 크롬에서 받은 뒤 📎로 붙여 주세요.", Toast.LENGTH_LONG).show();
+    }
+
+    // ---- ② 보이지 않는 브라우저 창으로 받기: 출판사 주소의 빈 페이지를 연 뒤 그 안에서 fetch (일반 브라우저와 같은 방식)
+    private WebView fetcher;
+    private FileOutputStream fout;
+    private File fFile;
+    private String fUrl;
+
+    private void fetchInBrowser(String url) {
+        endFetcher();
+        Uri u = Uri.parse(url);
+        if (u.getScheme() == null || u.getHost() == null) { afterDownload(url, "주소 오류", Net.FAILED); return; }
+        String origin = u.getScheme() + "://" + u.getHost() + (u.getPort() > 0 ? ":" + u.getPort() : "");
+        try {
+            fFile = new File(getCacheDir(), "fetch.part");
+            fout = new FileOutputStream(fFile);
+        } catch (IOException e) {
+            afterDownload(url, "저장 공간 오류", Net.FAILED);
+            return;
+        }
+        fUrl = url;
+        final WebView fw = new WebView(this);
+        fetcher = fw;
+        WebSettings s = fw.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setUserAgentString(bweb.getSettings().getUserAgentString());
+        CookieManager.getInstance().setAcceptThirdPartyCookies(fw, true);
+        fw.addJavascriptInterface(new FetchBridge(fw), "SDFetch");
+        final String js = "(async()=>{try{const r=await fetch(" + JSONObject.quote(url) + ",{credentials:'include'});"
+                + "if(!r.ok){SDFetch.fail('HTTP '+r.status);return}"
+                + "const b=new Uint8Array(await r.arrayBuffer());const N=786432;"
+                + "for(let i=0;i<b.length;i+=N){let s='';const c=b.subarray(i,i+N);"
+                + "for(let j=0;j<c.length;j+=8192)s+=String.fromCharCode.apply(null,c.subarray(j,j+8192));SDFetch.chunk(btoa(s))}"
+                + "SDFetch.end(r.headers.get('content-type')||'',r.headers.get('content-disposition')||'',r.url||'')}"
+                + "catch(e){SDFetch.fail(String(e))}})()";
+        fw.setWebViewClient(new WebViewClient() {
+            boolean started = false;
+            @Override
+            public void onPageFinished(WebView v, String u2) {
+                if (started || fetcher != fw) return;
+                started = true;
+                v.evaluateJavascript(js, null);
+            }
+        });
+        fw.loadUrl(origin + "/robots.txt");
+        handler.postDelayed(() -> { if (fetcher == fw) fetchFailed(fw, "시간 초과"); }, 120000);
+    }
+
+    private void fetchFailed(WebView fw, String why) {
+        if (fetcher != fw) return;
+        String url = fUrl;
+        endFetcher();
+        afterDownload(url, why, Net.FAILED);
+    }
+
+    private void endFetcher() {
+        if (fout != null) { try { fout.close(); } catch (IOException ignored) { } fout = null; }
+        if (fetcher != null) {
+            WebView fw = fetcher;
+            fetcher = null;
+            handler.post(() -> { fw.stopLoading(); fw.destroy(); });
+        }
+    }
+
+    /** 보이지 않는 받기 창 전용 다리 (이 창은 우리 스크립트만 실행) */
+    public class FetchBridge {
+        private final WebView fw;
+        FetchBridge(WebView fw) { this.fw = fw; }
+
+        @JavascriptInterface
+        public void chunk(String b64) {
+            try {
+                if (fout != null && fetcher == fw) fout.write(Base64.decode(b64, Base64.DEFAULT));
+            } catch (IOException e) {
+                handler.post(() -> fetchFailed(fw, "저장 오류"));
+            }
+        }
+
+        @JavascriptInterface
+        public void end(String ct, String cd, String finalUrl) {
+            handler.post(() -> {
+                if (fetcher != fw) return;
+                final String url = fUrl;
+                final File f = fFile;
+                try { fout.close(); } catch (IOException ignored) { }
+                fout = null;
+                File tmp = new File(getCacheDir(), "dl.part");
+                if (tmp.exists()) tmp.delete();
+                f.renameTo(tmp);
+                endFetcher();
+                new Thread(() -> Net.storeFetched(getApplicationContext(), tmp, finalUrl.isEmpty() ? url : finalUrl, cd, ct,
+                        (msg, kind) -> handler.post(() -> afterDownload(url, msg, kind)))).start();
+            });
+        }
+
+        @JavascriptInterface
+        public void fail(String why) {
+            handler.post(() -> fetchFailed(fw, why));
+        }
     }
 
     private void openBrowser(String url) {
@@ -469,6 +578,63 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void checkLogin() {
             handler.post(() -> judgeBrowser(true));
+        }
+
+        // ---- PDF 보내기 (사이트가 조각으로 나눠 넘김 → 안드로이드 공유창)
+        private FileOutputStream shareOut;
+        private File shareFile;
+
+        @JavascriptInterface
+        public void shareBegin(String name) {
+            try {
+                File d = SharedFiles.dir(MainActivity.this);
+                File[] old = d.listFiles();
+                if (old != null) for (File f : old) f.delete();      // 지난번 보낸 파일 정리
+                String n = Net.safeName(name);
+                if (!n.toLowerCase().endsWith(".pdf")) n = n + ".pdf";
+                shareFile = new File(d, n);
+                shareOut = new FileOutputStream(shareFile);
+            } catch (IOException e) {
+                shareOut = null;
+            }
+        }
+
+        @JavascriptInterface
+        public void shareChunk(String b64) {
+            try {
+                if (shareOut != null) shareOut.write(Base64.decode(b64, Base64.DEFAULT));
+            } catch (IOException e) {
+                shareOut = null;
+            }
+        }
+
+        @JavascriptInterface
+        public void shareEnd(String title) {
+            final File f = shareFile;
+            boolean ok = shareOut != null;
+            try { if (shareOut != null) shareOut.close(); } catch (IOException e) { ok = false; }
+            shareOut = null;
+            if (!ok || f == null) {
+                handler.post(() -> Toast.makeText(MainActivity.this, "보낼 파일을 준비하지 못했어요", Toast.LENGTH_SHORT).show());
+                return;
+            }
+            handler.post(() -> {
+                Uri uri = SharedFiles.uriFor(f);
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("application/pdf");
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                if (title != null && !title.isEmpty()) {
+                    send.putExtra(Intent.EXTRA_SUBJECT, title);
+                    send.putExtra(Intent.EXTRA_TITLE, title);
+                }
+                send.setClipData(android.content.ClipData.newRawUri(f.getName(), uri));
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                try {
+                    startActivity(Intent.createChooser(send, "PDF 보내기"));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "보낼 수 있는 앱이 없어요", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
 
         @JavascriptInterface
