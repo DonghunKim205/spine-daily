@@ -78,6 +78,7 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .hfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 14px;border-top:1px solid #e2e8f0}
 .hfoot .btn:disabled{opacity:.35}
 html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .not-ios{display:none}
+.bkmsg{font-size:12px;color:#cbd5e1}
 .alarmbtn.on{background:#16a34a;border-color:#22c55e;color:#fff}
 .alarmbox{width:min(420px,100%)}
 .alrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #eef2f7;font-size:15px}
@@ -239,6 +240,32 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
 /* 지난 날짜 */
+.arch{flex:1;min-height:0;display:flex;flex-direction:column}
+.argrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start}
+.argrid.ms{grid-template-columns:repeat(4,1fr)}
+.artile{font:inherit;cursor:pointer;text-decoration:none;border:0;border-radius:16px;padding:16px 12px;background:rgba(255,255,255,.94);color:#0f172a;
+ display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 24px rgba(2,8,23,.25)}
+.artile b{font-size:24px}.artile span{font-size:12.5px;color:#64748b}.artile:disabled{opacity:.35;cursor:default}
+.artile.favt b{color:#f59e0b}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:rgba(255,255,255,.94);border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.cal .dow{font-style:normal;text-align:center;font-size:12px;color:#64748b;font-weight:700;padding:2px 0}.cal .sun{color:#e11d48}.cal .sat{color:#2563eb}
+.cday{font:inherit;position:relative;aspect-ratio:1/1;max-height:56px;border:0;border-radius:12px;background:#eff6ff;color:#1d4ed8;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cday b{font-weight:700}.cday.off{background:none;color:#cbd5e1;cursor:default}
+.cday.today{box-shadow:inset 0 0 0 2px #2563eb}.cday.fav{background:#fef3c7;color:#92400e}
+.cday em{position:absolute;top:1px;right:4px;font-style:normal;font-size:10px;color:#f59e0b}
+.cday u{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#16a34a}
+.cday.ed{outline:1px dashed #94a3b8}.cday.ed.sv{background:#dcfce7;color:#166534}.cday.busy{opacity:.4}
+.arfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;min-height:20px}
+.arfoot .use{font-size:12px;color:#cbd5e1}
+.fpg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;color:#e2e8f0}
+.dayfav.on{background:#f59e0b;color:#fff;border-color:#fbbf24}
+#aredit.on{background:#16a34a;color:#fff}
+html.P .argrid{gap:8px;grid-template-columns:repeat(2,1fr)}html.P .argrid.ms{grid-template-columns:repeat(3,1fr)}
+html.P .artile{padding:12px 8px;border-radius:14px}html.P .artile b{font-size:20px}
+html.P .cal{gap:4px;padding:8px}html.P .cday{font-size:13.5px;border-radius:9px}
+html.L .argrid{grid-template-columns:repeat(4,1fr);gap:8px}html.L .argrid.ms{grid-template-columns:repeat(6,1fr)}html.L .artile{padding:8px}html.L .artile b{font-size:18px}
+html.L .cal{gap:3px;padding:6px 10px;grid-auto-rows:auto;flex:1;min-height:0;grid-template-rows:auto;align-content:stretch}html.L .cday{aspect-ratio:auto;max-height:none;font-size:12.5px;border-radius:7px;min-height:0}html.L .cal .dow{font-size:10.5px;padding:0}
+@media(prefers-color-scheme:dark){.artile,.cal{background:rgba(15,23,42,.9);color:#e2e8f0}.cday{background:#1e293b;color:#93c5fd}.cday.off{color:#334155}.cday.fav{background:#451a03;color:#fcd34d}}
 .months{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .month{background:rgba(255,255,255,.94);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
 .month h2{margin:0 0 10px;font-size:18px}
@@ -498,7 +525,7 @@ html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-siz
 <section><h3>☆ 즐겨찾기</h3><ul>
 <li>논문 창의 <b>☆ 즐겨찾기</b>로 담고, <b>📁 폴더</b>로 주제별로 나눠요.</li>
 <li>즐겨찾기 화면에서 폴더별로 보고, 정렬·검색할 수 있어요.</li>
-<li>다른 기기로 옮길 때는 즐겨찾기 화면 아래 <b>내보내기</b> → 새 기기에서 <b>가져오기</b>를 해요. PDF는 따로 옮겨야 해요.</li></ul></section>
+<li>즐겨찾기 화면 아래 <b>💾 백업 내보내기</b>로 즐겨찾기·폴더·PDF를 파일 하나(zip)로 저장하고, 다시 설치하거나 기기를 바꾼 뒤 <b>📂 백업 불러오기</b>로 되살려요.</li></ul></section>
 <section><h3>🔎 검색 · Archive</h3><ul>
 <li><b>Search</b>: 보관함(지금까지 나온 논문)·PubMed·OpenAlex 중 골라 검색해요.</li>
 <li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁혀요.</li>
@@ -767,6 +794,96 @@ if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
 window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
 
 /* ---------- 페이지별 ---------- */
+/* ===== 백업: 즐겨찾기·폴더·PDF를 zip 하나로 ===== */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+  h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(h.buffer,nm,d);const c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+  c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cen.push(c.buffer,nm);off+=30+nm.length+d.length}
+ const csz=cen.reduce((t,x)=>t+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'})}
+function readZip(buf){const v=new DataView(buf),out={},dec=new TextDecoder();let p=0;
+ while(p+30<=buf.byteLength&&v.getUint32(p,true)===0x04034b50){const meth=v.getUint16(p+8,true),size=v.getUint32(p+18,true),nl=v.getUint16(p+26,true),xl=v.getUint16(p+28,true);
+  const name=dec.decode(new Uint8Array(buf,p+30,nl)),st=p+30+nl+xl;if(meth===0)out[name]=new Uint8Array(buf,st,size);p=st+size}return out}
+async function exportBackup(){const msg=document.getElementById('bkmsg');if(msg)msg.textContent='백업 만드는 중…';
+ const enc=new TextEncoder(),files=[],pdfs=[];
+ try{const keys=await pdbReq('readonly',st=>st.getAllKeys()),vals=await pdbReq('readonly',st=>st.getAll());
+  for(let i=0;i<keys.length;i++){const r=vals[i];if(!r||!r.blob)continue;const fn='pdf/'+String(i+1).padStart(4,'0')+'.pdf';
+   files.push({name:fn,data:new Uint8Array(await r.blob.arrayBuffer())});pdfs.push({id:keys[i],file:fn,name:r.name||'',title:r.title||'',t:r.t||0})}}catch(e){console.log(e)}
+ const meta={app:'spine-daily',version:3,exported:new Date().toISOString(),favs:favs(),folders:folders(),pdfs};
+ files.unshift({name:'backup.json',data:enc.encode(JSON.stringify(meta))});
+ const zip=makeZip(files),name='spine-daily-backup-'+new Date().toISOString().slice(0,10)+'.zip';
+ if(window.SDApp&&SDApp.saveDownload){SDApp.shareBegin(name);b64chunks(new Uint8Array(await zip.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveDownload('application/zip')}
+ else{const u=URL.createObjectURL(zip),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ if(msg)msg.textContent=`백업: 즐겨찾기 ${Object.keys(meta.favs).length}편 · PDF ${pdfs.length}개`}
+async function importBackup(fl){const msg=document.getElementById('bkmsg');let n=null,zip=null;
+ try{if(/\.zip$/i.test(fl.name)||fl.type==='application/zip'){zip=readZip(await fl.arrayBuffer());n=JSON.parse(new TextDecoder().decode(zip['backup.json']))}
+  else n=JSON.parse(await fl.text())}catch(e){if(msg)msg.textContent='백업 파일을 읽지 못했어요';return}
+ if(!n||typeof n!=='object')return;const f=favs();
+ if(n.favs||n.version){Object.assign(f,n.favs||{});setFolders(folders().concat(n.folders||[]))}else Object.assign(f,n);setFavs(f);
+ let np=0;
+ if(zip)for(const p of n.pdfs||[]){const d=zip[p.file];if(!d)continue;const blob=new Blob([d],{type:'application/pdf'});
+  try{await pdfPut(p.id,{blob,name:p.name||'paper.pdf',size:blob.size,t:p.t||Date.now(),title:p.title||''});np++}catch(e){console.log(e)}}
+ await refreshPdfKeys();if(msg)msg.textContent=`불러옴: 즐겨찾기 ${Object.keys(n.favs||n).length}편 · PDF ${np}개`;
+ if(typeof renderManage==='function')try{renderManage()}catch(e){}load()}
+/* ===== 날짜 즐겨찾기 ===== */
+const DFK='sd-favdays';
+function favDays(){try{const v=JSON.parse(localStorage.getItem(DFK)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function setFavDays(a){try{localStorage.setItem(DFK,JSON.stringify([...new Set(a)].sort().reverse()))}catch(e){}}
+document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
+ const paintB=()=>{const on=favDays().includes(d);b.classList.toggle('on',on);b.textContent=on?'★ 이 날':'☆ 이 날';b.title=on?'날짜 즐겨찾기 해제':'이 날짜를 즐겨찾기'};
+ b.onclick=()=>{const f=favDays();setFavDays(f.includes(d)?f.filter(x=>x!==d):f.concat(d));paintB()};paintB()});
+/* ===== Archive: 연도 → 월 → 달력, 기기 저장 관리 ===== */
+(function(){const box=document.getElementById('arch');if(!box)return;
+ const DAYS=JSON.parse(document.getElementById('days').textContent),HAS=new Set(DAYS);
+ const sub=document.getElementById('arsub'),back=document.getElementById('arback'),edit=document.getElementById('aredit'),foot=document.getElementById('arfoot');
+ const CN='spine-daily-v7',url=d=>new URL('days/'+d+'.html',location.href).href;
+ let st={v:'years',y:0,m:0,edit:false,fp:0},saved=new Set();
+ async function scan(){saved=new Set();try{const c=await caches.open(CN);for(const d of DAYS)if(await c.match(url(d)))saved.add(d)}catch(e){}}
+ async function usage(){try{const e=await navigator.storage.estimate();return (e.usage/1048576).toFixed(1)+'MB'}catch(e){return ''}}
+ async function getDay(d){const c=await caches.open(CN),r=await fetch(url(d),{cache:'no-cache'});if(r.ok){await c.put(url(d),r.clone());saved.add(d)}}
+ async function delDay(d){const c=await caches.open(CN);await c.delete(url(d));saved.delete(d)}
+ const pad=n=>String(n).padStart(2,'0'),KDOW=['일','월','화','수','목','금','토'];
+ function years(){const ys=[...new Set(DAYS.map(d=>+d.slice(0,4)))].sort((a,b)=>b-a),fd=favDays().filter(d=>HAS.has(d));
+  return `<div class="argrid ys">${ys.map(y=>`<button class="artile" data-y="${y}"><b>${y}</b><span>${DAYS.filter(d=>+d.slice(0,4)===y).length}일</span></button>`).join('')}
+   <button class="artile favt" data-fav="1"${fd.length?'':' disabled'}><b>★</b><span>즐겨찾기 날짜 ${fd.length}</span></button></div>`}
+ function months(y){return `<div class="argrid ms">${Array.from({length:12},(_,k)=>{const m=k+1,n=DAYS.filter(d=>d.startsWith(y+'-'+pad(m))).length;
+  return `<button class="artile" data-m="${m}"${n?'':' disabled'}><b>${m}월</b><span>${n?n+'일':'–'}</span></button>`}).join('')}</div>`}
+ function cal(y,m){const first=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate(),fd=new Set(favDays()),today=DAYS[DAYS.length-1];let h=KDOW.map((w,i)=>`<i class="dow${i===0?' sun':i===6?' sat':''}">${w}</i>`).join('');
+  for(let k=0;k<first;k++)h+='<span></span>';
+  for(let d=1;d<=last;d++){const ds=`${y}-${pad(m)}-${pad(d)}`,has=HAS.has(ds);
+   h+=has?`<button class="cday${fd.has(ds)?' fav':''}${saved.has(ds)?' sv':''}${ds===today?' today':''}${st.edit?' ed':''}" data-d="${ds}"><b>${d}</b>${fd.has(ds)?'<em>★</em>':''}${saved.has(ds)?'<u></u>':''}</button>`:`<span class="cday off">${d}</span>`}
+  return `<div class="cal">${h}</div>`}
+ function favList(){const fd=favDays().filter(d=>HAS.has(d)),P=12,pages=Math.max(1,Math.ceil(fd.length/P));st.fp=Math.max(0,Math.min(pages-1,st.fp));
+  return `<div class="argrid fl">${fd.slice(st.fp*P,st.fp*P+P).map(d=>`<a class="artile" href="days/${d}.html"><b>★ ${+d.slice(5,7)}/${+d.slice(8)}</b><span>${d.slice(0,4)}</span></a>`).join('')}</div>`
+   +(pages>1?`<div class="fpg"><button class="pill" data-fp="-1">◀</button><span>${st.fp+1} / ${pages}</span><button class="pill" data-fp="1">▶</button></div>`:'')}
+ async function paint(){back.hidden=st.v==='years';edit.hidden=st.v!=='cal';edit.classList.toggle('on',st.edit);edit.textContent=st.edit?'✓ 관리 끝내기':'📥 기기 저장 관리';
+  if(st.v==='years'){sub.textContent='연도를 고르세요';box.innerHTML=years();foot.textContent=''}
+  else if(st.v==='months'){sub.textContent=st.y+'년 · 월을 고르세요';box.innerHTML=months(st.y);foot.textContent=''}
+  else if(st.v==='fav'){sub.textContent='★ 즐겨찾기한 날짜';box.innerHTML=favList();foot.textContent=''}
+  else{sub.textContent=st.edit?`${st.y}년 ${st.m}월 · 날짜를 누르면 기기에 저장 ↔ 삭제`:`${st.y}년 ${st.m}월 · 날짜를 고르세요`;box.innerHTML=cal(st.y,st.m);
+   const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));
+   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · 사용량 ${await usage()}</span>`
+    :`<span class="use">★ 즐겨찾기한 날 · ● 기기에 저장된 날 (인터넷 없이도 열림)</span>`}}
+ box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+  if(t.dataset.y){st={...st,v:'months',y:+t.dataset.y}}else if(t.dataset.fav){st={...st,v:'fav',fp:0}}
+  else if(t.dataset.m){st={...st,v:'cal',m:+t.dataset.m,edit:false}}else if(t.dataset.fp){st.fp+=+t.dataset.fp}
+  else if(t.dataset.d){const d=t.dataset.d;if(!st.edit){location.href='days/'+d+'.html';return}
+   t.classList.add('busy');try{saved.has(d)?await delDay(d):await getDay(d)}catch(err){console.log(err)}}
+  paint()});
+ foot.addEventListener('click',async e=>{const t=e.target.closest('[data-all]');if(!t)return;t.disabled=true;
+  const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));for(const d of ms){try{t.dataset.all==='get'?(saved.has(d)||await getDay(d)):await delDay(d)}catch(err){}}paint()});
+ back.onclick=()=>{if(st.v==='cal')st={...st,v:'months',edit:false};else st={...st,v:'years'};paint()};
+ edit.onclick=()=>{st.edit=!st.edit;paint()};
+ // 처음엔 연도가 하나뿐이면 바로 그 해의 월로
+ const ys=[...new Set(DAYS.map(d=>+d.slice(0,4)))];if(ys.length===1)st={...st,v:'months',y:ys[0]};
+ scan().then(paint);paint()})();
 function load(){
  if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render()}
  else if(MODE==='fav'){const all=favs(),w=words();fillFolderSel(all);
@@ -975,12 +1092,8 @@ if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
  const pfold=document.createElement('button');pfold.className='btn pfold';pfold.type='button';pfold.textContent='📁 폴더';
  pn.querySelector('.fav').before(pfold);pfold.onclick=()=>{if(D[cur]&&favs()[D[cur].id])openMove(D[cur])};
  const ex=document.getElementById('ex'),im=document.getElementById('im');
- ex.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({version:2,favs:favs(),folders:folders()})],{type:'application/json'}));
-  const l=document.createElement('a');l.href=u;l.download='spine-daily-favorites.json';document.body.appendChild(l);l.click();l.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),2000)};
- im.onchange=()=>{const fl=im.files[0];if(!fl)return;
-  fl.text().then(t=>{const n=JSON.parse(t),f=favs();if(!n||typeof n!=='object')return;
-   if(n.favs){Object.assign(f,n.favs);setFolders(folders().concat(n.folders||[]))}else Object.assign(f,n);setFavs(f);load()}).catch(e=>console.log(e));im.value=''}}
+ ex.onclick=()=>{exportBackup().catch(e=>{console.log(e);const m=document.getElementById('bkmsg');if(m)m.textContent='백업을 만들지 못했어요'})};
+ im.onchange=()=>{const fl=im.files[0];if(!fl)return;importBackup(fl).catch(e=>console.log(e));im.value=''}}
 const pp=document.getElementById('pprev'),pn2=document.getElementById('pnext');
 if(pp)pp.onclick=()=>{if(PG>0){PG--;render()}};
 if(pn2)pn2.onclick=async()=>{if((PG+1)*PS<D.length){PG++;render();return}
