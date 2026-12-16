@@ -640,6 +640,20 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .btn.inst.on{background:#16a34a;color:#fff}
 .dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
 .libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+.helpbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
+.help{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.helpbox{background:#fff;color:#0f172a;border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.hhead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#0f2a4a,#0f766e);color:#fff}
+.hhead b{font-size:16px}.hpage{flex:1;font-size:12.5px;opacity:.8}
+.hx{font:inherit;font-size:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;width:32px;height:32px;cursor:pointer}
+.hcards{flex:1;min-height:0;overflow:auto;padding:16px 18px}
+.hcards section{display:none}.hcards section.on{display:block}
+.hcards h3{margin:0 0 10px;font-size:17px}
+.hcards ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.55}
+.hfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 14px;border-top:1px solid #e2e8f0}
+.hfoot .btn:disabled{opacity:.35}
+html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .not-ios{display:none}
+.pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
 html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
 .stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
@@ -998,7 +1012,7 @@ html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:
 html.L body[data-mode=fav] .head{margin-bottom:6px}
 html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
 html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
-html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .lhow{display:none}html.P .librow{gap:6px}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .helpbtn,html.L .helpbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
 html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
 html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
 html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1182,7 +1196,7 @@ async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages
   box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}
 async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
  if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;PV.rec=rec;PV.title=a.title||'';
- pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';
+ pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';const sv=pv.querySelector('.pdfsave');sv.href=PV.url;sv.download=rec.name||'paper.pdf';
  const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
  try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
  catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
@@ -1195,8 +1209,24 @@ async function sharePdf(){const rec=PV.rec;if(!rec)return false;const name=rec.n
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title});return true}}
  catch(e){if(e&&e.name==='AbortError')return true}
  return false}
+/* 💾 저장: 앱이면 안드로이드 '저장 위치 선택' 창, 브라우저면 파일로 내려받기(위치는 브라우저 설정) */
+async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
+ if(window.SDApp&&SDApp.saveAsEnd){SDApp.shareBegin(rec.name||'paper.pdf');b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveAsEnd();return true}
+ return false}
+/* 사용법 창 */
+(function(){const h=document.getElementById('help');if(!h)return;const cards=[...h.querySelectorAll('.hcards section')];let i=0;
+ const show=k=>{i=Math.max(0,Math.min(cards.length-1,k));cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  h.querySelector('.hpage').textContent=(i+1)+' / '+cards.length;h.querySelector('.hprev').disabled=i===0;
+  const n=h.querySelector('.hnext');n.textContent=i===cards.length-1?'닫기':'다음 ▶'};
+ const close=()=>{h.hidden=true};
+ document.querySelectorAll('.helpbtn').forEach(b=>b.onclick=()=>{show(0);h.hidden=false});
+ h.querySelector('.hx').onclick=close;h.querySelector('.hprev').onclick=()=>show(i-1);
+ h.querySelector('.hnext').onclick=()=>{if(i===cards.length-1)close();else show(i+1)};
+ h.addEventListener('click',e=>{if(e.target===h)close()});
+ document.addEventListener('keydown',e=>{if(h.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})})();
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
+ pv.querySelector('.pdfsave').onclick=e=>{if(window.SDApp&&SDApp.saveAsEnd){e.preventDefault();savePdfAs()}};
  pv.querySelector('.pdfdl').onclick=e=>{if(e.currentTarget.dataset.dl){delete e.currentTarget.dataset.dl;return}e.preventDefault();const a=e.currentTarget;
   sharePdf().then(ok=>{if(!ok){a.dataset.dl='1';a.click()}}).catch(()=>{a.dataset.dl='1';a.click()})};
  const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
@@ -1482,7 +1512,7 @@ MODAL = """<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="p
 <div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
 <div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
 <button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
-<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤 보내기</a></div><div class="pdfpages"></div></div>"""
+<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤<span class="bt">보내기</span></a><a class="btn pdfsave" download="paper.pdf" title="원하는 폴더에 파일로 저장">💾<span class="bt">저장</span></a></div><div class="pdfpages"></div></div>"""
 
 
 HEAD_JS = "<script>(function(){try{if(window.SDApp)document.documentElement.classList.add('app');if(/iPhone|iPad|iPod|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}})();(function(){var K='sd-orient',de=document.documentElement;\nfunction ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}\nfunction apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;\n var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;\n ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}\n var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;\n if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}\n c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}\nwindow.__applyOrient=apply;apply();\nfunction again(){apply();window.dispatchEvent(new Event('layoutchange'))}\naddEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>"
@@ -1545,7 +1575,41 @@ def home_page(d, arts, total, ndays):
 <div><b>{ndays}</b>일째</div><div><b class="fc">0</b>즐겨찾기</div></div>
 <div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
-{(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}</div></section>
+{(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
+<button class="pill helpbtn" type="button">❓ 사용법</button></div></section>
+<div class="help" id="help" hidden><div class="helpbox" role="dialog" aria-label="사용법">
+<div class="hhead"><b>사용법</b><span class="hpage"></span><button class="hx" type="button" aria-label="닫기">✕</button></div>
+<div class="hcards">
+<section><h3>📰 오늘의 10편</h3><ul>
+<li>매일 아침 7시쯤 이번 달 척추 논문 10편이 새로 올라와요. 한 번 나온 논문은 다시 나오지 않아요.</li>
+<li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나와요.</li>
+<li><b>← 이전 / 다음 →</b>으로 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있어요.</li></ul></section>
+<section><h3>🏛 원문 보기 · 도서관</h3><ul>
+<li>첫 화면의 <b>🏛 도서관 로그인</b>을 먼저 눌러 로그인하세요. 버튼이 <b>초록색</b>이 되면 준비 끝이에요.</li>
+<li>논문 창의 <b>원문 보기 ↗</b>는 가톨릭대 도서관과 연결된 PubMed 페이지로 열려요. 거기서 원문 찾기로 구독 원문에 들어가요.</li>
+<li class="only-app">앱에서는 <b>✕ 닫기</b>를 눌러도 도서관 로그인이 유지돼요.</li></ul></section>
+<section><h3>📎 PDF</h3><ul>
+<li class="only-app">원문 페이지에서 PDF를 받으면 <b>다운로드/spine 10</b> 폴더에 저장되고, 그 논문에 저절로 붙어요.</li>
+<li class="not-app">PDF를 받은 뒤 논문 창의 <b>📎 PDF 저장</b>을 눌러 받은 파일을 고르면 붙어요.</li>
+<li><b>📄 PDF 열기</b>로 보고 <b>＋ / －</b>로 확대·축소해요.</li>
+<li><b>📤 보내기</b>: 메일·카카오톡·텔레그램·네이버 웍스 등으로 보내요. <b>💾 저장</b>: 원하는 곳에 파일로 저장해요.</li>
+<li>PDF는 이 기기에만 저장되고, 사이트에는 올라가지 않아요.</li></ul></section>
+<section><h3>☆ 즐겨찾기</h3><ul>
+<li>논문 창의 <b>☆ 즐겨찾기</b>로 담고, <b>📁 폴더</b>로 주제별로 나눠요.</li>
+<li>즐겨찾기 화면에서 폴더별로 보고, 정렬·검색할 수 있어요.</li>
+<li>다른 기기로 옮길 때는 즐겨찾기 화면 아래 <b>내보내기</b> → 새 기기에서 <b>가져오기</b>를 해요. PDF는 따로 옮겨야 해요.</li></ul></section>
+<section><h3>🔎 검색 · Archive</h3><ul>
+<li><b>Search</b>: 보관함(지금까지 나온 논문)·PubMed·OpenAlex 중 골라 검색해요.</li>
+<li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁혀요.</li>
+<li><b>Archive</b>에서 지난 날짜의 10편을 다시 볼 수 있어요.</li></ul></section>
+<section><h3>📱 설치 · 화면</h3><ul>
+<li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요.</li>
+<li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있어요.</li>
+<li>위쪽 <b>⟳ 자동 / ▯ 세로 / ▭ 가로</b> 버튼으로 화면 방향을 고정해요.</li>
+<li>모든 화면은 스크롤 없이 한 화면이에요. 넘칠 때는 <b>◀ ▶</b>로 넘겨요.</li></ul></section>
+</div>
+<div class="hfoot"><button class="btn hprev" type="button">◀ 이전</button><button class="btn hnext" type="button">다음 ▶</button></div>
+</div></div>
 <div class="tiles">
 <a class="tile big" href="today.html" style="--c:#3b82f6"><div class="ic">{ICON['today']}</div><h2>Today's Articles</h2>
 <ol>{top}</ol><div class="go">10편 모두 보기 →</div></a>
