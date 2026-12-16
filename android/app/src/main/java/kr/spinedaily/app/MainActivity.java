@@ -3,6 +3,7 @@ package kr.spinedaily.app;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -90,7 +91,20 @@ public class MainActivity extends Activity {
             if (b != null) bweb.restoreState(b);
             if (saved.getBoolean("browserOpen", false)) panel.setVisibility(View.VISIBLE);
         } else {
-            web.loadUrl(Net.SITE);
+            String open = getIntent().getStringExtra("open");
+            web.loadUrl(Net.SITE + (open == null ? "" : open));
+        }
+        Alarm.schedule(this);   // 알림이 켜져 있으면 예약 유지
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String open = intent.getStringExtra("open");
+        if (open != null) {                     // 알림을 눌러 들어온 경우: Today 화면
+            panel.setVisibility(View.GONE);
+            web.loadUrl(Net.SITE + open);
         }
     }
 
@@ -597,6 +611,40 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void toast(String msg) {
             handler.post(() -> Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show());
+        }
+
+        /** 🔔 알림 설정 읽기: {"on":true,"h":7,"m":30,"wk":false} */
+        @JavascriptInterface
+        public String getAlarm() {
+            Context c = MainActivity.this;
+            return "{\"on\":" + Alarm.on(c) + ",\"h\":" + Alarm.hour(c) + ",\"m\":" + Alarm.minute(c) + ",\"wk\":" + Alarm.weekdays(c) + "}";
+        }
+
+        /** 🔔 알림 설정 저장 (켤 때 안드로이드 13 이상이면 알림 허용을 물음) */
+        @JavascriptInterface
+        public void setAlarm(boolean on, int h, int m, boolean wk) {
+            handler.post(() -> {
+                Alarm.save(MainActivity.this, on, Math.max(0, Math.min(23, h)), Math.max(0, Math.min(59, m)), wk);
+                if (on && android.os.Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 9);
+                }
+                String t = String.format(java.util.Locale.KOREA, "%02d:%02d", h, m);
+                Toast.makeText(MainActivity.this, on ? (wk ? "평일 " : "매일 ") + t + "에 알려 드려요" : "알림을 껐어요", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        /** 알림이 어떻게 보이는지 바로 한 번 띄워 보기 */
+        @JavascriptInterface
+        public void testAlarm() {
+            handler.post(() -> {
+                if (android.os.Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 9);
+                    return;
+                }
+                Alarm.show(MainActivity.this);
+            });
         }
 
         @JavascriptInterface
