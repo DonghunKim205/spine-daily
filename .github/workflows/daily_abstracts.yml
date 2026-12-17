@@ -2,8 +2,9 @@ name: Spine Daily 10
 
 on:
   schedule:
-    # GitHub cron은 UTC 기준. 21:40 UTC = 06:40 KST (보통 몇 분~십수 분 늦게 시작)
-    - cron: "40 21 * * *"
+    # GitHub cron은 UTC 기준. 20:13 UTC = 05:13 KST
+    # (예약 실행이 1시간 넘게 늦는 날도 있어서, 아침 7시에는 확실히 올라와 있도록 일찍 시작)
+    - cron: "13 20 * * *"
   workflow_dispatch: {}   # Actions 탭의 'Run workflow' 버튼으로 수동 실행
 
 permissions:
