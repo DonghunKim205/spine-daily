@@ -9,6 +9,8 @@
 <script>(function(){try{if(window.SDApp)document.documentElement.classList.add('app');if(/iPhone|iPad|iPod|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}})();(function(){var K='sd-orient',de=document.documentElement;
 function ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
 function apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;
+ try{if(window.SDApp&&SDApp.setOrientation){if(window.__sdOri!==m){SDApp.setOrientation(m);window.__sdOri=m}m='auto'}}catch(e){}
+ if(window.__sdTyping)m='auto';
  var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;
  ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}
  var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;
@@ -16,7 +18,9 @@ function apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de
  c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}
 window.__applyOrient=apply;apply();
 function again(){apply();window.dispatchEvent(new Event('layoutchange'))}
-addEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)})})();</script>
+addEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)});
+addEventListener('focusin',function(e){var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!/^(checkbox|radio|button|file)$/.test(t.type||'')&&de.classList.contains('rot')){window.__sdTyping=1;again();setTimeout(function(){try{t.focus()}catch(x){}},60)}});
+addEventListener('focusout',function(){if(!window.__sdTyping)return;setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;window.__sdTyping=0;again()},200)})})();</script>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:#0f172a;
