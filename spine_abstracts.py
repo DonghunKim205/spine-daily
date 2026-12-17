@@ -674,6 +674,9 @@ html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .no
 .seg b{display:block;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#475569}.seg input:checked+b{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .altip{margin:0;padding:10px 18px;font-size:12.5px;color:#64748b}
 .alarmbox .al-save{background:var(--c,#2563eb);color:#fff}
+.updbtn{font:inherit;font-size:12.5px;cursor:default;background:rgba(255,255,255,.08);color:#94a3b8;border:1px solid rgba(255,255,255,.15)}
+.updbtn.on{cursor:pointer;font-weight:800;background:#16a34a;color:#fff;border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.3);animation:updpulse 1.6s ease-in-out infinite}
+@keyframes updpulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,.12)}}
 .updchk{font-size:12px;padding:3px 9px;margin-left:4px}
 .pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
 html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
@@ -904,7 +907,7 @@ html.P .nav a.tab.on{background:none;border-color:transparent;color:#fff}
 html.P .nav a.tab.on svg{color:#60a5fa}
 html.P .nav svg{width:22px;height:22px}
 html.P .ov{padding:0;align-items:flex-end}
-html.P .panel{max-height:92vh;max-height:calc(100dvh - 24px);border-radius:22px 22px 0 0;padding:22px 18px 18px}
+html.P .panel{max-height:92vh;max-height:calc(var(--ah,100dvh) - 24px);border-radius:22px 22px 0 0;padding:22px 18px 18px}
 html.P .panel:before{top:-22px;margin:-22px -18px 16px}
 html.P .p-ttl{font-size:19px}
 html.P .nav{margin-bottom:10px}
@@ -975,7 +978,7 @@ html.L .tile li{font-size:13px}
 html.L .tile li em{display:none}
 html.L .tile p{font-size:12.5px}
 html.L .ov{padding:10px}
-html.L .panel{max-height:96vh;max-height:calc(100dvh - 20px);padding:18px 22px 16px}
+html.L .panel{max-height:96vh;max-height:calc(var(--ah,100dvh) - 20px);padding:18px 22px 16px}
 html.L .panel:before{top:-18px;margin:-18px -22px 12px}
 html.L .nav{margin-bottom:6px}
 html.L .brand{font-size:16px}
@@ -1071,7 +1074,7 @@ html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:
 html.L body[data-mode=fav] .head{margin-bottom:6px}
 html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
 html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
-html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .helpbtn,html.L .helpbtn,html.P .alarmbtn,html.L .alarmbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .updbtn,html.L .updbtn,html.P .helpbtn,html.L .helpbtn,html.P .alarmbtn,html.L .alarmbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
 html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
 html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
 html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1309,6 +1312,13 @@ async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
  w.querySelector('.al-save').onclick=()=>{const [h,m]=(tm.value||'07:30').split(':').map(Number);
   const wk=w.querySelector('input[name=al-wk]:checked').value==='1';SDApp.setAlarm(on.checked,h||0,m||0,wk);paintBtn();close()};
  paintBtn()})();
+/* 첫 화면 업데이트 버튼: 앱이 새 버전을 찾으면 sdUpd(최신, 내 버전, 이름)를 부름 */
+window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').forEach(b=>{const on=!!(window.SDApp&&SDApp.startUpdate&&latest>mine);
+ let cur='';try{cur=SDApp.appVersion?SDApp.appVersion():''}catch(e){}
+ b.disabled=!on;b.classList.toggle('on',on);
+ b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'지금 최신 버전이에요';
+ b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:null})};
+(function(){if(window.SDApp)try{window.sdUpd(0,0,'')}catch(e){}})();
 /* 앱 버전 · 업데이트 확인 */
 (function(){if(!window.SDApp)return;try{const v=SDApp.appVersion?SDApp.appVersion():'';document.querySelectorAll('.appver').forEach(x=>x.textContent=v||'')}catch(e){}
  document.querySelectorAll('.updchk').forEach(b=>{if(!SDApp.checkUpdate){b.hidden=true;return}b.onclick=()=>SDApp.checkUpdate()})})();
@@ -1787,7 +1797,7 @@ def home_page(d, arts, total, ndays):
 <div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
 {(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
-<button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill helpbtn" type="button">❓ 사용법</button></div></section>
+<button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill helpbtn" type="button">❓ 사용법</button><button class="pill updbtn only-app" type="button" disabled>✓ 최신 버전</button></div></section>
 <div class="help" id="alarm" hidden><div class="helpbox alarmbox" role="dialog" aria-label="알림 설정">
 <div class="hhead"><b>🔔 알림</b><span class="hpage">새 논문이 올라오면 알려 드려요</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
 <div class="alrow"><span>알림 받기</span><label class="sw"><input type="checkbox" id="al-on"><i></i></label></div>
