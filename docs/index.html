@@ -214,10 +214,10 @@ color:#cbd5e1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,25
 .ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;
 background:rgba(2,8,23,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ov.on{display:flex}
-.panel{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;
+.panel{position:relative;width:min(780px,100%);max-height:88vh;max-height:min(88vh,calc(100dvh - 40px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px;
 padding:26px 28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .panel:before{content:"";position:sticky;display:block;top:-26px;margin:-26px -28px 18px;height:6px;background:var(--c)}
-.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+.x{position:sticky;float:right;top:8px;z-index:6;margin:-12px -14px 0 8px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);
 background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
 .p-top{display:flex;gap:10px;align-items:center;margin-bottom:8px;margin-right:44px}
 .p-ttl{font-size:21px;line-height:1.35;font-weight:800;margin:0 40px 6px 0;color:#0f172a}
@@ -246,8 +246,8 @@ border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .pdfbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#0f172a;color:#e2e8f0}
 .pdfbar .pdft{flex:1;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
-.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none;flex:none;margin:0 auto}
+.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;touch-action:pan-x pan-y;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none;flex:none;margin:0 auto;will-change:transform}
 .pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}
 .btn.fav.on{background:#fef3c7;color:#b45309}
 
@@ -321,7 +321,7 @@ html.P .nav a.tab.on{background:none;border-color:transparent;color:#fff}
 html.P .nav a.tab.on svg{color:#60a5fa}
 html.P .nav svg{width:22px;height:22px}
 html.P .ov{padding:0;align-items:flex-end}
-html.P .panel{max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+html.P .panel{max-height:92vh;max-height:calc(100dvh - 24px);border-radius:22px 22px 0 0;padding:22px 18px 18px}
 html.P .panel:before{top:-22px;margin:-22px -18px 16px}
 html.P .p-ttl{font-size:19px}
 html.P .nav{margin-bottom:10px}
@@ -392,7 +392,7 @@ html.L .tile li{font-size:13px}
 html.L .tile li em{display:none}
 html.L .tile p{font-size:12.5px}
 html.L .ov{padding:10px}
-html.L .panel{max-height:96vh;padding:18px 22px 16px}
+html.L .panel{max-height:96vh;max-height:calc(100dvh - 20px);padding:18px 22px 16px}
 html.L .panel:before{top:-18px;margin:-18px -22px 12px}
 html.L .nav{margin-bottom:6px}
 html.L .brand{font-size:16px}
@@ -720,14 +720,37 @@ const pv=document.getElementById('pdfv');
 async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages');box.innerHTML='';
  const cw=Math.max(200,Math.min(900,box.clientWidth-24)),dpr=Math.min(2.5,window.devicePixelRatio||1);
  for(let i=1;i<=PV.doc.numPages;i++){const pg=await PV.doc.getPage(i),v1=pg.getViewport({scale:1}),sc=cw*PV.zoom/v1.width,vp=pg.getViewport({scale:sc*dpr});
-  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/dpr)+'px';cv.style.height=(vp.height/dpr)+'px';
-  box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}}
+  const css=v1.width*sc,ed=Math.min(dpr,4096/css),vq=ed===dpr?vp:pg.getViewport({scale:sc*ed});
+  const cv=document.createElement('canvas');cv.width=vq.width;cv.height=vq.height;cv.style.width=(vq.width/ed)+'px';cv.style.height=(vq.height/ed)+'px';
+  box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vq}).promise}}
 async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
  if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;PV.rec=rec;PV.title=a.title||'';
  pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';const sv=pv.querySelector('.pdfsave');sv.href=PV.url;sv.download=rec.name||'paper.pdf';
  const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
  try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
  catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
+/* PDF 손가락 확대: 두 손가락으로 벌리면 그 자리를 중심으로 확대, 손을 떼면 선명하게 다시 그림 */
+(function(){const box=pv&&pv.querySelector('.pdfpages');if(!box)return;let st=null;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ const cvs=()=>[...box.querySelectorAll('canvas')];
+ box.addEventListener('touchstart',e=>{if(e.touches.length!==2||!PV.doc)return;const r=box.getBoundingClientRect();
+  const cx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,cy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+  st={d:dist(e.touches),cx,cy,ox:box.scrollLeft+cx,oy:box.scrollTop+cy,s:1};
+  cvs().forEach(c=>{c.style.transformOrigin=`${st.ox-c.offsetLeft}px ${st.oy-c.offsetTop}px`})},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!st||e.touches.length!==2)return;e.preventDefault();
+  st.s=Math.min(4/PV.zoom,Math.max(.5/PV.zoom,dist(e.touches)/st.d));cvs().forEach(c=>c.style.transform=`scale(${st.s})`)},{passive:false});
+ const end=async()=>{if(!st)return;const {s,ox,oy,cx,cy}=st;st=null;
+  if(Math.abs(s-1)<.03){cvs().forEach(c=>c.style.transform='');return}
+  const old=PV.zoom;PV.zoom=Math.min(4,Math.max(.5,old*s));const k=PV.zoom/old;
+  await drawPdf();box.scrollLeft=ox*k-cx;box.scrollTop=oy*k-cy};
+ box.addEventListener('touchend',e=>{if(e.touches.length<2)end()});box.addEventListener('touchcancel',end)})();
+/* 휴대폰 뒤로 가기: 열린 창부터 닫기 (앱에서 부름) */
+window.sdBack=function(){
+ const pvv=document.querySelector('.pdfv.on');if(pvv){closePdf();return true}
+ for(const id of ['help','alarm','kwbox']){const m=document.getElementById(id);if(m&&!m.hidden){m.hidden=true;return true}}
+ const sh=document.querySelector('.sheet.on');if(sh){document.querySelectorAll('.sheet.on,.sheetbg.on').forEach(x=>x.classList.remove('on'));return true}
+ if(ov&&ov.classList.contains('on')){hide();return true}
+ return false};
 /* PDF 보내기: 앱이면 안드로이드 공유창, 브라우저면 기기 공유창(아이폰·안드로이드·윈도우·맥), 안 되면 파일로 내려받기 */
 function b64chunks(buf,fn){const N=786432;for(let i=0;i<buf.length;i+=N){let s='';const c=buf.subarray(i,i+N);
  for(let j=0;j<c.length;j+=8192)s+=String.fromCharCode.apply(null,c.subarray(j,j+8192));fn(btoa(s))}}
@@ -775,7 +798,7 @@ if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
  pv.querySelector('.pdfdl').onclick=e=>{if(e.currentTarget.dataset.dl){delete e.currentTarget.dataset.dl;return}e.preventDefault();const a=e.currentTarget;
   sharePdf().then(ok=>{if(!ok){a.dataset.dl='1';a.click()}}).catch(()=>{a.dataset.dl='1';a.click()})};
  const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
-  PV.zoom=Math.min(3,Math.max(.5,PV.zoom*f));await drawPdf();b.scrollLeft=rx*b.scrollWidth-b.clientWidth/2;b.scrollTop=ry*b.scrollHeight-b.clientHeight/2};
+  PV.zoom=Math.min(4,Math.max(.5,PV.zoom*f));await drawPdf();b.scrollLeft=rx*b.scrollWidth-b.clientWidth/2;b.scrollTop=ry*b.scrollHeight-b.clientHeight/2};
  pv.querySelector('.pzin').onclick=()=>keepZoom(1.25);
  pv.querySelector('.pzout').onclick=()=>keepZoom(1/1.25)}
 function selAll(){const el=pn.querySelector('.p-sel'),r=document.createRange();r.selectNodeContents(el);
