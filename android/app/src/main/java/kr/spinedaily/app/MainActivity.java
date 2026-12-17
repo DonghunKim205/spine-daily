@@ -637,6 +637,16 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** 화면 방향: 'land' 가로 고정, 'port' 세로 고정, 그 밖은 휴대폰 설정(자동 회전)을 따름.
+         *  휴대폰 자체가 돌아가므로 키보드와 스크롤도 그 방향에 맞게 동작함 */
+        @JavascriptInterface
+        public void setOrientation(String m) {
+            handler.post(() -> setRequestedOrientation(
+                    "land".equals(m) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    : "port".equals(m) ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                    : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+        }
+
         /** 첫 화면 업데이트 버튼: 바로 새 APK를 받아 설치 화면 열기 */
         @JavascriptInterface
         public void startUpdate() {
