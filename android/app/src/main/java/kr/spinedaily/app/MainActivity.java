@@ -598,8 +598,12 @@ public class MainActivity extends Activity {
             else hideBrowser();
             return;
         }
-        if (web.canGoBack()) web.goBack();
-        else moveTaskToBack(true);   // 앱을 끄지 않고 뒤로 보냄 → 다시 열면 로그인 유지
+        // 사이트에 열린 창(논문 창, PDF, 사용법 등)이 있으면 그것부터 닫음
+        web.evaluateJavascript("typeof window.sdBack==='function'&&window.sdBack()", v -> {
+            if ("true".equals(v)) return;
+            if (web.canGoBack()) web.goBack();
+            else moveTaskToBack(true);   // 앱을 끄지 않고 뒤로 보냄 → 다시 열면 로그인 유지
+        });
     }
 
     /** 사이트에서 부르는 앱 기능 (우리 사이트에만 붙어 있음) */
