@@ -43,7 +43,13 @@ ANDROID_APK_URL = "https://github.com/DonghunKim205/spine-daily/releases/latest/
 # 도서관 PubMed 입구 (기관 원문 버튼). otool=학교 고유 이름 → PubMed에 원문 찾기 버튼이 붙음
 LIBRARY_PUBMED = "https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib"
 N_ARTICLES = 10      # 하루에 올릴 초록 수
-MAX_MONTHS_BACK = 1  # 이번 달 호로 모자라면 지난달 호까지 몇 달 거슬러 올라갈지
+MAX_MONTHS_BACK = 1  # (예전 방식용, 지금은 안 씀)
+# 후보 = ① 출판일이 'MONTHS_BACK달 전 1일 ~ 이번 달 말'인 논문 (12월이면 10/1~12/31, 1월이면 11/1~1/31)
+#        ② + 최근 WINDOW_DAYS일 안에 PubMed·Crossref에 새로 올라온 논문
+#           (출판일을 연도만 적는 저널(Turk Neurosurg 등)이나 늦게 등록되는 논문도 빠지지 않게)
+#   분기·월말 발행 저널(Neurospine, JCJS, JMISST 등)도 호가 나온 뒤 2~3달 동안 후보가 됨. 한 번 나온 논문은 다시 안 나옴.
+MONTHS_BACK = 2
+WINDOW_DAYS = 30
 
 # PubMed 저널 약어(NLM Title Abbreviation)
 # (A) 척추 전문지 — 실린 논문 전부가 후보
@@ -83,6 +89,8 @@ OTHER_JOURNALS = [
     "Scand J Pain", "SICOT J", "World J Orthop", "Z Orthop Unfall",
     # 다학제 대형지
     "Sci Rep", "J Clin Med", "Medicine (Baltimore)", "PLoS One",
+    # 추가 (2026-12): 다학제·종합의학·신경과 주요 저널 — 척추 논문만
+    "Medicina (Kaunas)", "Front Surg", "N Engl J Med", "JAMA", "Lancet", "BMJ", "Ann Intern Med", "Nat Med", "JAMA Surg", "Ann Surg", "JAMA Neurol", "Lancet Neurol", "Neurology", "JAMA Netw Open",
 ]
 
 # (C) PubMed에 없는 저널 — Crossref에서 가져오고, 초록이 없으면 OpenAlex에서 보충
@@ -199,6 +207,34 @@ def build_queries(chunk=25):
     for i in range(0, len(OTHER_JOURNALS), chunk):
         queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){tail}")
     return queries
+
+
+def pubmed_window(days):
+    """최근 days일 안에 PubMed에 새로 올라온(Entry date) 논문. 오래된 논문을 뒤늦게 올린 것은 빼려고
+    출판 연도는 작년~내년으로 제한"""
+    t = datetime.now(KST).date()
+    d0 = t - timedelta(days=days)
+    years = f" AND ({t.year - 1}:{t.year + 1}[dp])"
+    ids = []
+    for q in build_queries():
+        res = json.loads(eutils("esearch.fcgi", {
+            "db": "pubmed", "term": q + years, "retmode": "json", "retmax": 10000,
+            "datetype": "edat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": t.strftime("%Y/%m/%d"),
+        }))
+        ids += res.get("esearchresult", {}).get("idlist", [])
+    return list(dict.fromkeys("pmid:" + p for p in ids))
+
+
+def pubmed_pdat(d0, d1):
+    """출판일(인쇄·온라인 중 하나)이 d0~d1인 논문"""
+    ids = []
+    for q in build_queries():
+        res = json.loads(eutils("esearch.fcgi", {
+            "db": "pubmed", "term": q, "retmode": "json", "retmax": 10000,
+            "datetype": "pdat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": d1.strftime("%Y/%m/%d"),
+        }))
+        ids += res.get("esearchresult", {}).get("idlist", [])
+    return list(dict.fromkeys("pmid:" + p for p in ids))
 
 
 def pubmed_month(y, m):
@@ -319,9 +355,17 @@ def openalex_abstracts(dois):
     return got
 
 
-def extra_month(y, m, cache):
+def extra_window(days, cache):
+    """PubMed 밖 저널: 최근 days일 안에 Crossref에 새로 등록된 논문 (출판 연도는 작년부터)"""
+    t = datetime.now(KST).date()
+    d0 = t - timedelta(days=days)
+    return extra_month(0, 0, cache, filt=f"from-created-date:{d0.isoformat()},until-created-date:{t.isoformat()},"
+                                         f"from-pub-date:{t.year - 1}-01-01,")
+
+
+def extra_month(y, m, cache, filt=None):
     """PubMed 밖 저널의 y년 m월 논문 → {id: article}"""
-    last = calendar.monthrange(y, m)[1]
+    last = calendar.monthrange(y, m)[1] if not filt else 0
     is_spine = spine_title_check()
     found = {}
     for title, spine_only, issn in EXTRA_JOURNALS:
@@ -331,8 +375,8 @@ def extra_month(y, m, cache):
                 log(f"  [건너뜀] {title}: Crossref에서 저널을 못 찾음")
                 continue
             url = f"https://api.crossref.org/journals/{issn}/works?" + with_contact({
-                "filter": f"from-pub-date:{y}-{m:02d}-01,until-pub-date:{y}-{m:02d}-{last},"
-                          "type:journal-article",
+                "filter": (filt or f"from-pub-date:{y}-{m:02d}-01,until-pub-date:{y}-{m:02d}-{last},")
+                          + "type:journal-article",
                 "rows": 500, "select": "DOI,title,abstract,author,container-title,issued"})
             items = json.loads(http(url))["message"]["items"]
         except Exception as e:
@@ -482,22 +526,21 @@ def used_ids(exclude_day=None):
 
 
 def pick(n, history):
-    today = datetime.now(KST).date()
-    y, m = today.year, today.month
     cache_file = ROOT / "extra_issn_cache.json"
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
-    pool, extra, months = [], {}, []
-    for _ in range(MAX_MONTHS_BACK + 1):
-        months.append(f"{y}-{m:02d}")
-        log(f"{y}-{m:02d}호 검색 중…")
-        pm = pubmed_month(y, m)
-        ex = extra_month(y, m, cache)
-        extra.update(ex)
-        pool += [i for i in pm + list(ex) if i not in history and i not in pool]
-        log(f"  PubMed {len(pm)}편 + 기타 {len(ex)}편 → 아직 안 실린 후보 {len(pool)}편")
-        if len(pool) >= n + 5:
-            break
-        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    t = datetime.now(KST).date()
+    y, m = t.year, t.month - MONTHS_BACK
+    while m < 1:
+        y, m = y - 1, m + 12
+    d0 = t.replace(year=y, month=m, day=1)                                   # 2달 전 1일
+    d1 = t.replace(day=calendar.monthrange(t.year, t.month)[1])              # 이번 달 말
+    months = [f"{d0.isoformat()}~{d1.isoformat()} 출판", f"최근 {WINDOW_DAYS}일 등록"]
+    log(f"출판일 {d0}~{d1} + 최근 {WINDOW_DAYS}일 등록 논문 검색 중…")
+    pm = pubmed_pdat(d0, d1) + pubmed_window(WINDOW_DAYS)
+    extra = extra_month(0, 0, cache, filt=f"from-pub-date:{d0.isoformat()},until-pub-date:{d1.isoformat()},")
+    extra.update(extra_window(WINDOW_DAYS, cache))
+    pool = [i for i in dict.fromkeys(pm + list(extra)) if i not in history]
+    log(f"  PubMed {len(set(pm))}편 + 기타 {len(extra)}편 → 아직 안 실린 후보 {len(pool)}편")
     cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
 
     random.shuffle(pool)
@@ -1329,9 +1372,9 @@ async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
 /* 첫 화면 업데이트 버튼: 앱이 새 버전을 찾으면 sdUpd(최신, 내 버전, 이름)를 부름 */
 window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').forEach(b=>{const on=!!(window.SDApp&&SDApp.startUpdate&&latest>mine);
  let cur='';try{cur=SDApp.appVersion?SDApp.appVersion():''}catch(e){}
- b.disabled=!on;b.classList.toggle('on',on);
- b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'지금 최신 버전이에요';
- b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:null})};
+ b.disabled=false;b.classList.toggle('on',on);
+ b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'최신 버전이에요. 누르면 지금 다시 확인해요';
+ b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:()=>{b.textContent='확인 중…';try{SDApp.checkUpdate()}catch(e){}}})};
 (function(){if(window.SDApp)try{window.sdUpd(0,0,'')}catch(e){}})();
 /* 앱 버전 · 업데이트 확인 */
 (function(){if(!window.SDApp)return;try{const v=SDApp.appVersion?SDApp.appVersion():'';document.querySelectorAll('.appver').forEach(x=>x.textContent=v||'')}catch(e){}
