@@ -704,6 +704,20 @@ async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!re
   const old=PV.zoom;PV.zoom=Math.min(4,Math.max(.5,old*s));const k=PV.zoom/old;
   await drawPdf();box.scrollLeft=ox*k-cx;box.scrollTop=oy*k-cy};
  box.addEventListener('touchend',e=>{if(e.touches.length<2)end()});box.addEventListener('touchcancel',end)})();
+/* 화면 방향 고정(돌린 화면)에서 손가락 스크롤: 휴대폰 브라우저는 돌린 화면 안의 스크롤 방향을 제대로 못 맞춰서
+   (위로 쓸어도 옆으로 밀리는 식) 직접 계산해서 움직임. 관성도 흉내냄 */
+(function(){const de=document.documentElement;let T=null,raf=0;
+ const scroller=el=>{for(;el&&el!==document.body;el=el.parentElement){const cs=getComputedStyle(el);
+   if((/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)||(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1))return el}return null};
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ addEventListener('touchstart',e=>{cancelAnimationFrame(raf);T=null;if(!de.classList.contains('rot')||e.touches.length!==1)return;
+  const el=scroller(e.target);if(!el)return;const t=e.touches[0];T={el,x:t.clientX,y:t.clientY,vx:0,vy:0,t:performance.now(),moved:false}},{passive:true,capture:true});
+ addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){T=null;return}const t=e.touches[0],now=performance.now();
+  const [lx,ly]=local(t.clientX-T.x,t.clientY-T.y);if(!T.moved&&Math.hypot(lx,ly)<4)return;T.moved=true;e.preventDefault();
+  T.el.scrollLeft-=lx;T.el.scrollTop-=ly;const dt=Math.max(1,now-T.t);T.vx=.8*(lx/dt)+.2*T.vx;T.vy=.8*(ly/dt)+.2*T.vy;T.x=t.clientX;T.y=t.clientY;T.t=now},{passive:false,capture:true});
+ addEventListener('touchend',()=>{if(!T||!T.moved){T=null;return}let {el,vx,vy}=T,last=performance.now();T=null;
+  const step=now=>{const dt=now-last;last=now;el.scrollLeft-=vx*dt;el.scrollTop-=vy*dt;vx*=Math.pow(.95,dt/16);vy*=Math.pow(.95,dt/16);
+   if(Math.abs(vx)+Math.abs(vy)>.02)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)},{capture:true});})();
 /* 휴대폰 뒤로 가기: 열린 창부터 닫기 (앱에서 부름) */
 window.sdBack=function(){
  const pvv=document.querySelector('.pdfv.on');if(pvv){closePdf();return true}
