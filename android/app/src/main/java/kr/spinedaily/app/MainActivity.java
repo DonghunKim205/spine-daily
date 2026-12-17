@@ -135,6 +135,7 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 pushLogin();
                 deliverPdf();
+                pushUpdate();
             }
         });
         // 사이트의 서비스워커가 가로채는 요청도 같은 방식으로 처리
@@ -517,6 +518,14 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.postMessage({sdLib:1,on:" + on + ",t:" + t + ",via:'app'},location.origin)", null);
     }
 
+    /** 새 버전이 있으면 첫 화면에 업데이트 버튼을 띄움 */
+    void pushUpdate() {
+        if (web == null) return;
+        SharedPreferences p = Net.prefs(this);
+        long latest = p.getLong("upd_latest", 0), mine = Updater.myVersion(this);
+        web.evaluateJavascript("window.sdUpd&&sdUpd(" + latest + "," + mine + "," + JSONObject.quote(p.getString("upd_name", "")) + ")", null);
+    }
+
     private void deliverPdf() {
         SharedPreferences p = Net.prefs(this);
         String name = p.getString("pdf_pending", null);
@@ -626,6 +635,12 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        /** 첫 화면 업데이트 버튼: 바로 새 APK를 받아 설치 화면 열기 */
+        @JavascriptInterface
+        public void startUpdate() {
+            handler.post(() -> Updater.download(MainActivity.this));
         }
 
         /** 사용자가 직접 '업데이트 확인'을 눌렀을 때 */

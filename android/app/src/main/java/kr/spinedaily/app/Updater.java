@@ -53,8 +53,10 @@ final class Updater {
                 long latest = j.optLong("versionCode", 0);
                 String name = j.optString("versionName", String.valueOf(latest));
                 long mine = myVersion(a);
+                p.edit().putLong("upd_latest", latest).putString("upd_name", name).apply();
                 ui.post(() -> {
                     if (a.isFinishing()) return;
+                    if (a instanceof MainActivity) ((MainActivity) a).pushUpdate();   // 첫 화면 업데이트 버튼
                     if (latest > mine) {
                         if (!force && p.getLong("upd_skip", 0) == latest && now - p.getLong("upd_skip_t", 0) < 24 * 3600 * 1000L) return;
                         ask(a, latest, name);
@@ -80,7 +82,7 @@ final class Updater {
                 .show();
     }
 
-    private static void download(Activity a) {
+    static void download(Activity a) {
         Toast.makeText(a, "새 버전을 받는 중…", Toast.LENGTH_LONG).show();
         Handler ui = new Handler(Looper.getMainLooper());
         new Thread(() -> {
