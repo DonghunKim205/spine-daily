@@ -743,9 +743,9 @@ async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
 /* 첫 화면 업데이트 버튼: 앱이 새 버전을 찾으면 sdUpd(최신, 내 버전, 이름)를 부름 */
 window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').forEach(b=>{const on=!!(window.SDApp&&SDApp.startUpdate&&latest>mine);
  let cur='';try{cur=SDApp.appVersion?SDApp.appVersion():''}catch(e){}
- b.disabled=!on;b.classList.toggle('on',on);
- b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'지금 최신 버전이에요';
- b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:null})};
+ b.disabled=false;b.classList.toggle('on',on);
+ b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'최신 버전이에요. 누르면 지금 다시 확인해요';
+ b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:()=>{b.textContent='확인 중…';try{SDApp.checkUpdate()}catch(e){}}})};
 (function(){if(window.SDApp)try{window.sdUpd(0,0,'')}catch(e){}})();
 /* 앱 버전 · 업데이트 확인 */
 (function(){if(!window.SDApp)return;try{const v=SDApp.appVersion?SDApp.appVersion():'';document.querySelectorAll('.appver').forEach(x=>x.textContent=v||'')}catch(e){}
