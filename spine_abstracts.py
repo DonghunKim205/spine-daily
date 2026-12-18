@@ -90,7 +90,7 @@ OTHER_JOURNALS = [
     # 다학제 대형지
     "Sci Rep", "J Clin Med", "Medicine (Baltimore)", "PLoS One",
     # 추가 (2026-12): 다학제·종합의학·신경과 주요 저널 — 척추 논문만
-    "Medicina (Kaunas)", "Front Surg", "N Engl J Med", "JAMA", "Lancet", "BMJ", "Ann Intern Med", "Nat Med", "JAMA Surg", "Ann Surg", "JAMA Neurol", "Lancet Neurol", "Neurology", "JAMA Netw Open",
+    "Medicina (Kaunas)", "Front Surg", "N Engl J Med", "JAMA", "Lancet", "BMJ", "Ann Intern Med", "Nat Med", "JAMA Surg", "Ann Surg", "JAMA Neurol", "Lancet Neurol", "Neurology", "JAMA Netw Open", "Yonsei Med J",
 ]
 
 # (C) PubMed에 없는 저널 — Crossref에서 가져오고, 초록이 없으면 OpenAlex에서 보충
@@ -539,7 +539,8 @@ def pick(n, history):
     pm = pubmed_pdat(d0, d1) + pubmed_window(WINDOW_DAYS)
     extra = extra_month(0, 0, cache, filt=f"from-pub-date:{d0.isoformat()},until-pub-date:{d1.isoformat()},")
     extra.update(extra_window(WINDOW_DAYS, cache))
-    pool = [i for i in dict.fromkeys(pm + list(extra)) if i not in history]
+    every = list(dict.fromkeys(pm + list(extra)))
+    pool = [i for i in every if i not in history]
     log(f"  PubMed {len(set(pm))}편 + 기타 {len(extra)}편 → 아직 안 실린 후보 {len(pool)}편")
     cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
 
@@ -551,7 +552,33 @@ def pick(n, history):
         details = pubmed_fetch([i[5:] for i in batch if i.startswith("pmid:")])
         details.update({i: extra[i] for i in batch if i in extra})
         chosen += [details[i] for i in batch if i in details][: n - len(chosen)]
-    return chosen, months
+    return chosen, months, (every, extra)
+
+
+def write_candidates(cand, history, today, months):
+    """오늘 뽑을 때 본 후보 논문 전체 목록(제목·저널·날짜)을 candidates.json으로 저장 → 후보 논문 화면"""
+    every, extra = cand
+    info = {}
+    pm = [i[5:] for i in every if i.startswith("pmid:")]
+    for k in range(0, len(pm), 200):
+        try:
+            r = json.loads(eutils("esummary.fcgi", {"db": "pubmed", "id": ",".join(pm[k:k + 200]), "retmode": "json"}))
+        except Exception as e:
+            log("후보 목록 일부 실패:", e)
+            continue
+        res = r.get("result", {})
+        for u in res.get("uids", []):
+            d = res.get(u, {})
+            info["pmid:" + u] = [clean(d.get("title", "")), d.get("source", ""),
+                                 (d.get("sortpubdate", "") or "")[:10].replace("/", "-")]
+    for i, a in extra.items():
+        info[i] = [a.get("title", ""), a.get("journal", ""), a.get("year", "")]
+    today = set(today)
+    items = [[i] + info[i] + [2 if i in today else 1 if i in history else 0] for i in every if i in info]
+    (SITE / "candidates.json").write_text(json.dumps(
+        {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "range": months, "items": items},
+        ensure_ascii=False, separators=(",", ":")))
+    log(f"후보 목록 {len(items)}편 저장")
 
 
 MANIFEST = {
@@ -1883,7 +1910,7 @@ def home_page(d, arts, total, ndays):
 <div class="hcards">
 <section><h3>📰 오늘의 10편</h3><ul>
 <li>매일 새벽(보통 5~7시 사이)에 척추 논문 10편이 새로 올라옵니다. 한 번 나온 논문은 다시 나오지 않습니다.</li>
-<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 139개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중 무작위로 고릅니다.</li>
+<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 140개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중 무작위로 고릅니다.</li>
 <li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
 <li><b>← 이전 / 다음 →</b>으로 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
 <section><h3>🏛 원문 보기 · 도서관</h3><ul>
@@ -1906,7 +1933,8 @@ def home_page(d, arts, total, ndays):
 <li><b>Search</b>: 보관함(지금까지 나온 논문)·PubMed·OpenAlex 중 골라 검색합니다.</li>
 <li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁힙니다.</li>
 <li><b>Archive</b>에서 연도 › 월 › 달력으로 지난 날짜의 10편을 다시 보고, <b>☆ 이 날</b>로 날짜를 즐겨찾기합니다.</li>
-<li>달력의 <b>📥 기기 저장 관리</b>에서 날짜별로 기기에 저장하거나 지우고, 사용량을 항목별로 확인합니다. <b>🧹 임시 파일 정리</b>로 불필요한 파일을 지웁니다(PDF는 지우지 않습니다). 즐겨찾기 밖 PDF가 있으면 지우는 버튼이 따로 나옵니다.</li></ul></section>
+<li>달력의 <b>📥 기기 저장 관리</b>에서 날짜별로 기기에 저장하거나 지우고, 사용량을 항목별로 확인합니다. <b>🧹 임시 파일 정리</b>로 불필요한 파일을 지웁니다(PDF는 지우지 않습니다). 즐겨찾기 밖 PDF가 있으면 지우는 버튼이 따로 나옵니다.</li>
+<li>Archive의 <b>📋 포함 저널</b>에서 논문을 고르는 140개 저널과 저널별 현재 후보 논문 수를 봅니다. 저널을 누르면 그 저널의 후보 논문이 나옵니다.</li></ul></section>
 <section><h3>📱 설치 · 화면</h3><ul>
 <li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</li>
 <li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있습니다.</li>
@@ -1986,6 +2014,82 @@ placeholder="제목 · 저널 · 저자 · 초록 · 요약에서 검색" autoco
     return page(f"{SITE_TITLE} · Search", "search", "search", body)
 
 
+CAND_CSS = """
+.cstat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cstat .pill.on{background:#fff;color:#0b2547;border-color:#fff}
+.clist{--rj:42;--rp:60;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+body[data-mode=cand] .ctool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+body[data-mode=cand] .ctool .sbar{flex:1 1 240px;margin:0}body[data-mode=cand] .ctool .cstat{margin:0}
+body[data-mode=cand] .search{padding:9px 12px;font-size:14px}
+body[data-mode=cand] .cstat .pill{padding:6px 10px;font-size:12.5px}
+body[data-mode=cand] .csub2{color:#cbd5e1;font-size:12.5px;margin:0 0 6px;height:17px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.L body[data-mode=cand] .nav,html.L body[data-mode=cand] .head{margin-bottom:6px}
+html.L body[data-mode=cand] h1{font-size:19px}
+html.L body[data-mode=cand] .clist{--rj:36;--rp:50;gap:5px}html.L .crow.j{height:36px}html.L .crow.p{height:50px}
+html.L .crow .ct b{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+html.L body[data-mode=cand] .pager{margin-top:6px}
+.crow{display:flex;align-items:center;gap:10px;flex:0 0 auto;box-sizing:border-box;width:100%;border:0;font:inherit;text-align:left;cursor:pointer;
+background:rgba(255,255,255,.94);color:#0f172a;border-radius:12px;padding:0 12px;text-decoration:none;overflow:hidden}
+.crow.j{height:42px}.crow.p{height:60px}
+.crow .cj{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cn{font-size:12.5px;color:#475569;white-space:nowrap}.crow .cn b{color:#0f172a}
+.crow .ct{flex:1;min-width:0}
+.crow .ct b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3}
+.crow .ct em{display:block;font-style:normal;font-size:11.5px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbadge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e2e8f0;color:#475569;white-space:nowrap}
+.cbadge.t{background:#dbeafe;color:#1d4ed8}
+.cempty{color:#cbd5e1;font-size:14px;padding:20px 4px}
+.crow.j:disabled{opacity:.6;cursor:default}.cx{font-style:normal;font-size:10.5px;font-weight:700;color:#7c3aed;background:#ede9fe;border-radius:999px;padding:1px 6px;margin-left:4px}
+body[data-mode=cand] .pager{display:flex}
+"""
+CAND_JS = r"""(()=>{
+const $=s=>document.getElementById(s),list=$('clist'),info=$('cinfo');
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const JL=JSON.parse($('jlist').textContent);   // [이름, 'S'=척추 전문지 | 'O'=척추 논문만, PubMed 밖이면 1]
+const N=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+let ALL=[],BY=new Map(),view='j',jsel=null,grp='all',q='',pg=0,pages=1,upd='';
+function link(id){return id.startsWith('pmid:')?'https://pubmed.ncbi.nlm.nih.gov/'+id.slice(5)+'/?otool=ikrcumlib':'https://doi.org/'+id.slice(4)}
+function per(k){const cs=getComputedStyle(list),h=+cs.getPropertyValue(k)||50,gap=parseFloat(cs.rowGap)||6,box=list.clientHeight;return Math.max(1,Math.floor((box+gap)/(h+gap)))}
+function paint(){let html='',n;$('cback').hidden=view!=='p';
+ if(view==='j'){let v=JL.filter(j=>grp==='all'||j[1]===grp);if(q){const w=q.toLowerCase();v=v.filter(j=>j[0].toLowerCase().includes(w))}
+  n=per('--rj');pages=Math.max(1,Math.ceil(v.length/n));pg=Math.min(pg,pages-1);
+  html=v.slice(pg*n,pg*n+n).map(j=>{const c=(BY.get(N(j[0]))||[]).length;return `<button class="crow j" type="button" data-j="${esc(j[0])}"${c?'':' disabled'}><span class="cj">${esc(j[0])}${j[2]?' <i class="cx">PubMed 밖</i>':''}</span><span class="cn">${j[1]==='S'?'전체':'척추만'} · 후보 <b>${c}</b>편</span></button>`}).join('');
+  $('csub2').textContent=`${v.length}개 저널`+(upd?` · 후보 수는 ${upd} 기준`:'');if(!v.length)html='<div class="cempty">해당하는 저널이 없습니다.</div>'}
+ else{const w=BY.get(N(jsel))||[];n=per('--rp');pages=Math.max(1,Math.ceil(w.length/n));pg=Math.min(pg,pages-1);
+  html=w.slice(pg*n,pg*n+n).map(x=>`<a class="crow p" href="${link(x[0])}" target="_blank" rel="noopener"><span class="ct"><b>${esc(x[1])}</b><em>${esc(x[3])}</em></span>${x[4]===2?'<span class="cbadge t">오늘</span>':x[4]===1?'<span class="cbadge">나옴</span>':''}</a>`).join('');
+  $('csub2').textContent=`${jsel} · 후보 ${w.length}편`}
+ list.innerHTML=html;info.textContent=(pg+1)+' / '+pages;$('cprev').disabled=pg===0;$('cnext').disabled=pg>=pages-1}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||b.disabled)return;jsel=b.dataset.j;view='p';pg=0;paint()});
+$('cback').onclick=()=>{view='j';jsel=null;pg=0;paint()};
+$('cprev').onclick=()=>{if(pg>0){pg--;paint()}};$('cnext').onclick=()=>{if(pg<pages-1){pg++;paint()}};
+$('cq').addEventListener('input',e=>{q=e.target.value.trim();view='j';pg=0;paint()});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));view='j';pg=0;paint()});
+$('ga').textContent=`전체 ${JL.length}`;$('gs').textContent=`척추 전문지 ${JL.filter(j=>j[1]==='S').length}`;$('go').textContent=`기타 (척추 논문만) ${JL.filter(j=>j[1]==='O').length}`;
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paint,120)});
+paint();
+fetch('candidates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ALL=d.items||[];upd=d.updated||'';
+ const keys=JL.map(j=>N(j[0]));
+ for(const x of ALL){let k=N(x[2]);if(!keys.includes(k))k=keys.find(y=>y&&(k.startsWith(y)||y.startsWith(k)))||k;if(!BY.has(k))BY.set(k,[]);BY.get(k).push(x)}
+ $('csub').textContent='후보 기간: '+(d.range||[]).join(' + ');paint()})
+ .catch(()=>{$('csub').textContent='후보 수는 내일 아침 새 논문이 올라온 뒤부터 보입니다.'});
+})();"""
+
+
+def candidates_page():
+    jl = ([[j, "S", 0] for j in SPINE_JOURNALS] + [[t, "S" if so else "O", 1] for t, so, _ in EXTRA_JOURNALS if so]
+          + [[j, "O", 0] for j in OTHER_JOURNALS] + [[t, "O", 1] for t, so, _ in EXTRA_JOURNALS if not so])
+    body = """<div class="head"><div><h1>포함 저널</h1><div class="sub" id="csub">매일 이 저널들의 척추 논문 중에서 무작위로 고릅니다</div></div>
+<div class="pills"><button class="pill" id="cback" type="button" hidden>← 저널 목록</button><a class="pill" href="archive.html">← Archive</a></div></div>
+<div class="ctool"><div class="sbar"><input id="cq" class="search" type="search" placeholder="저널 이름으로 찾기" autocomplete="off"></div>
+<div class="cstat"><button class="pill on" type="button" data-g="all" id="ga">전체</button><button class="pill" type="button" data-g="S" id="gs">척추 전문지</button><button class="pill" type="button" data-g="O" id="go">기타</button></div></div>
+<div class="csub2" id="csub2"></div>
+<div class="clist" id="clist"></div>
+<div class="pager" id="cpager"><button id="cprev" type="button">◀ 이전</button><span id="cinfo">1 / 1</span><button id="cnext" type="button">다음 ▶</button></div>"""
+    data = json.dumps(jl, ensure_ascii=False).replace("</", "<\\/")
+    return page(f"{SITE_TITLE} · 포함 저널", "cand", "archive", body, "",
+                f'<style>{CAND_CSS}</style><script id="jlist" type="application/json">{data}</script><script>{CAND_JS}</script>')
+
+
 def build_site():
     write_app_files()
     days = sorted(f.stem for f in (SITE / "data").glob("*.json"))
@@ -2008,9 +2112,11 @@ def build_site():
     (SITE / "all.json").write_text(json.dumps(everything, ensure_ascii=False))
     (SITE / "favorites.html").write_text(favorites_page())
     (SITE / "search.html").write_text(search_page())
+    (SITE / "candidates.html").write_text(candidates_page())
     body = ('<div class="head"><div><h1>Archive</h1><div class="sub" id="arsub">연도를 고르세요</div></div>'
             '<div class="pills"><button class="pill" id="arback" type="button" hidden>← 뒤로</button>'
-            '<button class="pill" id="aredit" type="button" hidden>📥 기기 저장 관리</button></div></div>'
+            '<button class="pill" id="aredit" type="button" hidden>📥 기기 저장 관리</button>'
+            '<a class="pill" href="candidates.html">📋 포함 저널</a></div></div>'
             '<div class="arch" id="arch"></div><div class="arfoot" id="arfoot"></div>')
     daylist = json.dumps(days).replace("</", "<\\/")
     (SITE / "archive.html").write_text(page(f"{SITE_TITLE} · Archive", "archive", "archive", body, "",
@@ -2051,10 +2157,18 @@ def main():
         data = json.loads(out.read_text())
         if add_summaries(data["articles"]):
             out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        if not (SITE / "candidates.json").exists():   # 후보 목록이 아직 없으면 오늘 것 기준으로 만듦
+            try:
+                history = used_ids(exclude_day=d)
+                _, months, cand = pick(0, history)
+                write_candidates(cand, history, [a["id"] for a in data["articles"]], months)
+            except Exception as e:
+                log("후보 목록 저장 실패:", e)
         build_site()
         return
 
-    arts, months = pick(N_ARTICLES, used_ids(exclude_day=d))
+    history = used_ids(exclude_day=d)
+    arts, months, cand = pick(N_ARTICLES, history)
     if not arts:
         sys.exit("고를 논문이 없습니다.")
     if args.dry_run:
@@ -2062,6 +2176,10 @@ def main():
             print(f"[{i}] {a['title']}\n    {a['journal']} {a['year']} · {a['authors']}\n    {a['url']}")
         return
 
+    try:
+        write_candidates(cand, history, [a["id"] for a in arts], months)
+    except Exception as e:
+        log("후보 목록 저장 실패:", e)
     add_summaries(arts)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"date": d, "months": months, "articles": arts},
