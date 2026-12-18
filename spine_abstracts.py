@@ -1192,7 +1192,8 @@ function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
 function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
 function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
 function toggle(a,fromModal){if(!a)return;const f=favs();
- if(f[a.id])delete f[a.id];else f[a.id]=Object.assign({},a,{saved:Date.now()});
+ if(f[a.id]){if(typeof PDFKEYS!=='undefined'&&PDFKEYS.has(a.id)){if(!confirm('즐겨찾기에서 빼면 붙여 둔 PDF도 함께 지워져요. 뺄까요?'))return;
+   pdfDel(a.id).catch(()=>{});PDFKEYS.delete(a.id)}delete f[a.id]}else f[a.id]=Object.assign({},a,{saved:Date.now()});
  setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
 function paint(){const f=favs();
  document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
@@ -1485,7 +1486,18 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
  const CN='spine-daily-v7',url=d=>new URL('days/'+d+'.html',location.href).href;
  let st={v:'years',y:0,m:0,edit:false,fp:0},saved=new Set();
  async function scan(){saved=new Set();try{const c=await caches.open(CN);for(const d of DAYS)if(await c.match(url(d)))saved.add(d)}catch(e){}}
- async function usage(){try{const e=await navigator.storage.estimate();return (e.usage/1048576).toFixed(1)+'MB'}catch(e){return ''}}
+ const MB=b=>(b/1048576).toFixed(b<1048576?2:1)+'MB';
+ // 무엇이 공간을 쓰는지 나눠서 보여 줌 (PDF 저장소 · 화면 저장 · 기타)
+ async function usage(){let tot=0,det={};try{const e=await navigator.storage.estimate();tot=e.usage||0;det=e.usageDetails||{}}catch(e){}
+  let pdfN=0,pdfB=0;try{const v=await pdbReq('readonly',st=>st.getAll());const fv=favs();for(const r of v||[])if(r&&r.blob){pdfN++;pdfB+=r.blob.size}}catch(e){}
+  let orN=0,orB=0;try{const fv=favs();await pdbReq('readonly',st=>new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res();if(!fv[c.key]&&c.value&&c.value.blob){orN++;orB+=c.value.blob.size}c.continue()}}))}catch(e){}
+  let cN=0,cB=0;try{const c=await caches.open(CN);for(const k of await c.keys()){cN++;try{const r=await c.match(k);if(r&&r.type!=='opaque')cB+=(await r.clone().blob()).size}catch(x){}}}catch(e){}
+  const idb=det.indexedDB||0,cache=det.caches||0,other=Math.max(0,tot-idb-cache);
+  return `전체 ${MB(tot)} = PDF ${pdfN}개 ${MB(pdfB)}`+(orN?` (즐겨찾기에서 빠진 PDF ${orN}개 ${MB(orB)})`:'')+` · 화면 저장 ${cN}개 ${MB(cB)}`+(idb||cache?` · (브라우저 집계: 데이터 ${MB(idb)}, 캐시 ${MB(cache)}${other>1048576?', 기타 '+MB(other):''})`:'')}
+ async function cleanup(){try{const fv=favs(),ks=await pdbReq('readonly',st=>st.getAllKeys());for(const k of ks||[])if(!fv[k]){await pdfDel(k);try{PDFKEYS.delete(k)}catch(x){}}}catch(e){}
+  try{const c=await caches.open(CN);for(const k of await c.keys()){const u=new URL(k.url);const m=u.pathname.match(/days\/(\d{4}-\d{2}-\d{2})\.html$/);
+   if(!(m&&saved.has(m[1])))await c.delete(k)}}catch(e){}
+  try{for(const k of await caches.keys())if(k!==CN)await caches.delete(k)}catch(e){}}
  async function getDay(d){const c=await caches.open(CN),r=await fetch(url(d),{cache:'no-cache'});if(r.ok){await c.put(url(d),r.clone());saved.add(d)}}
  async function delDay(d){const c=await caches.open(CN);await c.delete(url(d));saved.delete(d)}
  const pad=n=>String(n).padStart(2,'0'),KDOW=['일','월','화','수','목','금','토'];
@@ -1508,7 +1520,7 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
   else if(st.v==='fav'){sub.textContent='★ 즐겨찾기한 날짜';box.innerHTML=favList();foot.textContent=''}
   else{sub.textContent=st.edit?`${st.y}년 ${st.m}월 · 날짜를 누르면 기기에 저장 ↔ 삭제`:`${st.y}년 ${st.m}월 · 날짜를 고르세요`;box.innerHTML=cal(st.y,st.m);
    const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));
-   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · 사용량 ${await usage()}</span>`
+   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><button class="pill" data-all="clean">🧹 임시 파일 정리</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · ${await usage()}</span>`
     :`<span class="use">★ 즐겨찾기한 날 · ● 기기에 저장된 날 (인터넷 없이도 열림)</span>`}}
  box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.dataset.y){st={...st,v:'months',y:+t.dataset.y}}else if(t.dataset.fav){st={...st,v:'fav',fp:0}}
@@ -1517,6 +1529,7 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
    t.classList.add('busy');try{saved.has(d)?await delDay(d):await getDay(d)}catch(err){console.log(err)}}
   paint()});
  foot.addEventListener('click',async e=>{const t=e.target.closest('[data-all]');if(!t)return;t.disabled=true;
+  if(t.dataset.all==='clean'){t.textContent='정리 중…';await cleanup();await scan();paint();return}
   const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));for(const d of ms){try{t.dataset.all==='get'?(saved.has(d)||await getDay(d)):await delDay(d)}catch(err){}}paint()});
  back.onclick=()=>{if(st.v==='cal')st={...st,v:'months',edit:false};else st={...st,v:'years'};paint()};
  edit.onclick=()=>{st.edit=!st.edit;paint()};
