@@ -1192,8 +1192,7 @@ function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
 function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
 function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
 function toggle(a,fromModal){if(!a)return;const f=favs();
- if(f[a.id]){if(typeof PDFKEYS!=='undefined'&&PDFKEYS.has(a.id)){if(!confirm('즐겨찾기에서 빼면 붙여 둔 PDF도 함께 지워져요. 뺄까요?'))return;
-   pdfDel(a.id).catch(()=>{});PDFKEYS.delete(a.id)}delete f[a.id]}else f[a.id]=Object.assign({},a,{saved:Date.now()});
+ if(f[a.id])delete f[a.id];else f[a.id]=Object.assign({},a,{saved:Date.now()});
  setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
 function paint(){const f=favs();
  document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
@@ -1489,13 +1488,14 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
  const MB=b=>(b/1048576).toFixed(b<1048576?2:1)+'MB';
  // 무엇이 공간을 쓰는지 나눠서 보여 줌 (PDF 저장소 · 화면 저장 · 기타)
  async function usage(){let tot=0,det={};try{const e=await navigator.storage.estimate();tot=e.usage||0;det=e.usageDetails||{}}catch(e){}
-  let pdfN=0,pdfB=0;try{const v=await pdbReq('readonly',st=>st.getAll());const fv=favs();for(const r of v||[])if(r&&r.blob){pdfN++;pdfB+=r.blob.size}}catch(e){}
-  let orN=0,orB=0;try{const fv=favs();await pdbReq('readonly',st=>new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res();if(!fv[c.key]&&c.value&&c.value.blob){orN++;orB+=c.value.blob.size}c.continue()}}))}catch(e){}
+  let pdfN=0,pdfB=0;try{const v=await pdbReq('readonly',st=>st.getAll());for(const r of v||[])if(r&&r.blob){pdfN++;pdfB+=r.blob.size}}catch(e){}
+  let orN=0,orB=0;try{const fv=favs();await pdbReq('readonly',st=>new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res();if(!fv[c.key]&&c.value&&c.value.blob){orN++;orB+=c.value.blob.size}c.continue()}}))}catch(e){}ORPH=orN;
   let cN=0,cB=0;try{const c=await caches.open(CN);for(const k of await c.keys()){cN++;try{const r=await c.match(k);if(r&&r.type!=='opaque')cB+=(await r.clone().blob()).size}catch(x){}}}catch(e){}
   const idb=det.indexedDB||0,cache=det.caches||0,other=Math.max(0,tot-idb-cache);
-  return `전체 ${MB(tot)} = PDF ${pdfN}개 ${MB(pdfB)}`+(orN?` (즐겨찾기에서 빠진 PDF ${orN}개 ${MB(orB)})`:'')+` · 화면 저장 ${cN}개 ${MB(cB)}`+(idb||cache?` · (브라우저 집계: 데이터 ${MB(idb)}, 캐시 ${MB(cache)}${other>1048576?', 기타 '+MB(other):''})`:'')}
- async function cleanup(){try{const fv=favs(),ks=await pdbReq('readonly',st=>st.getAllKeys());for(const k of ks||[])if(!fv[k]){await pdfDel(k);try{PDFKEYS.delete(k)}catch(x){}}}catch(e){}
-  try{const c=await caches.open(CN);for(const k of await c.keys()){const u=new URL(k.url);const m=u.pathname.match(/days\/(\d{4}-\d{2}-\d{2})\.html$/);
+  return `전체 ${MB(tot)} = PDF ${pdfN}개 ${MB(pdfB)}`+(orN?` (그중 즐겨찾기 밖 ${orN}개 ${MB(orB)})`:'')+` · 화면 저장 ${cN}개 ${MB(cB)}`+(idb||cache?` · (브라우저 집계: 데이터 ${MB(idb)}, 캐시 ${MB(cache)}${other>1048576?', 기타 '+MB(other):''})`:'')}
+ let ORPH=0;
+ async function delOrphans(){try{const fv=favs(),ks=await pdbReq('readonly',st=>st.getAllKeys());for(const k of ks||[])if(!fv[k]){await pdfDel(k);try{PDFKEYS.delete(k)}catch(x){}}}catch(e){}}
+ async function cleanup(){try{const c=await caches.open(CN);for(const k of await c.keys()){const u=new URL(k.url);const m=u.pathname.match(/days\/(\d{4}-\d{2}-\d{2})\.html$/);
    if(!(m&&saved.has(m[1])))await c.delete(k)}}catch(e){}
   try{for(const k of await caches.keys())if(k!==CN)await caches.delete(k)}catch(e){}}
  async function getDay(d){const c=await caches.open(CN),r=await fetch(url(d),{cache:'no-cache'});if(r.ok){await c.put(url(d),r.clone());saved.add(d)}}
@@ -1520,7 +1520,7 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
   else if(st.v==='fav'){sub.textContent='★ 즐겨찾기한 날짜';box.innerHTML=favList();foot.textContent=''}
   else{sub.textContent=st.edit?`${st.y}년 ${st.m}월 · 날짜를 누르면 기기에 저장 ↔ 삭제`:`${st.y}년 ${st.m}월 · 날짜를 고르세요`;box.innerHTML=cal(st.y,st.m);
    const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));
-   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><button class="pill" data-all="clean">🧹 임시 파일 정리</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · ${await usage()}</span>`
+   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><button class="pill" data-all="clean">🧹 임시 파일 정리</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · ${await usage()}</span>`+(ORPH?`<button class="pill" data-all="orph">🗑 즐겨찾기 밖 PDF ${ORPH}개 지우기</button>`:'')
     :`<span class="use">★ 즐겨찾기한 날 · ● 기기에 저장된 날 (인터넷 없이도 열림)</span>`}}
  box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.dataset.y){st={...st,v:'months',y:+t.dataset.y}}else if(t.dataset.fav){st={...st,v:'fav',fp:0}}
@@ -1529,6 +1529,8 @@ document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
    t.classList.add('busy');try{saved.has(d)?await delDay(d):await getDay(d)}catch(err){console.log(err)}}
   paint()});
  foot.addEventListener('click',async e=>{const t=e.target.closest('[data-all]');if(!t)return;t.disabled=true;
+  if(t.dataset.all==='orph'){if(!t.dataset.sure){t.dataset.sure=1;t.disabled=false;t.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent=`🗑 즐겨찾기 밖 PDF ${ORPH}개 지우기`}},3000);return}
+   t.textContent='지우는 중…';await delOrphans();paint();return}
   if(t.dataset.all==='clean'){t.textContent='정리 중…';await cleanup();await scan();paint();return}
   const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));for(const d of ms){try{t.dataset.all==='get'?(saved.has(d)||await getDay(d)):await delDay(d)}catch(err){}}paint()});
  back.onclick=()=>{if(st.v==='cal')st={...st,v:'months',edit:false};else st={...st,v:'years'};paint()};
@@ -1869,45 +1871,49 @@ def home_page(d, arts, total, ndays):
 {(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
 <button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill helpbtn" type="button">❓ 사용법</button><button class="pill updbtn only-app" type="button" disabled>✓ 최신 버전</button></div></section>
 <div class="help" id="alarm" hidden><div class="helpbox alarmbox" role="dialog" aria-label="알림 설정">
-<div class="hhead"><b>🔔 알림</b><span class="hpage">새 논문이 올라오면 알려 드려요</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
+<div class="hhead"><b>🔔 알림</b><span class="hpage">새 논문이 올라오면 알려 드립니다</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
 <div class="alrow"><span>알림 받기</span><label class="sw"><input type="checkbox" id="al-on"><i></i></label></div>
 <div class="alrow"><span>시간</span><input type="time" id="al-time" value="07:30" step="300"></div>
 <div class="alrow"><span>요일</span><div class="seg"><label><input type="radio" name="al-wk" value="0" checked><b>매일</b></label><label><input type="radio" name="al-wk" value="1"><b>평일만</b></label></div></div>
-<p class="altip">논문은 매일 아침 6시 40분~7시쯤 올라와요. 7시 이후로 맞추세요.</p>
+<p class="altip">논문은 매일 새벽 5~7시 사이에 올라옵니다. 7시 이후로 맞추십시오.</p>
 <div class="hfoot"><button class="btn al-test" type="button">미리 보기</button><button class="btn al-save" type="button">저장</button></div>
 </div></div>
 <div class="help" id="help" hidden><div class="helpbox" role="dialog" aria-label="사용법">
 <div class="hhead"><b>사용법</b><span class="hpage"></span><button class="hx" type="button" aria-label="닫기">✕</button></div>
 <div class="hcards">
 <section><h3>📰 오늘의 10편</h3><ul>
-<li>매일 아침 7시쯤 이번 달 척추 논문 10편이 새로 올라와요. 한 번 나온 논문은 다시 나오지 않아요.</li>
-<li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나와요.</li>
-<li><b>← 이전 / 다음 →</b>으로 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있어요.</li></ul></section>
+<li>매일 새벽(보통 5~7시 사이)에 척추 논문 10편이 새로 올라옵니다. 한 번 나온 논문은 다시 나오지 않습니다.</li>
+<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 139개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중 무작위로 고릅니다.</li>
+<li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
+<li><b>← 이전 / 다음 →</b>으로 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
 <section><h3>🏛 원문 보기 · 도서관</h3><ul>
-<li>첫 화면의 <b>🏛 도서관 로그인</b>을 먼저 눌러 로그인하세요. 버튼이 <b>초록색</b>이 되면 준비 끝이에요.</li>
-<li>논문 창의 <b>원문 보기 ↗</b>는 가톨릭대 도서관과 연결된 PubMed 페이지로 열려요. 거기서 원문 찾기로 구독 원문에 들어가요.</li>
-<li class="only-app">앱에서는 <b>✕ 닫기</b>를 눌러도 도서관 로그인이 유지돼요.</li></ul></section>
+<li>첫 화면의 <b>🏛 도서관 로그인</b>을 먼저 눌러 로그인하십시오. 버튼이 <b>초록색</b>이 되면 준비가 끝난 것입니다.</li>
+<li>논문 창의 <b>원문 보기 ↗</b>는 가톨릭대 도서관과 연결된 PubMed 페이지로 열립니다. 그곳에서 원문 찾기로 구독 원문에 들어갑니다.</li>
+<li class="only-app">앱에서는 <b>✕ 닫기</b>를 눌러도 도서관 로그인이 유지됩니다.</li></ul></section>
 <section><h3>📎 PDF</h3><ul>
-<li class="only-app">원문 페이지에서 PDF를 받으면 <b>다운로드/spine 10</b> 폴더에 저장되고, 그 논문에 저절로 붙어요.</li>
-<li class="not-app">PDF를 받은 뒤 논문 창의 <b>📎 PDF 저장</b>을 눌러 받은 파일을 고르면 붙어요.</li>
-<li><b>📄 PDF 열기</b>로 보고 <b>＋ / －</b>로 확대·축소해요.</li>
-<li><b>📤 보내기</b>: 메일·카카오톡·텔레그램·네이버 웍스 등으로 보내요. <b>💾 저장</b>: 원하는 곳에 파일로 저장해요.</li>
-<li>PDF는 이 기기에만 저장되고, 사이트에는 올라가지 않아요.</li></ul></section>
+<li class="only-app">원문 페이지에서 PDF를 받으면 <b>다운로드/spine 10</b> 폴더에 저장되고, 해당 논문에 자동으로 붙습니다.</li>
+<li class="not-app">PDF를 받은 뒤 논문 창의 <b>📎 PDF 저장</b>을 눌러 받은 파일을 고르면 붙습니다.</li>
+<li><b>📄 PDF 열기</b>로 보고 <b>＋ / －</b>로 확대·축소합니다.</li>
+<li><b>📤 보내기</b>: 메일·카카오톡·텔레그램·네이버 웍스 등으로 보냅니다. <b>💾 저장</b>: 원하는 곳에 파일로 저장합니다.</li>
+<li>PDF는 이 기기에만 저장되며, 사이트에는 올라가지 않습니다.</li></ul></section>
 <section><h3>☆ 즐겨찾기</h3><ul>
-<li>논문 창의 <b>☆ 즐겨찾기</b>로 담고, <b>📁 폴더</b>로 주제별로 나눠요.</li>
-<li>즐겨찾기 화면에서 폴더별로 보고, 정렬·검색할 수 있어요.</li>
-<li>즐겨찾기 화면 아래 <b>💾 백업 내보내기</b>로 즐겨찾기·폴더·PDF를 파일 하나(zip)로 저장하고, 다시 설치하거나 기기를 바꾼 뒤 <b>📂 백업 불러오기</b>로 되살려요.</li></ul></section>
+<li>논문 창의 <b>☆ 즐겨찾기</b>로 담고, <b>📁 폴더</b>로 주제별로 나눕니다.</li>
+<li>즐겨찾기 화면에서 폴더별로 보고, 정렬·검색할 수 있습니다.</li>
+<li><b>☑ 선택</b>으로 여러 편을 골라 한꺼번에 옮기거나, PDF만 지우거나, 삭제할 수 있습니다.</li>
+<li>즐겨찾기에서 빼도 PDF는 지워지지 않습니다. 그 논문을 다시 열면 PDF를 볼 수 있습니다.</li>
+<li>즐겨찾기 화면 아래 <b>💾 백업 내보내기</b>로 즐겨찾기·폴더·PDF를 파일 하나(zip)로 저장하고, 다시 설치하거나 기기를 바꾼 뒤 <b>📂 백업 불러오기</b>로 되살립니다.</li></ul></section>
 <section><h3>🔎 검색 · Archive</h3><ul>
-<li><b>Search</b>: 보관함(지금까지 나온 논문)·PubMed·OpenAlex 중 골라 검색해요.</li>
-<li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁혀요.</li>
-<li><b>Archive</b>에서 지난 날짜의 10편을 다시 볼 수 있어요.</li></ul></section>
+<li><b>Search</b>: 보관함(지금까지 나온 논문)·PubMed·OpenAlex 중 골라 검색합니다.</li>
+<li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁힙니다.</li>
+<li><b>Archive</b>에서 연도 › 월 › 달력으로 지난 날짜의 10편을 다시 보고, <b>☆ 이 날</b>로 날짜를 즐겨찾기합니다.</li>
+<li>달력의 <b>📥 기기 저장 관리</b>에서 날짜별로 기기에 저장하거나 지우고, 사용량을 항목별로 확인합니다. <b>🧹 임시 파일 정리</b>로 불필요한 파일을 지웁니다(PDF는 지우지 않습니다). 즐겨찾기 밖 PDF가 있으면 지우는 버튼이 따로 나옵니다.</li></ul></section>
 <section><h3>📱 설치 · 화면</h3><ul>
-<li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요.</li>
-<li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있어요.</li>
-<li class="only-app">첫 화면의 <b>🔔 알림</b>에서 매일 알림 시간을 정하면 "새 논문 10개가 추가되었습니다" 알림이 와요.</li>
-<li>위쪽 <b>⟳ 자동 / ▯ 세로 / ▭ 가로</b> 버튼으로 화면 방향을 고정해요.</li>
-<li>모든 화면은 스크롤 없이 한 화면이에요. 넘칠 때는 <b>◀ ▶</b>로 넘겨요.</li>
-<li class="only-app">앱 버전 <b class="appver"></b> · 새 버전이 나오면 앱을 열 때 알려 드려요. <button class="btn updchk" type="button">업데이트 확인</button></li></ul></section>
+<li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</li>
+<li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있습니다.</li>
+<li class="only-app">첫 화면의 <b>🔔 알림</b>에서 매일 알림 시간을 정하면 "새 논문 10개가 추가되었습니다" 알림이 옵니다.</li>
+<li>위쪽 <b>⟳ 자동 / ▯ 세로 / ▭ 가로</b> 버튼으로 화면 방향을 고정합니다.</li>
+<li>모든 화면은 스크롤 없이 한 화면입니다. 넘칠 때는 <b>◀ ▶</b>로 넘깁니다.</li>
+<li class="only-app">앱 버전 <b class="appver"></b> · 새 버전이 나오면 앱을 열 때 알려 드립니다. <button class="btn updchk" type="button">업데이트 확인</button></li></ul></section>
 </div>
 <div class="hfoot"><button class="btn hprev" type="button">◀ 이전</button><button class="btn hnext" type="button">다음 ▶</button></div>
 </div></div>
