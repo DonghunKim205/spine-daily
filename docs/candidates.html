@@ -350,8 +350,8 @@ html.P body[data-mode=day] .wrap{height:100%;display:flex;flex-direction:column;
  padding-top:max(14px,env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 html.P body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
 /* 세로 화면 Today: 10×1 줄, 번호 | 제목 3줄 | ☆ (저널은 눌렀을 때 창에서) */
-html.P body[data-mode=day] .grid{grid-template-columns:1fr;grid-template-rows:repeat(10,minmax(0,1fr));gap:6px}
-html.P body[data-mode=day] .card{display:grid;grid-template-columns:30px 1fr 22px;grid-template-rows:1fr 1fr;column-gap:8px;row-gap:0;padding:6px 10px 6px 8px;align-items:center}
+html.P body[data-mode=day] .grid{grid-template-columns:1fr;grid-template-rows:repeat(10,minmax(0,1fr));gap:5px}
+html.P body[data-mode=day] .card{display:grid;grid-template-columns:30px 1fr 22px;grid-template-rows:1fr 1fr;column-gap:8px;row-gap:0;padding:4px 10px 4px 8px;align-items:center}
 html.P body[data-mode=day] .card:before{height:auto;width:3px;top:0;bottom:0;right:auto}
 html.P body[data-mode=day] .card .top{display:contents}
 html.P body[data-mode=day] .card .num{grid-column:1;grid-row:1/3;font-size:17px;text-align:center}
@@ -669,7 +669,15 @@ function render(){if(!grid)return;
 <div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}${MODE==='fav'?`<button class="fold" data-fold="${i}" aria-label="폴더 옮기기" title="${esc(a.folder||'미분류')}">📁</button>`:''}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
 <div class="ttl">${esc(a.title)}</div><div class="au">${MODE==='fav'?`<b class="ftag">📁 ${esc(a.folder||'미분류')}</b> `:''}${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
 <div class="more">초록 보기 →</div></div>`).join('');
- if(empty)empty.style.display=D.length?'none':'block';pager();paint();markPdf()}
+ if(empty)empty.style.display=D.length?'none':'block';pager();paint();markPdf();fitTtl()}
+// 세로 Today: 카드 높이에 들어가는 줄 수만큼만 보여 주고, 넘치면 마지막 줄 끝에 … (줄이 반쯤 잘리지 않게)
+function fitTtl(){if(!(MODE==='day'&&document.documentElement.classList.contains('P')))return;
+ document.querySelectorAll('.grid .card .ttl').forEach(t=>{t.style.cssText='';
+  const c=t.closest('.card'),cs=getComputedStyle(c),room=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  // 3줄(글자 11px 이상)이 들어가면 3줄, 아니면 2줄은 꼭 보이게 글자를 맞춤(최소 9.5px). 넘치면 마지막 줄 끝에 …
+  let n=3,f=Math.min(12,room/(3*1.28));if(f<11){n=2;f=Math.max(9.5,Math.min(12,room/(2*1.28)))}
+  f=Math.floor(f*10)/10;t.style.fontSize=f+'px';t.style.lineHeight='1.28';t.style.webkitLineClamp=n;t.style.maxHeight=(n*f*1.28+.5)+'px'})}
+try{new ResizeObserver(()=>fitTtl()).observe(grid)}catch(e){addEventListener('resize',fitTtl)}
 function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
  return words.every(w=>s.includes(w))}
 function words(){return (q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean)}
