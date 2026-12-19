@@ -703,6 +703,8 @@ h1{margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02e
 .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;
 color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s;font-family:inherit;cursor:pointer}
+html,body{overscroll-behavior-x:none}
+body[data-mode=day] .grid{touch-action:pan-y}
 .pill:hover{background:rgba(255,255,255,.20)}.pill.off{opacity:.35;pointer-events:none}
 .pill.on{background:#fff;color:#0f172a;border-color:#fff}
 /* 홈 */
@@ -1273,6 +1275,20 @@ function fitTtl(){if(!(MODE==='day'&&document.documentElement.classList.contains
   // 3줄(글자 11px 이상)이 들어가면 3줄, 아니면 2줄은 꼭 보이게 글자를 맞춤(최소 9.5px). 넘치면 마지막 줄 끝에 …
   let n=3,f=Math.min(12,room/(3*1.28));if(f<11){n=2;f=Math.max(9.5,Math.min(12,room/(2*1.28)))}
   f=Math.floor(f*10)/10;t.style.fontSize=f+'px';t.style.lineHeight='1.28';t.style.webkitLineClamp=n;t.style.maxHeight=(n*f*1.28+.5)+'px'})}
+/* 날짜 화면: 목록을 좌우로 밀어 전날(오른쪽으로) / 다음날(왼쪽으로) */
+if(MODE==='day'&&grid)(function(){const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const reset=()=>{grid.style.transition='transform .18s ease,opacity .18s ease';grid.style.transform='';grid.style.opacity=''};
+ grid.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||(ov&&ov.classList.contains('on')))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ grid.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){const to=document.querySelector(lx<0?'.dnext':'.dprev');S.lx=lx;grid.style.transition='none';grid.style.transform=`translateX(${lx*(to?.45:.12)}px)`;grid.style.opacity=String(Math.max(.5,1-Math.abs(lx)/500))}},{passive:true});
+ grid.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const to=document.querySelector(lx<0?'.dnext':'.dprev');
+  if(to&&(Math.abs(lx)>80||(fast&&Math.abs(lx)>40))){grid.style.transition='transform .15s ease,opacity .15s ease';grid.style.transform=`translateX(${lx<0?-120:120}px)`;grid.style.opacity='0';setTimeout(()=>{location.href=to.href},120)}
+  else reset()});
+ grid.addEventListener('touchcancel',()=>{S=null;reset()});
+ addEventListener('pageshow',reset)})();
 try{new ResizeObserver(()=>fitTtl()).observe(grid)}catch(e){addEventListener('resize',fitTtl)}
 function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
  return words.every(w=>s.includes(w))}
@@ -1438,6 +1454,7 @@ window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').for
  h.querySelector('.hx').onclick=close;h.querySelector('.hprev').onclick=()=>show(i-1);
  h.querySelector('.hnext').onclick=()=>{if(i===cards.length-1)close();else show(i+1)};
  h.addEventListener('click',e=>{if(e.target===h)close()});
+ sdSwipe(h.querySelector('.helpbox'),h.querySelector('.hprev'),()=>i===cards.length-1?null:h.querySelector('.hnext'));
  document.addEventListener('keydown',e=>{if(h.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})})();
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
@@ -1836,7 +1853,23 @@ if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
  const ex=document.getElementById('ex'),im=document.getElementById('im');
  ex.onclick=()=>{exportBackup().catch(e=>{console.log(e);const m=document.getElementById('bkmsg');if(m)m.textContent='백업을 만들지 못했어요'})};
  im.onchange=()=>{const fl=im.files[0];if(!fl)return;importBackup(fl).catch(e=>console.log(e));im.value=''}}
+/* 좌우로 밀어 이전/다음 (즐겨찾기·검색·사용법·포함 저널 등 ◀ ▶ 버튼이 있는 곳 공통). 돌린 화면이면 방향을 맞춰 계산 */
+function sdSwipe(el,prev,next){if(!el)return;const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const get=f=>typeof f==='function'?f():f,ok=b=>b&&!b.disabled&&!b.classList.contains('off');
+ const reset=()=>{el.style.transition='transform .18s ease,opacity .18s ease';el.style.transform='';el.style.opacity=''};
+ el.style.touchAction='pan-y';
+ el.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||e.target.closest('input,textarea,select'))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){S.lx=lx;el.style.transition='none';el.style.transform=`translateX(${lx*(ok(get(lx<0?next:prev))?.45:.12)}px)`;el.style.opacity=String(Math.max(.55,1-Math.abs(lx)/600))}},{passive:true});
+ el.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const b=get(lx<0?next:prev);if(ok(b)&&(Math.abs(lx)>70||(fast&&Math.abs(lx)>35))){b.click();const d=lx<0?1:-1;
+   el.style.transition='none';el.style.transform=`translateX(${d*60}px)`;el.style.opacity='.35';requestAnimationFrame(()=>requestAnimationFrame(reset))}else reset()});
+ el.addEventListener('touchcancel',()=>{S=null;reset()})}
+window.sdSwipe=sdSwipe;
 const pp=document.getElementById('pprev'),pn2=document.getElementById('pnext');
+if(pp&&pn2&&grid&&(MODE==='fav'||MODE==='search'))sdSwipe(grid,pp,pn2);
 if(pp)pp.onclick=()=>{if(PG>0){PG--;render()}};
 if(pn2)pn2.onclick=async()=>{if((PG+1)*PS<D.length){PG++;render();return}
  if(CANMORE&&MODE==='search'){const before=D.length;await search(true);if(D.length>before){PG++;render()}}};
@@ -1910,12 +1943,12 @@ def page(title, mode, active, body, rel="", extra=""):
 
 
 def day_page(d, arts, prev_d, next_d, rel, active):
-    def pill(day, label):
-        return (f'<a class="pill" href="{rel}days/{day}.html">{label}</a>' if day
+    def pill(day, label, cls):
+        return (f'<a class="pill {cls}" href="{rel}days/{day}.html">{label}</a>' if day
                 else f'<span class="pill off">{label}</span>')
     body = f"""<div class="head"><div><h1>{"Today's Articles" if active == "today" else kdate(d)}</h1>
 <div class="sub">{kdate(d) if active == "today" else "Spine Daily 10"}</div></div>
-<div class="pills"><button class="pill dayfav" type="button" data-day="{d}">☆ 이 날</button>{pill(prev_d, '← 전날')}{pill(next_d, '다음날 →')}</div></div>
+<div class="pills"><button class="pill dayfav" type="button" data-day="{d}">☆ 이 날</button>{pill(prev_d, '← 전날', 'dprev')}{pill(next_d, '다음날 →', 'dnext')}</div></div>
 <div class="grid" id="grid"></div>{MODAL}"""
     data = json.dumps([dict({k: a.get(k, "") for k in
                              ("id", "doi", "title", "journal", "year", "authors", "abstract", "url", "ko")}, date=d)
@@ -1949,7 +1982,7 @@ def home_page(d, arts, total, ndays):
 <li>매일 새벽(보통 5~7시 사이)에 척추 논문 10편이 새로 올라옵니다. 한 번 나온 논문은 다시 나오지 않습니다.</li>
 <li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 140개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중 무작위로 고릅니다.</li>
 <li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
-<li><b>← 이전 / 다음 →</b>을 누르거나 창을 좌우로 밀어서 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
+<li>논문 목록을 좌우로 밀면 전날·다음날로 갑니다. 즐겨찾기·검색 결과·이 사용법도 좌우로 밀어 넘길 수 있습니다. 논문 창은 <b>← 이전 / 다음 →</b>을 누르거나 좌우로 밀어서 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
 <section><h3>🏛 원문 보기 · 도서관</h3><ul>
 <li>첫 화면의 <b>🏛 도서관 로그인</b>을 먼저 눌러 로그인하십시오. 버튼이 <b>초록색</b>이 되면 준비가 끝난 것입니다.</li>
 <li>논문 창의 <b>원문 보기 ↗</b>는 가톨릭대 도서관과 연결된 PubMed 페이지로 열립니다. 그곳에서 원문 찾기로 구독 원문에 들어갑니다.</li>
@@ -2103,6 +2136,7 @@ $('cq').addEventListener('input',e=>{q=e.target.value.trim();view='j';pg=0;paint
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));view='j';pg=0;paint()});
 $('ga').textContent=`전체 ${JL.length}`;$('gs').textContent=`척추 전문지 ${JL.filter(j=>j[1]==='S').length}`;$('go').textContent=`기타 (척추 논문만) ${JL.filter(j=>j[1]==='O').length}`;
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paint,120)});
+addEventListener('DOMContentLoaded',()=>{if(window.sdSwipe)sdSwipe(list,$('cprev'),$('cnext'))});
 paint();
 fetch('candidates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ALL=d.items||[];upd=d.updated||'';
  const keys=JL.map(j=>N(j[0]));
