@@ -54,6 +54,8 @@ h1{margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02e
 .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;
 color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s;font-family:inherit;cursor:pointer}
+html,body{overscroll-behavior-x:none}
+body[data-mode=day] .grid{touch-action:pan-y}
 .pill:hover{background:rgba(255,255,255,.20)}.pill.off{opacity:.35;pointer-events:none}
 .pill.on{background:#fff;color:#0f172a;border-color:#fff}
 /* 홈 */
@@ -525,7 +527,7 @@ html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-siz
 <nav class="nav"><a class="brand" href="../index.html"><img src="../icon-192.png" alt="">Spine Daily 10</a><div class="tabs"><a class="tab" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a class="tab" href="../today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Today</span></a><a class="tab" href="../favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>즐겨찾기</span></a><a class="tab on" href="../archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg><span>Archive</span></a><a class="tab" href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a></div><button class="orient" id="orient" type="button" aria-label="화면 방향">⟳ 자동</button></nav>
 <div class="head"><div><h1>2026년 12월 16일 수요일</h1>
 <div class="sub">Spine Daily 10</div></div>
-<div class="pills"><button class="pill dayfav" type="button" data-day="2026-12-16">☆ 이 날</button><a class="pill" href="../days/2026-12-15.html">← 전날</a><a class="pill" href="../days/2026-12-17.html">다음날 →</a></div></div>
+<div class="pills"><button class="pill dayfav" type="button" data-day="2026-12-16">☆ 이 날</button><a class="pill dprev" href="../days/2026-12-15.html">← 전날</a><a class="pill dnext" href="../days/2026-12-17.html">다음날 →</a></div></div>
 <div class="grid" id="grid"></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
 <button class="x" aria-label="닫기">×</button>
 <div class="p-top"><span class="num"></span><span class="jr"></span></div>
@@ -633,6 +635,20 @@ function fitTtl(){if(!(MODE==='day'&&document.documentElement.classList.contains
   // 3줄(글자 11px 이상)이 들어가면 3줄, 아니면 2줄은 꼭 보이게 글자를 맞춤(최소 9.5px). 넘치면 마지막 줄 끝에 …
   let n=3,f=Math.min(12,room/(3*1.28));if(f<11){n=2;f=Math.max(9.5,Math.min(12,room/(2*1.28)))}
   f=Math.floor(f*10)/10;t.style.fontSize=f+'px';t.style.lineHeight='1.28';t.style.webkitLineClamp=n;t.style.maxHeight=(n*f*1.28+.5)+'px'})}
+/* 날짜 화면: 목록을 좌우로 밀어 전날(오른쪽으로) / 다음날(왼쪽으로) */
+if(MODE==='day'&&grid)(function(){const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const reset=()=>{grid.style.transition='transform .18s ease,opacity .18s ease';grid.style.transform='';grid.style.opacity=''};
+ grid.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||(ov&&ov.classList.contains('on')))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ grid.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){const to=document.querySelector(lx<0?'.dnext':'.dprev');S.lx=lx;grid.style.transition='none';grid.style.transform=`translateX(${lx*(to?.45:.12)}px)`;grid.style.opacity=String(Math.max(.5,1-Math.abs(lx)/500))}},{passive:true});
+ grid.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const to=document.querySelector(lx<0?'.dnext':'.dprev');
+  if(to&&(Math.abs(lx)>80||(fast&&Math.abs(lx)>40))){grid.style.transition='transform .15s ease,opacity .15s ease';grid.style.transform=`translateX(${lx<0?-120:120}px)`;grid.style.opacity='0';setTimeout(()=>{location.href=to.href},120)}
+  else reset()});
+ grid.addEventListener('touchcancel',()=>{S=null;reset()});
+ addEventListener('pageshow',reset)})();
 try{new ResizeObserver(()=>fitTtl()).observe(grid)}catch(e){addEventListener('resize',fitTtl)}
 function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
  return words.every(w=>s.includes(w))}
@@ -798,6 +814,7 @@ window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').for
  h.querySelector('.hx').onclick=close;h.querySelector('.hprev').onclick=()=>show(i-1);
  h.querySelector('.hnext').onclick=()=>{if(i===cards.length-1)close();else show(i+1)};
  h.addEventListener('click',e=>{if(e.target===h)close()});
+ sdSwipe(h.querySelector('.helpbox'),h.querySelector('.hprev'),()=>i===cards.length-1?null:h.querySelector('.hnext'));
  document.addEventListener('keydown',e=>{if(h.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})})();
 function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
 if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
@@ -1196,7 +1213,23 @@ if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
  const ex=document.getElementById('ex'),im=document.getElementById('im');
  ex.onclick=()=>{exportBackup().catch(e=>{console.log(e);const m=document.getElementById('bkmsg');if(m)m.textContent='백업을 만들지 못했어요'})};
  im.onchange=()=>{const fl=im.files[0];if(!fl)return;importBackup(fl).catch(e=>console.log(e));im.value=''}}
+/* 좌우로 밀어 이전/다음 (즐겨찾기·검색·사용법·포함 저널 등 ◀ ▶ 버튼이 있는 곳 공통). 돌린 화면이면 방향을 맞춰 계산 */
+function sdSwipe(el,prev,next){if(!el)return;const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const get=f=>typeof f==='function'?f():f,ok=b=>b&&!b.disabled&&!b.classList.contains('off');
+ const reset=()=>{el.style.transition='transform .18s ease,opacity .18s ease';el.style.transform='';el.style.opacity=''};
+ el.style.touchAction='pan-y';
+ el.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||e.target.closest('input,textarea,select'))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){S.lx=lx;el.style.transition='none';el.style.transform=`translateX(${lx*(ok(get(lx<0?next:prev))?.45:.12)}px)`;el.style.opacity=String(Math.max(.55,1-Math.abs(lx)/600))}},{passive:true});
+ el.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const b=get(lx<0?next:prev);if(ok(b)&&(Math.abs(lx)>70||(fast&&Math.abs(lx)>35))){b.click();const d=lx<0?1:-1;
+   el.style.transition='none';el.style.transform=`translateX(${d*60}px)`;el.style.opacity='.35';requestAnimationFrame(()=>requestAnimationFrame(reset))}else reset()});
+ el.addEventListener('touchcancel',()=>{S=null;reset()})}
+window.sdSwipe=sdSwipe;
 const pp=document.getElementById('pprev'),pn2=document.getElementById('pnext');
+if(pp&&pn2&&grid&&(MODE==='fav'||MODE==='search'))sdSwipe(grid,pp,pn2);
 if(pp)pp.onclick=()=>{if(PG>0){PG--;render()}};
 if(pn2)pn2.onclick=async()=>{if((PG+1)*PS<D.length){PG++;render();return}
  if(CANMORE&&MODE==='search'){const before=D.length;await search(true);if(D.length>before){PG++;render()}}};
