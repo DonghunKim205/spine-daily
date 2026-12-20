@@ -531,7 +531,20 @@ html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-siz
 <div class="cstat"><select id="cg" class="csel" aria-label="분야"></select></div></div>
 <div class="csub2" id="csub2"></div>
 <div class="clist" id="clist"></div>
-<div class="pager" id="cpager"><button id="cprev" type="button">◀ 이전</button><span id="cinfo">1 / 1</span><button id="cnext" type="button">다음 ▶</button></div>
+<div class="pager" id="cpager"><button id="cprev" type="button">◀ 이전</button><span id="cinfo">1 / 1</span><button id="cnext" type="button">다음 ▶</button></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" aria-label="닫기">×</button>
+<div class="p-top"><span class="num"></span><span class="jr"></span></div>
+<div class="p-meta"></div>
+<div class="p-tools"><button class="btn sel">전체 선택</button><button class="btn cp">복사</button>
+<button class="btn pdfadd" type="button">📎 PDF 저장</button><button class="btn pdfopen" type="button" hidden>📄 PDF 열기</button>
+<button class="btn pdfdel" type="button" hidden title="이 기기에서 PDF 지우기">🗑</button>
+<input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
+<div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
+<div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
+<button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
+<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤<span class="bt">보내기</span></a><a class="btn pdfsave" download="paper.pdf" title="원하는 폴더에 파일로 저장">💾<span class="bt">저장</span></a></div><div class="pdfpages"></div></div>
 </div><style>
 .cstat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .cstat .pill.on{background:#fff;color:#0b2547;border-color:#fff}
@@ -565,7 +578,7 @@ const $=s=>document.getElementById(s),list=$('clist'),info=$('cinfo');
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const JL=JSON.parse($('jlist').textContent),GL=JSON.parse($('jgroups').textContent);   // JL: [이름, 분야 코드, PubMed 밖이면 1]
 const N=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-let ALL=[],BY=new Map(),view='j',jsel=null,grp='all',q='',pg=0,pages=1,upd='';
+let ALL=[],BY=new Map(),view='j',jsel=null,grp='all',q='',pg=0,pages=1,upd='',jpg=0;   // jpg: 저널 목록에서 보던 쪽
 function link(id){return id.startsWith('pmid:')?'https://pubmed.ncbi.nlm.nih.gov/'+id.slice(5)+'/?otool=ikrcumlib':'https://doi.org/'+id.slice(4)}
 function per(k){const cs=getComputedStyle(list),h=+cs.getPropertyValue(k)||50,gap=parseFloat(cs.rowGap)||6,box=list.clientHeight;return Math.max(1,Math.floor((box+gap)/(h+gap)))}
 function paint(){let html='',n;$('cback').hidden=view!=='p';
@@ -574,11 +587,26 @@ function paint(){let html='',n;$('cback').hidden=view!=='p';
   html=v.slice(pg*n,pg*n+n).map(j=>{const c=(BY.get(N(j[0]))||[]).length;return `<button class="crow j" type="button" data-j="${esc(j[0])}"${c?'':' disabled'}><span class="cj">${esc(j[0])}${j[2]?' <i class="cx">PubMed 밖</i>':''}</span><span class="cn">${esc(GL[j[1]]||'')} · 후보 <b>${c}</b>편</span></button>`}).join('');
   $('csub2').textContent=`${v.length}개 저널`+(upd?` · 후보 수는 ${upd} 기준`:'');if(!v.length)html='<div class="cempty">해당하는 저널이 없습니다.</div>'}
  else{const w=BY.get(N(jsel))||[];n=per('--rp');pages=Math.max(1,Math.ceil(w.length/n));pg=Math.min(pg,pages-1);
-  html=w.slice(pg*n,pg*n+n).map(x=>`<a class="crow p" href="${link(x[0])}" target="_blank" rel="noopener"><span class="ct"><b>${esc(x[1])}</b><em>${esc(x[3])}</em></span>${x[4]===2?'<span class="cbadge t">오늘</span>':x[4]===1?'<span class="cbadge">나옴</span>':''}</a>`).join('');
+  html=w.slice(pg*n,pg*n+n).map((x,k)=>`<a class="crow p" href="${link(x[0])}" data-k="${k}"><span class="ct"><b>${esc(x[1])}</b><em>${esc(x[3])}</em></span>${x[4]===2?'<span class="cbadge t">오늘</span>':x[4]===1?'<span class="cbadge">나옴</span>':''}</a>`).join('');
   $('csub2').textContent=`${jsel} · 후보 ${w.length}편`}
  list.innerHTML=html;info.textContent=(pg+1)+' / '+pages;$('cprev').disabled=pg===0;$('cnext').disabled=pg>=pages-1}
-list.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||b.disabled)return;jsel=b.dataset.j;view='p';pg=0;paint()});
-$('cback').onclick=()=>{view='j';jsel=null;pg=0;paint()};
+/* 논문을 누르면 초록 카드: 이미 나온 논문은 보관함(한글 요약 포함), 아직 안 나온 논문은 PubMed·OpenAlex 초록 */
+let ARCH=null;
+async function openCard(k){const n=per('--rp'),w=(BY.get(N(jsel))||[]).slice(pg*n,pg*n+n);if(!w[k])return;
+ $('csub2').textContent='초록 불러오는 중…';
+ if(!ARCH){ARCH={};try{for(const a of await(await fetch('all.json',{cache:'no-cache'})).json())ARCH[a.id]=a}catch(e){}}
+ const got={},pmid=w.filter(x=>!ARCH[x[0]]&&x[0].startsWith('pmid:')).map(x=>x[0].slice(5)),dois=w.filter(x=>!ARCH[x[0]]&&x[0].startsWith('doi:')).map(x=>x[0].slice(4));
+ try{if(pmid.length)for(const a of parsePM(await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:pmid.join(',')})).text()))got[a.id]=a}catch(e){}
+ try{if(dois.length){const r=await fetch('https://api.openalex.org/works?'+new URLSearchParams({filter:'doi:'+dois.map(d=>'https://doi.org/'+d).join('|'),'per-page':50,
+   select:'id,doi,display_name,publication_year,primary_location,authorships,abstract_inverted_index'}));if(r.ok)for(const a of parseOA(await r.json()))got[a.id]=a}}catch(e){}
+ const tot=(BY.get(N(jsel))||[]).length;
+ D=w.map((x,i)=>{const a=ARCH[x[0]]||got[x[0]]||{id:x[0],title:x[1],journal:x[2],year:String(x[3]||'').slice(0,4),abstract:[],url:link(x[0])};
+  return Object.assign({},a,{journal:a.journal||x[2],__n:(pg*n+i+1)+' / '+tot})});
+ paint();show(k)}
+list.addEventListener('click',e=>{const a=e.target.closest('a.crow.p');if(a){e.preventDefault();openCard(+a.dataset.k);return}});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||b.disabled)return;jsel=b.dataset.j;jpg=pg;view='p';pg=0;paint()});
+const back=()=>{view='j';jsel=null;pg=jpg;paint()};$('cback').onclick=back;
+window.sdCandBack=()=>{if(view!=='p')return false;back();return true};   // 안드로이드 뒤로 버튼
 $('cprev').onclick=()=>{if(pg>0){pg--;paint()}};$('cnext').onclick=()=>{if(pg<pages-1){pg++;paint()}};
 $('cq').addEventListener('input',e=>{q=e.target.value.trim();view='j';pg=0;paint()});
 $('cg').innerHTML=`<option value="all">전체 ${JL.length}개</option>`+Object.keys(GL).map(g=>`<option value="${g}">${esc(GL[g])} ${JL.filter(j=>j[1]===g).length}개</option>`).join('');
@@ -641,10 +669,10 @@ function askProxy(){const cur=proxyPrefix();
  const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 「원문 찾기」 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
  if(v===null)return false;const nv=normProxy(v,cur>=0?D[cur]:null);try{nv?localStorage.setItem(PKEY,nv):localStorage.removeItem(PKEY)}catch(e){}return !!nv}
 function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
-function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
+function label(i){const a=D[i];if(a.__n)return a.__n;return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
 function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
 function toggle(a,fromModal){if(!a)return;const f=favs();
- if(f[a.id])delete f[a.id];else f[a.id]=Object.assign({},a,{saved:Date.now()});
+ if(f[a.id])delete f[a.id];else{f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n}
  setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
 function paint(){const f=favs();
  document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
@@ -741,7 +769,7 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
  if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){hint.textContent='PDF 파일만 저장할 수 있어요';return}
  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
-  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
   let copied='';if(HAS_FS){try{copied=await copyToDir(a,file,(favs()[a.id]||{}).folder||'')}catch(e){console.log(e)}}
   hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`+(copied?` · 보관 폴더: ${copied}`:'');pdfBtns(a);paint();markPdf()}
  catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
@@ -749,7 +777,7 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
 function lastOpen(a){if(a&&window.SDApp)try{localStorage.setItem('sd-last-open',JSON.stringify({a,t:Date.now()}))}catch(e){}}
 function appToast(m){try{window.SDApp?SDApp.toast(m):console.log(m)}catch(e){}}
 async function attachPdf(a,file){await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
- const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+ const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
  try{if(pn&&ov.classList.contains('on')&&D[cur]&&D[cur].id===a.id){pdfBtns(a);pn.querySelector('.p-hint').textContent='📥 받은 PDF를 붙였어요'}}catch(e){}
  try{markPdf();if(typeof paint==='function')paint()}catch(e){}}
 window.sdAppPdf=async function(name){try{const r=await fetch('__app_pdf__/'+encodeURIComponent(name)+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -815,6 +843,7 @@ window.sdBack=function(){
  for(const id of ['help','alarm','kwbox']){const m=document.getElementById(id);if(m&&!m.hidden){m.hidden=true;return true}}
  const sh=document.querySelector('.sheet.on');if(sh){document.querySelectorAll('.sheet.on,.sheetbg.on').forEach(x=>x.classList.remove('on'));return true}
  if(ov&&ov.classList.contains('on')){hide();return true}
+ if(window.sdCandBack&&sdCandBack())return true
  return false};
 /* PDF 보내기: 앱이면 안드로이드 공유창, 브라우저면 기기 공유창(아이폰·안드로이드·윈도우·맥), 안 되면 파일로 내려받기 */
 function b64chunks(buf,fn){const N=786432;for(let i=0;i<buf.length;i+=N){let s='';const c=buf.subarray(i,i+N);

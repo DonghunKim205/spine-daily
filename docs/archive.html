@@ -576,10 +576,10 @@ function askProxy(){const cur=proxyPrefix();
  const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 「원문 찾기」 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
  if(v===null)return false;const nv=normProxy(v,cur>=0?D[cur]:null);try{nv?localStorage.setItem(PKEY,nv):localStorage.removeItem(PKEY)}catch(e){}return !!nv}
 function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
-function label(i){const a=D[i];return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
+function label(i){const a=D[i];if(a.__n)return a.__n;return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
 function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
 function toggle(a,fromModal){if(!a)return;const f=favs();
- if(f[a.id])delete f[a.id];else f[a.id]=Object.assign({},a,{saved:Date.now()});
+ if(f[a.id])delete f[a.id];else{f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n}
  setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
 function paint(){const f=favs();
  document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
@@ -676,7 +676,7 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
  if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){hint.textContent='PDF 파일만 저장할 수 있어요';return}
  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
-  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
   let copied='';if(HAS_FS){try{copied=await copyToDir(a,file,(favs()[a.id]||{}).folder||'')}catch(e){console.log(e)}}
   hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`+(copied?` · 보관 폴더: ${copied}`:'');pdfBtns(a);paint();markPdf()}
  catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
@@ -684,7 +684,7 @@ async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('
 function lastOpen(a){if(a&&window.SDApp)try{localStorage.setItem('sd-last-open',JSON.stringify({a,t:Date.now()}))}catch(e){}}
 function appToast(m){try{window.SDApp?SDApp.toast(m):console.log(m)}catch(e){}}
 async function attachPdf(a,file){await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
- const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});setFavs(f)}
+ const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
  try{if(pn&&ov.classList.contains('on')&&D[cur]&&D[cur].id===a.id){pdfBtns(a);pn.querySelector('.p-hint').textContent='📥 받은 PDF를 붙였어요'}}catch(e){}
  try{markPdf();if(typeof paint==='function')paint()}catch(e){}}
 window.sdAppPdf=async function(name){try{const r=await fetch('__app_pdf__/'+encodeURIComponent(name)+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
@@ -750,6 +750,7 @@ window.sdBack=function(){
  for(const id of ['help','alarm','kwbox']){const m=document.getElementById(id);if(m&&!m.hidden){m.hidden=true;return true}}
  const sh=document.querySelector('.sheet.on');if(sh){document.querySelectorAll('.sheet.on,.sheetbg.on').forEach(x=>x.classList.remove('on'));return true}
  if(ov&&ov.classList.contains('on')){hide();return true}
+ if(window.sdCandBack&&sdCandBack())return true
  return false};
 /* PDF 보내기: 앱이면 안드로이드 공유창, 브라우저면 기기 공유창(아이폰·안드로이드·윈도우·맥), 안 되면 파일로 내려받기 */
 function b64chunks(buf,fn){const N=786432;for(let i=0;i<buf.length;i+=N){let s='';const c=buf.subarray(i,i+N);
