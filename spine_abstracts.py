@@ -561,9 +561,11 @@ def gemini_models():
     return names
 
 
-def gemini(prompt, models):
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096}}).encode()
+def gemini(prompt, models, max_tokens=4096, json_mode=False):
+    gc = {"temperature": 0.3, "maxOutputTokens": max_tokens}
+    if json_mode:
+        gc["responseMimeType"] = "application/json"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc}).encode()
     for model in list(models):
         for attempt in range(3):
             try:
@@ -625,6 +627,198 @@ def add_summaries(arts):
 
 
 # ============================================================
+# 주제 50개 (사용자가 최대 3개 고르면, 하루 10편 중 무작위 3편을 그 주제 논문으로 바꿔 보여 줌)
+# ============================================================
+TOPICS = [
+    ("Degenerative cervical myelopathy & cervical decompression", r"myelopath|cervical (spondylotic|decompression|laminoplasty|laminectomy|corpectomy)|\bACDF\b|anterior cervical discectomy|OPLL|ossification of the posterior longitudinal|cervical disc arthroplasty"),
+    ("Adolescent idiopathic scoliosis", r"adolescent idiopathic scoliosis|\bAIS\b"),
+    ("Spinal cord injury & rehabilitation", r"spinal cord injur|\bSCI\b|tetrapleg|parapleg|quadripleg"),
+    ("Health policy, costs & disparities", r"cost[- ]effective|\bcosts?\b|reimburse|disparit|health ?care utili|insurance|medicare|medicaid|socioeconomic|health policy|economic"),
+    ("Minimally invasive & lateral/oblique lumbar interbody fusion", r"\b(MIS|minimally invasive)[- ]TLIF|\bOLIF\b|\bLLIF\b|\bXLIF\b|\bATP\b|lateral (lumbar )?interbody|oblique (lumbar )?interbody|prepsoas|transpsoas|minimally invasive .*fusion"),
+    ("Craniovertebral junction (odontoid, atlantoaxial, Chiari)", r"craniovertebral|odontoid|atlantoaxial|atlanto-axial|\bC1[- ]C2\b|chiari|basilar invagination|occipitocervical"),
+    ("Endoscopic lumbar discectomy", r"endoscop\w* .*discectom|\bPELD\b|full[- ]endoscop\w* .*disc|percutaneous endoscopic lumbar"),
+    ("Robotics, navigation & pedicle screw accuracy", r"robot|navigation|navigated|screw (placement )?accuracy|pedicle screw (placement|accuracy)|augmented reality"),
+    ("Sagittal alignment & spinopelvic parameters", r"sagittal (alignment|balance|vertical axis)|spinopelvic|pelvic incidence|lumbar lordosis|\bSVA\b|\bPI-LL\b|pelvic tilt"),
+    ("Chronic low back & neck pain (nonoperative)", r"(chronic|nonspecific|non-specific) (low back|neck) pain|physiotherap|exercise therap|manual therap|acupunct|chiropract|low back pain|neck pain"),
+    ("Osteoporotic vertebral fractures & vertebral augmentation", r"osteoporotic (vertebral )?(compression )?fracture|vertebroplast|kyphoplast|vertebral augmentation|\bOVCF\b|\bOVF\b"),
+    ("Patient-reported outcomes, MCID & recovery", r"patient[- ]reported|\bPROMs?\b|\bMCID\b|minimal clinically important|\bODI\b|oswestry|\bPROMIS\b|\bNDI\b|return to work"),
+    ("Spondylolisthesis", r"spondylolisthesis|spondylolysis|pars defect"),
+    ("Intradural spinal cord tumors", r"intradural|intramedullary|ependymoma|schwannoma|meningioma|spinal cord (tumou?r|astrocytoma)|nerve sheath tumou?r"),
+    ("Education, bibliometrics & AI chatbots", r"bibliometric|chatgpt|large language model|\bLLMs?\b|chatbot|residen(cy|ts?)\b|education|training program|citation analysis|gpt-4"),
+    ("Endoscopic & minimally invasive lumbar decompression", r"endoscop\w* .*(decompression|laminotomy|stenosis)|\bUBE\b|biportal|unilateral laminotomy for bilateral|minimally invasive (lumbar )?decompression|tubular"),
+    ("Spinal metastases", r"spinal metasta|metastatic spin|metastases to the spine|epidural spinal cord compression|\bSINS\b|vertebral metasta"),
+    ("Spinal cord stimulation & neuromodulation", r"spinal cord stimulat|neuromodulat|dorsal root ganglion stimulat|\bSCS\b"),
+    ("Thoracolumbar fractures", r"thoracolumbar (burst )?fracture|burst fracture|\bTLICS\b|AOSpine thoracolumbar|chance fracture"),
+    ("Bone density & osteoporosis assessment", r"bone mineral density|\bBMD\b|hounsfield|\bHU\b|\bDXA\b|\bDEXA\b|osteopor|vertebral bone quality|\bVBQ\b"),
+    ("Surgical site infection", r"surgical site infection|\bSSI\b|wound infection|postoperative infection|vancomycin powder"),
+    ("Proximal junctional kyphosis & failure", r"proximal junctional|\bPJK\b|\bPJF\b|junctional failure"),
+    ("Sacroiliac joint & pelvic fixation", r"sacroiliac|\bSIJ\b|pelvic fixation|iliac screw|S2AI|S2-alar-iliac"),
+    ("Epidural injections & radiofrequency procedures", r"epidural (steroid )?injection|transforaminal injection|radiofrequency|facet (joint )?injection|medial branch|nerve block"),
+    ("Opioid use & prescribing", r"opioid|opiate|narcotic|buprenorphine"),
+    ("Interbody cages & implant materials", r"\bcages?\b|\bPEEK\b|titanium|3D[- ]printed|implant material|porous"),
+    ("Spondylodiscitis & DISH", r"spondylodiscitis|discitis|vertebral osteomyelitis|\bDISH\b|diffuse idiopathic skeletal hyperostosis|pyogenic spond"),
+    ("Disc degeneration on imaging", r"(disc|disk) degeneration.*(MRI|imaging|pfirrmann)|pfirrmann|modic|\bMRI\b.*(disc|disk)"),
+    ("Disc degeneration biology & genetics", r"nucleus pulposus|annulus fibrosus|intervertebral disc (cell|degeneration)|(\bgenes?\b|genetic|\bmRNA|microRNA|miRNA|pyroptosis|ferroptosis|senescen|stem cells?|exosome)"),
+    ("Paraspinal muscles", r"paraspinal|multifidus|erector spinae|psoas (muscle|cross-sectional)|sarcopeni|fatty infiltration"),
+    ("Machine learning prediction models", r"machine learning|random forest|xgboost|prediction model|predictive model|nomogram|gradient boost"),
+    ("Regional anesthesia & perioperative analgesia", r"regional an(a)?esthes|erector spinae plane|\bESP block\b|thoracolumbar interfascial|\bTLIP\b|analgesi|\bERAS\b|enhanced recovery"),
+    ("Blood loss, tranexamic acid & venous thromboembolism", r"blood loss|tranexamic|\bTXA\b|transfusion|venous thromboembol|\bVTE\b|deep vein thrombosis|pulmonary embol"),
+    ("Cauda equina syndrome & spinal epidural hematoma", r"cauda equina|epidural h(a)?ematoma"),
+    ("Deep learning & image analysis", r"deep learning|convolutional|neural network|segmentation|computer vision|radiomic|artificial intelligence"),
+    ("Primary spinal bone tumors (chordoma, sarcoma)", r"chordoma|sarcoma|chondrosarcoma|osteosarcoma|giant cell tumou?r|primary (spinal|bone) tumou?r|en bloc"),
+    ("Cervical pedicle & posterior cervical screws", r"cervical pedicle screw|lateral mass screw|posterior cervical (fusion|fixation)|subaxial"),
+    ("Intraoperative neuromonitoring", r"neuromonitoring|neurophysiolog\w* monitoring|\bIONM\b|motor evoked potential|\bMEPs?\b|somatosensory evoked|\bSSEP"),
+    ("Spinal cysts (Tarlov, synovial, arachnoid)", r"tarlov|perineural cyst|synovial cyst|arachnoid (cyst|web)|juxtafacet cyst"),
+    ("Frailty", r"frail"),
+    ("Coronal alignment in adult spinal deformity", r"coronal (alignment|balance|malalignment|imbalance)|adult spinal deformity|\bASD\b"),
+    ("Vertebral body tethering", r"vertebral body tether|\bVBT\b|anterior vertebral tether"),
+    ("CSF leaks & intracranial hypotension", r"cerebrospinal fluid leak|\bCSF leak|intracranial hypotension|dural tear|durotomy|CSF-venous fistula"),
+    ("Spinal vascular malformations", r"arteriovenous (malformation|fistula)|dural arteriovenous|\bAVF\b|\bAVM\b|cavernous malformation|cavernoma|spinal vascular"),
+    ("Bone grafts & osteobiologics", r"bone graft|allograft|autograft|osteobiolog|\bBMP\b|rhBMP|demineralized bone|fusion rate"),
+    ("Early-onset scoliosis & growing rods", r"early[- ]onset scoliosis|\bEOS\b|growing rod|magnetically controlled|\bMCGR\b|\bVEPTR\b"),
+    ("Spinal tuberculosis", r"tubercul|pott'?s disease"),
+    ("Obesity", r"obes|body mass index|\bBMI\b|bariatric"),
+    ("Depression, anxiety & mental health", r"depress|anxiety|mental health|psychiatric|psycholog|catastrophi"),
+    ("Hip–spine relationship", r"hip[- ]spine|spine[- ]hip|total hip arthroplasty|\bTHA\b|hip osteoarthritis"),
+]
+_TOPIC_RE = [re.compile(p, re.I) for _, p in TOPICS]
+
+
+def rule_topics(a):
+    """제목(가중) + 초록에서 규칙으로 주제 번호 최대 3개 (Gemini가 못 붙였을 때)"""
+    title = a.get("title", "")
+    body = " ".join(t for _, t in (a.get("abstract") or []))
+    scored = []
+    for i, rx in enumerate(_TOPIC_RE, 1):
+        sc = 3 * len(rx.findall(title)) + len(rx.findall(body))
+        if sc:
+            scored.append((sc, i))
+    scored.sort(reverse=True)
+    return [i for sc, i in scored if sc >= 2][:3]
+
+
+# 후보 논문 요약 저장소: docs/papers/XX.json (XX = id 해시 끝 2자리). 한 번 요약한 논문은 다시 요약하지 않음
+BACKFILL_PER_RUN = 240     # 한 번 실행에 새로 요약할 후보 최대 수 (무료 키 한도 안에서 천천히 채움)
+BATCH = 8                  # Gemini 한 번 요청에 묶는 논문 수
+
+
+def paper_bucket(pid):
+    h = 2166136261
+    for ch in pid.encode():
+        h = ((h ^ ch) * 16777619) & 0xFFFFFFFF
+    return f"{h & 0xFF:02x}"
+
+
+def store_load():
+    st = {}
+    for f in (SITE / "papers").glob("*.json"):
+        try:
+            st.update(json.loads(f.read_text()))
+        except Exception:
+            pass
+    return st
+
+
+def store_save(st, ids):
+    """바뀐 논문이 든 묶음 파일만 다시 씀"""
+    (SITE / "papers").mkdir(parents=True, exist_ok=True)
+    for b in {paper_bucket(i) for i in ids}:
+        part = {i: v for i, v in st.items() if paper_bucket(i) == b}
+        (SITE / "papers" / f"{b}.json").write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")))
+
+
+def store_entry(a, ko="", topics=None):
+    return {"id": a["id"], "title": a.get("title", ""), "journal": a.get("journal", ""), "year": a.get("year", ""),
+            "authors": a.get("authors", ""), "abstract": a.get("abstract", []), "url": a.get("url", ""),
+            "doi": a.get("doi", "") or "", "ko": ko or a.get("ko", ""),
+            "topics": topics if topics is not None else rule_topics(a)}
+
+
+BATCH_PROMPT = """아래 척추 관련 논문 {n}편의 초록을 각각 척추 전문의가 아침에 훑어볼 수 있게 한국어로 요약하고 주제를 붙여라.
+각 논문의 요약(ko)은 반드시 아래 4줄 형식, 각 줄 1~2문장, '~했다/~이다' 체.
+배경: 연구를 한 이유와 목적
+방법: 연구 설계, 대상과 수, 비교군·주요 측정 항목
+결과: 핵심 결과 (중요한 수치·통계 포함)
+결론: 저자의 결론과 임상적 의미
+- 의학 용어는 한국어로 쓰되 필요하면 괄호 안에 영어 병기
+- 초록에 없는 내용은 지어내지 말고, 정보가 없으면 '초록에 기재 없음'
+- 주제(t)는 아래 주제 목록에서 해당 번호를 중요한 순으로 최대 3개 (없으면 빈 목록)
+- 출력은 JSON 배열 하나만: [{{"n":1,"ko":"배경: ...\\n방법: ...\\n결과: ...\\n결론: ...","t":[3,7]}}, ...]
+
+주제 목록:
+{topics}
+
+{papers}"""
+
+
+def summarize_batch(arts, models):
+    """여러 편을 한 번에 요약 → {id: (ko, [주제])}"""
+    papers = "\n\n".join(
+        f"[{k}] 제목: {a['title']}\n초록: " + " ".join(f"{l}: {t}" if l else t for l, t in a["abstract"])
+        for k, a in enumerate(arts, 1))
+    text = gemini(BATCH_PROMPT.format(n=len(arts), topics="\n".join(f"{i}. {t}" for i, (t, _) in enumerate(TOPICS, 1)),
+                                      papers=papers), models, max_tokens=8192, json_mode=True)
+    out = {}
+    try:
+        m = re.search(r"\[.*\]", text, re.S)
+        for r in json.loads(m.group(0) if m else text):
+            k = int(r.get("n", 0))
+            if 1 <= k <= len(arts) and str(r.get("ko", "")).strip():
+                t = [int(x) for x in r.get("t", []) if str(x).isdigit() and 1 <= int(x) <= len(TOPICS)][:3]
+                out[arts[k - 1]["id"]] = (str(r["ko"]).strip(), t)
+    except Exception as e:
+        log("  묶음 요약을 읽지 못함:", e)
+    return out
+
+
+def backfill(cand, st, history_arts):
+    """후보 중 아직 요약이 없는 논문을 BACKFILL_PER_RUN편까지 요약해 저장소에 넣음. 바뀐 id 목록을 돌려줌"""
+    every, extra, info = cand
+    changed = []
+    for i in every:                        # 이미 하루 10편으로 나온 논문은 그 요약을 그대로 씀
+        if i not in st and history_arts.get(i, {}).get("ko"):
+            st[i] = store_entry(history_arts[i]); changed.append(i)
+    todo = [i for i in every if i not in st]
+    random.shuffle(todo)
+    todo = todo[:BACKFILL_PER_RUN]
+    if not todo or not cfg("GEMINI_API_KEY"):
+        return changed
+    try:
+        models = gemini_models()
+    except Exception as e:
+        log("Gemini 모델 목록을 못 받음:", e)
+        return changed
+    details = {}
+    pm = [i[5:] for i in todo if i.startswith("pmid:")]
+    for k in range(0, len(pm), 100):
+        try:
+            details.update(pubmed_fetch(pm[k:k + 100]))
+        except Exception as e:
+            log("  상세 정보 일부 실패:", e)
+    details.update({i: extra[i] for i in todo if i in extra and extra[i].get("abstract")})
+    for i in todo:
+        if i not in details:               # 초록 없는 논문: 다시 시도하지 않게 표시만
+            st[i] = {"id": i, "noabs": 1}; changed.append(i)
+    arts = [details[i] for i in todo if i in details]
+    done = 0
+    for k in range(0, len(arts), BATCH):
+        if not models:
+            log("  요약 한도 소진 → 나머지는 다음 실행에")
+            break
+        if k:
+            time.sleep(13)
+        part = arts[k:k + BATCH]
+        res = summarize_batch(part, models)
+        for a in part:
+            if a["id"] in res:
+                ko, t = res[a["id"]]
+                st[a["id"]] = store_entry(a, ko, t or rule_topics(a)); changed.append(a["id"]); done += 1
+    have = sum(1 for i in every if st.get(i, {}).get("ko"))
+    log(f"후보 요약 +{done}편 → 후보 {len(every)}편 중 {have}편 요약됨")
+    return changed
+
+
+# ============================================================
 # 고르기
 # ============================================================
 def used_ids(exclude_day=None):
@@ -675,8 +869,13 @@ def pick(n, history):
         for g, q in GROUP_QUOTA:
             got = take([i for i in pool if info.get(i, [None, None, None, None, "X"])[4] == g], q)
             log(f"  {JOURNAL_GROUPS[g][0]}: {len(got)}/{q}편")
+            for a in got:
+                a["slot"] = g
             chosen += got
-        chosen += take(pool, n - len(chosen))          # 나머지(+채우지 못한 몫)는 전체에서 무작위
+        rest = take(pool, n - len(chosen))          # 나머지(+채우지 못한 몫)는 전체에서 무작위
+        for a in rest:
+            a["slot"] = "R"                          # 주제를 고른 사람에게는 이 자리가 '내 주제' 논문으로 바뀜
+        chosen += rest
         random.shuffle(chosen)
     return chosen, months, (every, extra, info)
 
@@ -703,11 +902,18 @@ def candidate_info(every, extra):
     return info
 
 
-def write_candidates(cand, history, today, months):
+def write_candidates(cand, history, today, months, st=None):
     """오늘 뽑을 때 본 후보 논문 전체 목록(제목·저널·날짜)을 candidates.json으로 저장 → 후보 논문 화면"""
     every, extra, info = cand
     today = set(today)
-    items = [[i] + info[i][:3] + [2 if i in today else 1 if i in history else 0, info[i][4]] for i in every if i in info]
+    st = st or {}
+
+    def tp(i):
+        e = st.get(i)
+        return e["topics"] if e and "topics" in e else rule_topics({"title": info[i][0]})
+    # [id, 제목, 저널, 날짜, 상태(0 후보·1 나옴·2 오늘), 분야, 주제 번호들, 한글 요약 있음]
+    items = [[i] + info[i][:3] + [2 if i in today else 1 if i in history else 0, info[i][4], tp(i),
+              1 if st.get(i, {}).get("ko") else 0] for i in every if i in info]
     (SITE / "candidates.json").write_text(json.dumps(
         {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "range": months, "items": items},
         ensure_ascii=False, separators=(",", ":")))
@@ -853,6 +1059,20 @@ background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-backg
 .btn.inst.on{background:#16a34a;color:#fff}
 .dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
 .libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+.tsel{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 4px;min-height:44px}
+.tsel.full{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tchip{font:inherit;font-size:12.5px;cursor:pointer;border:0;border-radius:999px;padding:5px 10px;background:#ccfbf1;color:#115e59;font-weight:600}
+.tchip i{font-style:normal;background:#0f766e;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-right:5px}
+.tnone{font-size:13px;color:#64748b;padding:5px 0}
+.tlist{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:8px 16px}
+.titem{font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#0f172a;font-size:13.5px;line-height:1.3;flex:none}
+.titem b{flex:none;width:24px;height:24px;border-radius:50%;background:#f1f5f9;color:#64748b;font-size:12px;display:flex;align-items:center;justify-content:center}
+.titem.on{border-color:#14b8a6;background:#f0fdfa}.titem.on b{background:#0f766e;color:#fff}
+.tnav{display:flex;align-items:center;gap:6px;margin-right:auto}.tpg{font-size:12.5px;color:#64748b;min-width:44px;text-align:center}
+.tbox{display:flex;flex-direction:column}.tbox .hfoot{align-items:center}
+html.L .tbox .altip,html.short .tbox .altip{display:none}html.L .tsel{padding:6px 14px 0;min-height:0}html.L .titem{padding:5px 8px;font-size:13px}
+.mine-tag{color:#0f766e;font-weight:800;margin-right:4px}
+.kwbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(20,184,166,.18);color:#ccfbf1;border:1px solid rgba(94,234,212,.45)}
 .helpbtn,.alarmbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
 .help{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:14px}
 .helpbox{background:#fff;color:#0f172a;border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
@@ -1398,7 +1618,7 @@ function render(){if(!grid)return;
  if(PS){const pages=Math.max(1,Math.ceil(D.length/PS));if(PG>pages-1)PG=pages-1;if(PG<0)PG=0;idx=idx.slice(PG*PS,(PG+1)*PS)}
  grid.innerHTML=idx.map(i=>[D[i],i]).map(([a,i])=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
 <div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}${MODE==='fav'?`<button class="fold" data-fold="${i}" aria-label="폴더 옮기기" title="${esc(a.folder||'미분류')}">📁</button>`:''}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
-<div class="ttl"><span class="ttlj">${esc(a.journal)}</span>${esc(a.title)}</div><div class="au">${MODE==='fav'?`<b class="ftag">📁 ${esc(a.folder||'미분류')}</b> `:''}${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
+<div class="ttl">${a.mine?`<span class="mine-tag">🎯</span>`:''}<span class="ttlj">${esc(a.journal)}</span>${esc(a.title)}</div><div class="au">${MODE==='fav'?`<b class="ftag">📁 ${esc(a.folder||'미분류')}</b> `:''}${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
 <div class="more">초록 보기 →</div></div>`).join('');
  if(empty)empty.style.display=D.length?'none':'block';pager();paint();markPdf();fitTtl()}
 // 세로 Today: 카드 높이에 들어가는 줄 수만큼만 보여 주고, 넘치면 마지막 줄 끝에 … (줄이 반쯤 잘리지 않게)
@@ -1670,7 +1890,7 @@ async function exportBackup(){const msg=document.getElementById('bkmsg');if(msg)
  try{const keys=await pdbReq('readonly',st=>st.getAllKeys()),vals=await pdbReq('readonly',st=>st.getAll());
   for(let i=0;i<keys.length;i++){const r=vals[i];if(!r||!r.blob)continue;const fn='pdf/'+String(i+1).padStart(4,'0')+'.pdf';
    files.push({name:fn,data:new Uint8Array(await r.blob.arrayBuffer())});pdfs.push({id:keys[i],file:fn,name:r.name||'',title:r.title||'',t:r.t||0})}}catch(e){console.log(e)}
- const meta={app:'spine-daily',version:3,exported:new Date().toISOString(),favs:favs(),folders:folders(),pdfs};
+ const meta={app:'spine-daily',version:4,exported:new Date().toISOString(),favs:favs(),folders:folders(),pdfs,topics:lsj('sd-topics',[]),mine:mineRecs()};
  files.unshift({name:'backup.json',data:enc.encode(JSON.stringify(meta))});
  const zip=makeZip(files),name='spine-daily-backup-'+new Date().toISOString().slice(0,10)+'.zip';
  if(window.SDApp&&SDApp.saveDownload){SDApp.shareBegin(name);b64chunks(new Uint8Array(await zip.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveDownload('application/zip')}
@@ -1681,6 +1901,7 @@ async function importBackup(fl){const msg=document.getElementById('bkmsg');let n
   else n=JSON.parse(await fl.text())}catch(e){if(msg)msg.textContent='백업 파일을 읽지 못했어요';return}
  if(!n||typeof n!=='object')return;const f=favs();
  if(n.favs||n.version){Object.assign(f,n.favs||{});setFolders(folders().concat(n.folders||[]))}else Object.assign(f,n);setFavs(f);
+ try{if(Array.isArray(n.topics)&&n.topics.length)localStorage.setItem('sd-topics',JSON.stringify(n.topics.slice(0,3)));if(n.mine&&typeof n.mine==='object')setMineRecs(Object.assign(mineRecs(),n.mine))}catch(e){}
  let np=0;
  if(zip)for(const p of n.pdfs||[]){const d=zip[p.file];if(!d)continue;const blob=new Blob([d],{type:'application/pdf'});
   try{await pdfPut(p.id,{blob,name:p.name||'paper.pdf',size:blob.size,t:p.t||Date.now(),title:p.title||''});np++}catch(e){console.log(e)}}
@@ -1778,7 +1999,7 @@ function markSel(){document.querySelectorAll('#grid .card').forEach(c=>{const a=
  document.getElementById('selmove').onclick=()=>{if(!SEL.size)return;openMove({id:'__multi__',title:SEL.size+'편 한꺼번에 옮기기'})};
 })();
 function load(){
- if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render()}
+ if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render();mineInit()}
  else if(MODE==='fav'){const all=favs(),w=words();fillFolderSel(all);
   const cf=$f('fsel').value||'__all',so=$f('fsort').value||'saved_desc';
   const yr=a=>parseInt(a.year)||0,txt2=s=>String(s||'').toLowerCase();
@@ -2020,6 +2241,66 @@ document.querySelectorAll('.libx').forEach(x=>x.onclick=()=>{try{localStorage.re
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintLib()});setInterval(paintLib,60000);paintLib();
 document.querySelectorAll('.libbtn').forEach(b=>b.addEventListener('click',()=>{const ask=()=>window.postMessage({sdLibAsk:1},location.origin);setTimeout(ask,20000);setTimeout(ask,60000)}));
 calcPS();
+
+/* ===== 🎯 내 주제 (최대 3개) : 주제 논문 위주 10편, 모자라면 공통 10편으로 채움. 기록은 이 기기에만 ===== */
+const TOPICS=__TOPICS__;
+const REL=(()=>{try{return new URL('./',document.querySelector('link[rel=manifest]').href).href}catch(e){return ''}})();   // 사이트 맨 위 주소
+function lsj(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function myTopics(){return lsj('sd-topics',[]).map(Number).filter(n=>n>=1&&n<=TOPICS.length).slice(0,3)}
+function tshort(n){return String(TOPICS[n-1]||'').split(/\s*[(&,]\s*/)[0]}
+function mineRecs(){const v=lsj('sd-mine',{});return v&&typeof v==='object'?v:{}}
+function setMineRecs(v){try{localStorage.setItem('sd-mine',JSON.stringify(v))}catch(e){}}
+function pbucket(id){let h=2166136261>>>0;for(const ch of new TextEncoder().encode(id)){h=Math.imul(h^ch,16777619)>>>0}return (h&255).toString(16).padStart(2,'0')}
+const PB={};async function paperOf(id){const b=pbucket(id);
+ if(!PB[b])PB[b]=fetch(REL+'papers/'+b+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));const e=(await PB[b])[id];return e&&!e.noabs?e:null}
+async function livePM(ids){const out={};const pm=ids.filter(i=>i.startsWith('pmid:')).map(i=>i.slice(5));
+ if(pm.length)try{for(const a of parsePM(await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:pm.join(',')})).text()))out[a.id]=a}catch(e){}return out}
+async function buildMine(day,common,topics){let C;
+ try{const r=await fetch(REL+'candidates.json',{cache:'no-cache'});if(!r.ok)return null;C=await r.json()}catch(e){return null}
+ const used=new Set(common.map(a=>a.id));for(const [d,r] of Object.entries(mineRecs()))if(d!==day)(r.ids||[]).forEach(i=>used.add(i));
+ // 주제마다 후보를 따로 모아(요약 있는 것 먼저, 그다음 무작위) 1→2→3 순서로 번갈아 뽑음 → 한 주제로 쏠리지 않게
+ const per=topics.map(()=>[]),hitOf={};
+ for(const x of C.items||[]){if(x[4]>0||used.has(x[0]))continue;const tp=(x[6]||[]).map(Number),hit=topics.filter(t=>tp.includes(t));
+  if(!hit.length)continue;hitOf[x[0]]=hit;per[topics.indexOf(hit[0])].push({x,k:(x[7]?0:1)+Math.random()*.9})}
+ per.forEach(l=>l.sort((a,b)=>a.k-b.k));
+ const top=[],seen=new Set();for(let r=0;top.length<10&&per.some(l=>l.length);r++)for(const l of per){const o=l.shift();if(o&&!seen.has(o.x[0])&&top.length<10){seen.add(o.x[0]);o.hit=hitOf[o.x[0]];top.push(o)}}
+ return {sig:topics.join(','),ids:top.map(o=>o.x[0]),why:Object.fromEntries(top.map(o=>[o.x[0],o.hit])),
+  meta:Object.fromEntries(top.map(o=>[o.x[0],[o.x[1],o.x[2],o.x[3]]]))}}
+async function mineArticles(rec,day){const ids=rec.ids||[],got={};
+ await Promise.all(ids.map(async i=>{const e=await paperOf(i);if(e)got[i]=e}));
+ const miss=ids.filter(i=>!got[i]);if(miss.length)Object.assign(got,await livePM(miss));
+ return ids.map(i=>{const m=(rec.meta||{})[i]||[],a=got[i]||{id:i,title:m[0]||'',journal:m[1]||'',year:String(m[2]||'').slice(0,4),abstract:[],url:i.startsWith('pmid:')?'https://pubmed.ncbi.nlm.nih.gov/'+i.slice(5)+'/':'https://doi.org/'+i.slice(4)};
+  return Object.assign({},a,{date:day,mine:((rec.why||{})[i]||[]).map(tshort).join(', ')||'내 주제'})})}
+let COMMON=null,VIEW=null;
+async function mineInit(){if(MODE!=='day'||!grid)return;COMMON=D.slice();const day=(COMMON[0]||{}).date;if(!day)return;
+ const t=myTopics(),recs=mineRecs(),isLatest=!document.querySelector('.dnext');let rec=recs[day];
+ if(isLatest&&t.length&&(!rec||rec.sig!==t.join(','))){const r=await buildMine(day,COMMON,t);if(r){rec=r;recs[day]=r;setMineRecs(recs)}}
+ if(rec&&t.length)applyView(rec,day)}      // 주제를 고른 사람: 내 주제 위주 10편 / 안 고른 사람: 공통 10편 그대로
+async function applyView(rec,day){const sub=document.querySelector('.head .sub');
+ const mine=await mineArticles(rec,day),need=10-mine.length;
+ const fill=COMMON.filter(a=>a.slot!=='R').concat(COMMON.filter(a=>a.slot==='R')).slice(0,Math.max(0,need));   // 모자라면 공통 10편으로
+ D=mine.concat(fill);PG=0;render();
+ if(sub)sub.textContent=mine.length?`🎯 내 주제 ${mine.length}편`+(fill.length?` + 공통 ${fill.length}편`:''):'🎯 내 주제에 맞는 새 논문이 없어 공통 10편입니다'}
+(function(){const b=document.getElementById('kwbox');if(!b)return;let sel=[],pg=0;
+ let fit=8;const per=()=>fit;addEventListener('resize',()=>{fit=8;if(!b.hidden)paint()});
+ const paint=()=>{const P=per(),pages=Math.ceil(TOPICS.length/P);pg=Math.max(0,Math.min(pages-1,pg));
+  b.querySelector('.tsel').innerHTML=sel.length?sel.map((n,i)=>`<button type="button" class="tchip" data-n="${n}"><i>${i+1}</i>${esc(tshort(n))} ✕</button>`).join('')
+   :'<span class="tnone">아래에서 관심 주제를 고르세요 (최대 3개)</span>';
+  b.querySelector('.tlist').innerHTML=TOPICS.slice(pg*P,pg*P+P).map((t,k)=>{const n=pg*P+k+1,i=sel.indexOf(n);
+   return `<button type="button" class="titem${i>=0?' on':''}" data-n="${n}"><b>${i>=0?i+1:n}</b><span>${esc(t)}</span></button>`}).join('');
+  b.querySelector('.tpg').textContent=(pg+1)+' / '+pages;
+  const l=b.querySelector('.tlist');if(l.scrollHeight>l.clientHeight+2&&P>3){fit=P-1;paint()}};
+ const open=()=>{sel=myTopics();pg=0;fit=8;b.hidden=false;paint()},close=()=>{b.hidden=true};
+ b.addEventListener('click',e=>{if(e.target===b){close();return}const x=e.target.closest('[data-n]');if(!x)return;
+  const n=+x.dataset.n,i=sel.indexOf(n);if(i>=0)sel.splice(i,1);else if(sel.length<3)sel.push(n);
+  else{const c=b.querySelector('.tsel');c.classList.remove('full');void c.offsetWidth;c.classList.add('full')}paint()});
+ b.querySelector('.hx').onclick=close;b.querySelector('.tprev').onclick=()=>{pg--;paint()};b.querySelector('.tnext').onclick=()=>{pg++;paint()};
+ b.querySelector('.kwclear').onclick=()=>{sel=[];paint()};
+ b.querySelector('.kwsave').onclick=()=>{try{localStorage.setItem('sd-topics',JSON.stringify(sel))}catch(e){}close();
+  const k=document.querySelector('.kwbtn');if(k)k.textContent=sel.length?`🎯 내 주제 ${sel.length}`:'🎯 내 주제'};
+ sdSwipe(b.querySelector('.helpbox'),b.querySelector('.tprev'),b.querySelector('.tnext'));
+ const k=document.querySelector('.kwbtn');if(k){const t=myTopics();if(t.length){k.textContent=`🎯 내 주제 ${t.length}`;k.title=t.map(tshort).join(' · ')}}
+ document.querySelectorAll('.kwbtn').forEach(x=>x.onclick=open)})();
 refreshPdfKeys().then(load);
 """
 
@@ -2071,7 +2352,7 @@ def page(title, mode, active, body, rel="", extra=""):
 <style>{CSS}</style></head><body data-mode="{mode}"><div class="wrap">
 {nav(active, rel)}
 {body}
-</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS)).replace("__LIBPM__", json.dumps(LIBRARY_PUBMED)).replace("__LIBMIN__", str(int(LIBRARY_SESSION_MIN)))}</script>
+</div>{extra}<script>{JS.replace("__ACCENTS__", json.dumps(ACCENTS)).replace("__SPINEJ__", json.dumps(SPINE_JOURNALS)).replace("__LIBPM__", json.dumps(LIBRARY_PUBMED)).replace("__LIBMIN__", str(int(LIBRARY_SESSION_MIN))).replace("__TOPICS__", json.dumps([t for t, _ in TOPICS], ensure_ascii=False))}</script>
 <script>if('serviceWorker' in navigator){{navigator.serviceWorker.register('{rel}sw.js').catch(()=>{{}})}}</script>
 </body></html>"""
 
@@ -2085,7 +2366,7 @@ def day_page(d, arts, prev_d, next_d, rel, active):
 <div class="pills"><button class="pill dayfav" type="button" data-day="{d}">☆ 이 날</button>{pill(prev_d, '← 전날', 'dprev')}{pill(next_d, '다음날 →', 'dnext')}</div></div>
 <div class="grid" id="grid"></div>{MODAL}"""
     data = json.dumps([dict({k: a.get(k, "") for k in
-                             ("id", "doi", "title", "journal", "year", "authors", "abstract", "url", "ko")}, date=d)
+                             ("id", "doi", "title", "journal", "year", "authors", "abstract", "url", "ko", "slot")}, date=d)
                        for a in arts], ensure_ascii=False).replace("</", "<\\/")
     return page(f"{SITE_TITLE} · {d}", "day", active, body, rel,
                 f'<script id="data" type="application/json">{data}</script>')
@@ -2100,7 +2381,7 @@ def home_page(d, arts, total, ndays):
 <div class="librow"><a class="pill libbtn" href="{LIBRARY_URL}" target="_blank" rel="noopener" data-label="🏛 {escape(LIBRARY_NAME)} 로그인 ↗"><span class="lt">🏛 {escape(LIBRARY_NAME)} 로그인 ↗</span></a>
 <button class="libx" type="button" hidden>로그아웃 표시</button>
 {(f'<a class="apklink" href="{ANDROID_APK_URL}">📱 <span class="lhow">안드로이드 </span>앱</a>' if ANDROID_APK_URL else "")}
-<button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill helpbtn" type="button">❓ 사용법</button><button class="pill updbtn only-app" type="button" disabled>✓ 최신 버전</button></div></section>
+<button class="pill alarmbtn only-app" type="button">🔔 알림</button><button class="pill kwbtn" type="button">🎯 내 주제</button><button class="pill helpbtn" type="button">❓ 사용법</button><button class="pill updbtn only-app" type="button" disabled>✓ 최신 버전</button></div></section>
 <div class="help" id="alarm" hidden><div class="helpbox alarmbox" role="dialog" aria-label="알림 설정">
 <div class="hhead"><b>🔔 알림</b><span class="hpage">새 논문이 올라오면 알려 드립니다</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
 <div class="alrow"><span>알림 받기</span><label class="sw"><input type="checkbox" id="al-on"><i></i></label></div>
@@ -2108,6 +2389,13 @@ def home_page(d, arts, total, ndays):
 <div class="alrow"><span>요일</span><div class="seg"><label><input type="radio" name="al-wk" value="0" checked><b>매일</b></label><label><input type="radio" name="al-wk" value="1"><b>평일만</b></label></div></div>
 <p class="altip">논문은 매일 새벽 5~7시 사이에 올라옵니다. 7시 이후로 맞추십시오.</p>
 <div class="hfoot"><button class="btn al-test" type="button">미리 보기</button><button class="btn al-save" type="button">저장</button></div>
+</div></div>
+<div class="help" id="kwbox" hidden><div class="helpbox alarmbox tbox" role="dialog" aria-label="내 주제">
+<div class="hhead"><b>🎯 내 주제</b><span class="hpage">최대 3개 · 고른 순서가 우선순위</span><button class="hx" type="button" aria-label="닫기">✕</button></div>
+<div class="tsel"></div><div class="tlist"></div>
+<p class="altip">주제를 고르면 다음부터 Today 10편이 그 주제 논문 위주로 바뀝니다. 맞는 논문이 모자라면 공통 10편으로 채우고, 주제를 모두 지우면 공통 10편으로 돌아갑니다. 주제와 기록은 이 기기에만 저장됩니다.</p>
+<div class="hfoot"><div class="tnav"><button class="btn tprev" type="button">◀</button><span class="tpg"></span><button class="btn tnext" type="button">▶</button></div>
+<button class="btn kwclear" type="button">지우기</button><button class="btn al-save kwsave" type="button">저장</button></div>
 </div></div>
 <div class="help" id="help" hidden><div class="helpbox" role="dialog" aria-label="사용법">
 <div class="hhead"><b>사용법</b><span class="hpage"></span><button class="hx" type="button" aria-label="닫기">✕</button></div>
@@ -2117,6 +2405,7 @@ def home_page(d, arts, total, ndays):
 <li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 219개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중에서 고릅니다.</li>
 <li>10편 = 척추 전문지 SCIE 2 · ESCI 1, 신경외과 SCIE 1 · ESCI 1, 정형외과 SCIE 1 · ESCI 1 + 나머지 3편은 전체에서 무작위.</li>
 <li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
+<li>첫 화면 <b>🎯 내 주제</b>에서 주제를 3개까지 고르면 Today 10편이 그 주제 논문 위주로 바뀝니다(🎯 표시). 모자라면 공통 10편으로 채웁니다.</li>
 <li>논문 목록을 좌우로 밀면 전날·다음날로 갑니다. 즐겨찾기·검색 결과·이 사용법도 좌우로 밀어 넘길 수 있습니다. 논문 창은 <b>← 이전 / 다음 →</b>을 누르거나 좌우로 밀어서 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
 <section><h3>🏛 원문 보기 · 도서관</h3><ul>
 <li>첫 화면의 <b>🏛 도서관 로그인</b>을 먼저 눌러 로그인하십시오. 버튼이 <b>초록색</b>이 되면 준비가 끝난 것입니다.</li>
@@ -2384,13 +2673,12 @@ def main():
         data = json.loads(out.read_text())
         if add_summaries(data["articles"]):
             out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
-        if not (SITE / "candidates.json").exists():   # 후보 목록이 아직 없으면 오늘 것 기준으로 만듦
-            try:
-                history = used_ids(exclude_day=d)
-                _, months, cand = pick(0, history)
-                write_candidates(cand, history, [a["id"] for a in data["articles"]], months)
-            except Exception as e:
-                log("후보 목록 저장 실패:", e)
+        try:                                   # 다시 실행하면 후보 요약을 더 채우고 후보 목록도 새로 만듦
+            history = used_ids(exclude_day=d)
+            _, months, cand = pick(0, history)
+            refresh_candidates(cand, history, data["articles"], months)
+        except Exception as e:
+            log("후보 목록 저장 실패:", e)
         build_site()
         return
 
@@ -2403,17 +2691,33 @@ def main():
             print(f"[{i}] {a['title']}\n    {a['journal']} {a['year']} · {a['authors']}\n    {a['url']}")
         return
 
-    try:
-        write_candidates(cand, history, [a["id"] for a in arts], months)
-    except Exception as e:
-        log("후보 목록 저장 실패:", e)
     add_summaries(arts)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"date": d, "months": months, "articles": arts},
                               ensure_ascii=False, indent=1))
+    try:
+        refresh_candidates(cand, history, arts, months)
+    except Exception as e:
+        log("후보 목록 저장 실패:", e)
     build_site()
     log(f"{d}: {len(arts)}편 저장, 사이트 갱신 완료")
     notify(d, arts)
+
+
+def refresh_candidates(cand, history, today_arts, months):
+    """오늘 10편과 지난 논문을 요약 저장소에 넣고, 후보 요약을 더 채운 뒤 candidates.json을 씀"""
+    st = store_load()
+    hist = {}
+    for f in (SITE / "data").glob("*.json"):
+        for a in json.loads(f.read_text())["articles"]:
+            hist[a["id"]] = a
+    changed = []
+    for a in today_arts:
+        if a.get("ko") and not st.get(a["id"], {}).get("ko"):
+            st[a["id"]] = store_entry(a); changed.append(a["id"])
+    changed += backfill(cand, st, hist)
+    store_save(st, changed)
+    write_candidates(cand, history, [a["id"] for a in today_arts], months, st)
 
 
 if __name__ == "__main__":
