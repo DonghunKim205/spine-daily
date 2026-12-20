@@ -50,20 +50,32 @@
    "ko": "배경: 기존 측방 요추체간 유합술(Extreme Lateral Interbody Fusion, XLIF)에서 방사선 노출을 줄이고 정확도를 높이기 위해 O-arm 내비게이션(Navigation) 도입의 필요성이 대두되었다.\n방법: 총 66명을 대상(O-arm 군 33명, C-arm 대조군 33명)으로 반측위 자세에서 경피적 척추경 나사못 고정과 SureTrak 장치를 이용한 O-arm 내비게이션 XLIF의 수술 시간, 실혈량, 방사선 노출량, 임상 점수를 비교했다.\n결과: 수술 시간과 실혈량은 두 군 간에 유사했으나, O-arm 군은 C-arm 대조군에 비해 방사선 노출 시간이 85% 감소(11.10초 대 72.94초)하고 방사선 조사량이 77% 감소(1.50 대 6.52 mGy)했다.\n결론: O-arm 내비게이션을 이용한 XLIF는 정확하고 정밀한 케이지 삽입을 가능하게 하며, 수술 참여자의 방사선 노출을 실질적으로 줄여주는 유용하고 신뢰할 수 있는 술기이다."
   },
   {
-   "id": "pmid:43020168",
-   "title": "Itch signal processing mechanisms and central sensitization in the spinal dorsal horn of atopic dermatitis model mice.",
-   "journal": "J Pain",
+   "id": "pmid:43152039",
+   "title": "Inpatient Spinal Cord Stimulation for Post-Laminectomy Syndrome: A Nationwide Retrospective Observational Study.",
+   "journal": "J Pain Res",
    "year": "2026",
-   "authors": "Matsuda K, Kiguchi N, Nunomura S et al.",
+   "authors": "Patel K, Enriquez KT, Ball T et al.",
    "abstract": [
     [
-     "",
-     "Although significant progress has been made in understanding the spinal mechanisms of itch, the pathophysiological mechanisms underlying chronic itch remain poorly understood. Specifically, the direct neurophysiological alterations in central itch signal processing at the whole-animal level are largely unknown. To address this research gap, we employed an in vivo electrophysiological approach to investigate pathological neurophysiological changes in the spinal dorsal horn (SDH) of an atopic dermatitis model mouse (FADS mouse). In vivo extracellular recordings revealed spontaneous firing in the superficial layer in SDH of FADS mice that was absent in healthy controls. Spontaneous activity was abolished by CNQX, an α-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid receptor (AMPAR)/kainate receptor antagonist, but not by RC-3095, a gastrin-releasing peptide receptor (GRPR) antagonist, or by anantin, a natriuretic peptide receptor A (NPRA) antagonist. In vivo patch-clamp recordings further demonstrated increased spontaneous excitatory postsynaptic currents (sEPSCs) and decreased spontaneous inhibitory postsynaptic currents (sIPSCs) in SDH neurons of FADS mice. Molecular analyses revealed increased mRNA expression of gastrin-releasing peptide (GRP) and the microglial marker Iba1. Taken together, these findings indicate that SDH neurons receive glutamate-mediated itch signals and suggest that changes in the excitatory/inhibitory (E/I) balance contribute to central sensitization under chronic itch conditions. To our knowledge, this is the first study to directly demonstrate alterations in E/I balance in a mouse model of chronic itch. PERSPECTIVE: This study found that glutamate acts as a key neurotransmitter and that alterations in E/I balance induce central sensitization in the spinal cord of an atopic dermatitis model. To our knowledge, this is the first study to directly demonstrate that changes in E/I balance induce central sensitization in a chronic itch model."
+     "INTRODUCTION",
+     "Spinal cord stimulation (SCS) is used to treat post-laminectomy syndrome (PLS), but its inpatient use remains less well characterized. We examined associations between inpatient SCS procedures and hospital outcomes among PLS admissions."
+    ],
+    [
+     "METHODS",
+     "We conducted a retrospective observational analysis of the 2016-2021 National Inpatient Sample. Hospitalizations with a principal diagnosis of PLS were grouped by the presence or absence of a coded SCS procedure during the index admission. Multivariable logistic and linear regression models adjusted for demographic, clinical, and hospital-level characteristics compared routine discharge (home or self-care), length of stay, and hospital charges. Non-elective admissions were analyzed separately."
+    ],
+    [
+     "RESULTS",
+     "An estimated 26,115 hospitalizations were identified, including 1070 (4.1%) involving SCS. SCS was associated with higher adjusted odds of routine discharge (OR, 1.96; 95% CI, 1.40-2.74; P<0.001) and shorter hospital stays (β, -1.42 days; 95% CI, -1.74 to -1.11; P<0.001). The overall adjusted difference in hospital charges was not statistically significant (β, [Formula: see text]6,166 to $17,826; P=0.34). Among non-elective admissions, SCS was associated with higher odds of routine discharge (aOR, 3.11; 95% CI, 1.22-7.90; P=0.017), shorter hospital stays (β, -2.47 days; 95% CI, -3.32 to -1.62; P<0.001), and higher hospital charges (β, $45,182; 95% CI, $12,829 to $77,535; P=0.006)."
+    ],
+    [
+     "CONCLUSIONS",
+     "Hospitalizations involving SCS were associated with higher odds of routine discharge and shorter stays, while hospital charges were higher among non-elective admissions involving SCS. These observational findings identify exciting hypotheses warranting prospective investigation."
     ]
    ],
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43020168/",
-   "doi": "10.1016/j.jpain.2026.106501",
-   "ko": "배경: 만성 가려움증의 척수 수준 병태생리와 중추 가려움 신호 처리 과정의 신경생리학적 변화를 규명하고자 했다.\n방법: 아토피 피부염 모델 마우스(FADS mouse)를 대상으로 생체 내 전기생리학적 접근(in vivo electrophysiological approach)을 활용하여 척수 후각(spinal dorsal horn, SDH)의 병리적 변화를 조사했다.\n결과: FADS 마우스의 SDH 표층에서 자발적 발화가 관찰되었고, 이는 AMPAR/kainate 수용체 길항제인 CNQX에 의해 소실되었으며, 자발적 흥분성 후시냅스 전류(sEPSC)의 증가와 억제성 후시냅스 전류(sIPSC)의 감소가 확인되었다.\n결론: 글루타메이트(glutamate)가 핵심 신경전달물질로 작용하며, 흥분성/억제성(E/I) 균형의 변화가 만성 가려움증 상태에서 중추 감작(central sensitization)을 유발한다."
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43152039/",
+   "doi": "10.2147/JPR.S640085",
+   "slot": "R"
   },
   {
    "id": "pmid:42826261",
