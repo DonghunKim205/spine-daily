@@ -285,6 +285,12 @@ MND_KEEP = ('(scoliosis[tiab] OR kyphosis[tiab] OR "spinal fusion"[tiab] OR "spi
             ' OR "Spinal Fusion"[mh] OR "Spinal Curvatures"[mh] OR "Spinal Stenosis"[mh] OR "Radiculopathy"[mh]'
             ' OR "Spinal Cord Compression"[mh] OR "Spondylosis"[mh])')
 MND_OUT = f" NOT ({MND_TERMS} NOT {MND_KEEP})"
+# 건선성·반응성·소아 관절염은 PubMed 분류상 '척추 질환' 아래라 걸려 들어옴 → 척추(축성) 침범을 다룬 논문만 남김
+PSA_TERMS = ('("Arthritis, Psoriatic"[mh] OR "psoriatic arthritis"[tiab] OR "Arthritis, Reactive"[mh]'
+             ' OR "reactive arthritis"[tiab] OR "Arthritis, Juvenile"[mh])')
+PSA_KEEP = ('(axial[tiab] OR spine[tiab] OR spinal[tiab] OR sacroiliac[tiab] OR sacroiliitis[tiab] OR vertebra*[tiab]'
+            ' OR "back pain"[tiab] OR ankylosing[tiab] OR "Spondylitis, Ankylosing"[mh] OR "Axial Spondyloarthritis"[mh])')
+MND_OUT += f" NOT ({PSA_TERMS} NOT {PSA_KEEP})"
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
