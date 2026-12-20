@@ -3,7 +3,7 @@
 spine_abstracts.py — 척추 논문 오늘의 초록 10편
 
 매일 한 번 실행하면:
-  1) 이번 달 호(출판일 기준) 척추 논문 중 10편을 무작위로 골라
+  1) 후보 척추 논문 중 분야·색인별 몫(GROUP_QUOTA)을 채우고 나머지는 무작위로 10편을 골라
   2) docs/ 폴더에 웹페이지를 만들고 (GitHub Pages가 이 폴더를 그대로 공개)
   3) 휴대폰 홈 화면에 설치할 수 있는 웹 앱(PWA)으로 보여줍니다.
 
@@ -91,6 +91,31 @@ OTHER_JOURNALS = [
     "Sci Rep", "J Clin Med", "Medicine (Baltimore)", "PLoS One",
     # 추가 (2026-12): 다학제·종합의학·신경과 주요 저널 — 척추 논문만
     "Medicina (Kaunas)", "Front Surg", "N Engl J Med", "JAMA", "Lancet", "BMJ", "Ann Intern Med", "Nat Med", "JAMA Surg", "Ann Surg", "JAMA Neurol", "Lancet Neurol", "Neurology", "JAMA Netw Open", "Yonsei Med J",
+    # 외상·척수손상·뇌졸중 (척추 관련 논문만)
+    "Injury", "J Neurotrauma", "Top Spinal Cord Inj Rehabil", "Neurotrauma Rep", "J Trauma Inj", "Trauma Surg Acute Care Open",
+    "Neural Regen Res", "Korean J Neurotrauma", "Stroke", "J Stroke",
+    # 재활의학·물리치료 (척추 관련 논문만)
+    "J Back Musculoskelet Rehabil", "Disabil Rehabil", "Arch Phys Med Rehabil", "Musculoskelet Sci Pract",
+    "Am J Phys Med Rehabil", "Physiother Theory Pract", "Musculoskeletal Care", "J Neuroeng Rehabil",
+    "Spinal Cord Ser Cases", "PM R", "J Man Manip Ther", "Chiropr Man Therap", "Ann Phys Rehabil Med", "J Rehabil Med",
+    # 골다공증 (척추골절 위주 저널만, 척추 관련 논문만)
+    "Osteoporos Int", "Arch Osteoporos", "J Bone Miner Res",
+    # 스포츠 (척추 관련 논문만)
+    "BMC Sports Sci Med Rehabil", "Front Sports Act Living", "J Funct Morphol Kinesiol", "Orthop J Sports Med",
+    # 류마티스 (척추 관련 논문만)
+    "Clin Rheumatol", "J Rheumatol", "Rheumatology (Oxford)", "RMD Open", "Rheumatol Int", "Ann Rheum Dis", "Arthritis Rheumatol", "Joint Bone Spine",
+    # 소아 정형·신경외과 (척추 관련 논문만)
+    "J Pediatr Orthop", "Childs Nerv Syst", "J Pediatr Orthop B", "J Neurosurg Pediatr",
+    # 신경과 (척추 관련 논문만)
+    "Front Neurol", "J Neurol", "BMC Neurol", "Neurol Sci", "Eur J Neurol",
+    # 영상 (척추 관련 논문만)
+    "AJNR Am J Neuroradiol", "Skeletal Radiol", "Eur J Radiol", "Eur Radiol", "Neuroradiology",
+    # 종합·일반외과 (척추 관련 논문만)
+    "Front Med (Lausanne)", "BMJ Open", "BMC Surg", "Healthcare (Basel)", "Diagnostics (Basel)", "J Robot Surg", "Ann Med", "J Int Med Res",
+    "Eur J Med Res", "BMC Med", "Int J Surg", "Intern Med", "Ir J Med Sci", "Int J Gen Med", "J Korean Med Sci",
+    "Biomedicines", "PeerJ", "Life (Basel)", "Med Sci Monit",
+    # 외상·응급, 척추 감염 (척추 관련 논문만)
+    "J Trauma Acute Care Surg", "Eur J Trauma Emerg Surg", "Am J Emerg Med", "Front Cell Infect Microbiol",
 ]
 
 # (C) PubMed에 없는 저널 — Crossref에서 가져오고, 초록이 없으면 OpenAlex에서 보충
@@ -99,6 +124,7 @@ EXTRA_JOURNALS = [
     ("Journal of Minimally Invasive Spine Surgery and Technique", True, "2508-2043"),
     ("Indian Spine Journal", True, None),
     ("Interdisciplinary Neurosurgery", False, "2214-7519"),
+    ("Indian Journal of Neurotrauma", False, "0973-0508"),
     ("Arquivos Brasileiros de Neurocirurgia", False, None),
     ("Indian Journal of Neurosurgery", False, None),
     ("Egyptian Journal of Neurosurgery", False, None),
@@ -110,6 +136,59 @@ EXTRA_JOURNALS = [
     ("Operative Techniques in Orthopaedics", False, None),
     ("Traumatology and Orthopedics of Russia", False, None),
 ]
+
+# 하루 10편 고르는 방식: 분야·색인별 몫을 먼저 채우고, 나머지는 전체에서 무작위
+#   (그 분야에 남은 후보가 없으면 그 몫도 무작위로 채움). 색인은 2026-12 Web of Science 기준.
+JOURNAL_GROUPS = {
+    "SS": ("척추 SCIE", [
+        "Eur Spine J", "Spine (Phila Pa 1976)", "Global Spine J", "Spine J", "J Neurosurg Spine",
+        "Clin Spine Surg", "Neurospine", "Spinal Cord", "J Spinal Cord Med", "JOR Spine"]),
+    "SE": ("척추 ESCI", [
+        "Spine Deform", "Int J Spine Surg", "Asian Spine J", "N Am Spine Soc J", "Spine Surg Relat Res",
+        "J Spine Surg", "J Craniovertebr Junction Spine", "Spinal Cord Ser Cases", "Top Spinal Cord Inj Rehabil",
+        "Journal of Minimally Invasive Spine Surgery and Technique", "Indian Spine Journal"]),
+    "NS": ("신경외과 SCIE", [
+        "World Neurosurg", "Neurosurgery", "J Neurosurg", "J Clin Neurosci", "Acta Neurochir (Wien)",
+        "Clin Neurol Neurosurg", "Oper Neurosurg", "Neurosurg Rev", "Neurosurg Focus", "Br J Neurosurg",
+        "Neurol India", "Turk Neurosurg", "J Neurol Surg A Cent Eur Neurosurg", "Neurochirurgie",
+        "J Korean Neurosurg Soc", "J Neurosurg Sci", "Neurosurg Clin N Am", "Neurol Med Chir (Tokyo)",
+        "J Neurosurg Pediatr", "Childs Nerv Syst"]),
+    "NE": ("신경외과 ESCI", [
+        "Brain Spine", "World Neurosurg X", "Chin Neurosurg J", "J Neurol Surg Rep", "J Neurosurg Case Lessons",
+        "Neurosurg Pract", "Korean J Neurotrauma", "Interdisciplinary Neurosurgery", "Indian Journal of Neurotrauma",
+        "Arquivos Brasileiros de Neurocirurgia", "Indian Journal of Neurosurgery", "Egyptian Journal of Neurosurgery"]),
+    "OS": ("정형외과 SCIE", [
+        "BMC Musculoskelet Disord", "J Orthop Surg Res", "Orthop Surg", "J Am Acad Orthop Surg", "J Orthop Sci",
+        "J Bone Joint Surg Am", "Int Orthop", "Arch Orthop Trauma Surg", "Orthop Traumatol Surg Res",
+        "Acta Chir Orthop Traumatol Cech", "Acta Orthop", "Acta Orthop Belg", "Acta Orthop Traumatol Turc",
+        "Acta Ortop Bras", "Bone Joint J", "Clin Orthop Relat Res", "Clin Orthop Surg", "Curr Rev Musculoskelet Med",
+        "EFORT Open Rev", "Geriatr Orthop Surg Rehabil", "HSS J", "Indian J Orthop", "Jt Dis Relat Surg",
+        "J Orthop Surg (Hong Kong)", "J Orthop Traumatol", "Oper Orthop Traumatol", "Orthopadie (Heidelb)",
+        "Orthop Clin North Am", "Orthopedics", "Z Orthop Unfall", "Injury", "J Pediatr Orthop", "J Pediatr Orthop B",
+        "Orthop J Sports Med"]),
+    "OE": ("정형외과 ESCI", [
+        "J Orthop", "J Am Acad Orthop Surg Glob Res Rev", "Adv Orthop", "Arch Bone Jt Surg", "Bone Jt Open",
+        "Bull Hosp Jt Dis (2013)", "Case Rep Orthop", "Eur J Orthop Surg Traumatol", "JBJS Essent Surg Tech",
+        "JB JS Open Access", "JBJS Rev", "Malays Orthop J", "Orthop Res Rev", "Orthop Rev (Pavia)",
+        "Rev Bras Ortop (Sao Paulo)", "SICOT J", "World J Orthop", "Minerva Orthopedics", "Techniques in Orthopaedics",
+        "Current Orthopaedic Practice", "Journal of Musculoskeletal Surgery and Research",
+        "Journal of Orthopaedics, Trauma and Rehabilitation", "Operative Techniques in Orthopaedics",
+        "Traumatology and Orthopedics of Russia"]),
+}
+GROUP_QUOTA = [("SS", 2), ("SE", 1), ("NS", 1), ("OS", 1), ("NE", 1), ("OE", 1)]   # 나머지 3편은 전체 무작위
+OTHER_GROUP = "기타 (종합·신경과·재활·통증 등)"
+
+
+def _jkey(t):
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+_GKEYS = {_jkey(j): g for g, (_, js) in JOURNAL_GROUPS.items() for j in js}
+
+
+def journal_group(name):
+    """PubMed 저널 약어나 Crossref 저널 이름 → 분야 코드 (없으면 'X')"""
+    return _GKEYS.get(_jkey(name), "X")
 
 # 척추 논문 판별: MeSH 주제어 또는 '제목'의 척추 용어
 SPINE_TITLE_TERMS = [
@@ -194,6 +273,14 @@ def eutils(endpoint, params):
 # ============================================================
 # PubMed
 # ============================================================
+# 척추가 '측정 부위'로만 나오는 논문이 많은 저널: 척추골절·척추 수술·변형 논문만 받음
+FRACTURE_ONLY_JOURNALS = ["Bone", "J Clin Densitom"]
+FRACTURE_TERMS = ('("Spinal Fractures"[mh] OR vertebral fracture*[tiab] OR spine fracture*[tiab] OR spinal fracture*[tiab]'
+                  ' OR vertebral compression[tiab] OR kyphoplasty[tiab] OR vertebroplasty[tiab] OR vertebral augmentation[tiab]'
+                  ' OR "Spinal Fusion"[mh] OR spine surgery[tiab] OR spinal surgery[tiab] OR spinal fusion[tiab]'
+                  ' OR scoliosis[tiab] OR kyphosis[tiab] OR pedicle screw*[tiab] OR "Spinal Diseases"[majr])')
+
+
 def build_queries(chunk=25):
     """PubMed는 너무 긴 검색어를 거부하므로 저널을 묶음으로 나눠 검색어 여러 개를 만듦"""
     def ta(js):
@@ -206,6 +293,8 @@ def build_queries(chunk=25):
     queries = [ta(SPINE_JOURNALS) + tail]
     for i in range(0, len(OTHER_JOURNALS), chunk):
         queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){tail}")
+    if FRACTURE_ONLY_JOURNALS:
+        queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{tail}")
     return queries
 
 
@@ -408,6 +497,8 @@ def extra_month(y, m, cache, filt=None):
                     a["abstract"] = [["", oa[a["doi"]]]]
         ok = [a for a in arts if a["abstract"]]
         log(f"  {title}: 척추 논문 {len(arts)}편 중 초록 확보 {len(ok)}편")
+        for a in ok:
+            a["src"] = title
         found.update({a["id"]: a for a in ok})
     return found
 
@@ -544,20 +635,35 @@ def pick(n, history):
     log(f"  PubMed {len(set(pm))}편 + 기타 {len(extra)}편 → 아직 안 실린 후보 {len(pool)}편")
     cache_file.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
 
+    info = candidate_info(every, extra)
     random.shuffle(pool)
-    chosen = []
-    while pool and len(chosen) < n:      # 초록이 비어 있는 경우를 대비해 조금 넉넉히 가져옴
-        k = n - len(chosen) + 3
-        batch, pool = pool[:k], pool[k:]
-        details = pubmed_fetch([i[5:] for i in batch if i.startswith("pmid:")])
-        details.update({i: extra[i] for i in batch if i in extra})
-        chosen += [details[i] for i in batch if i in details][: n - len(chosen)]
-    return chosen, months, (every, extra)
+    chosen, used = [], set()
+
+    def take(ids, want):
+        """ids(무작위 순서)에서 초록이 있는 논문을 want편까지 가져옴"""
+        got = []
+        ids = [i for i in ids if i not in used]
+        while ids and len(got) < want:      # 초록이 비어 있는 경우를 대비해 조금 넉넉히 가져옴
+            k = want - len(got) + 3
+            batch, ids = ids[:k], ids[k:]
+            used.update(batch)
+            details = pubmed_fetch([i[5:] for i in batch if i.startswith("pmid:")])
+            details.update({i: extra[i] for i in batch if i in extra})
+            got += [details[i] for i in batch if i in details][: want - len(got)]
+        return got
+
+    if n:
+        for g, q in GROUP_QUOTA:
+            got = take([i for i in pool if info.get(i, [None, None, None, None, "X"])[4] == g], q)
+            log(f"  {JOURNAL_GROUPS[g][0]}: {len(got)}/{q}편")
+            chosen += got
+        chosen += take(pool, n - len(chosen))          # 나머지(+채우지 못한 몫)는 전체에서 무작위
+        random.shuffle(chosen)
+    return chosen, months, (every, extra, info)
 
 
-def write_candidates(cand, history, today, months):
-    """오늘 뽑을 때 본 후보 논문 전체 목록(제목·저널·날짜)을 candidates.json으로 저장 → 후보 논문 화면"""
-    every, extra = cand
+def candidate_info(every, extra):
+    """후보 id → [제목, 저널, 날짜, (비움), 분야 코드] (PubMed esummary로 한꺼번에)"""
     info = {}
     pm = [i[5:] for i in every if i.startswith("pmid:")]
     for k in range(0, len(pm), 200):
@@ -570,11 +676,19 @@ def write_candidates(cand, history, today, months):
         for u in res.get("uids", []):
             d = res.get(u, {})
             info["pmid:" + u] = [clean(d.get("title", "")), d.get("source", ""),
-                                 (d.get("sortpubdate", "") or "")[:10].replace("/", "-")]
+                                 (d.get("sortpubdate", "") or "")[:10].replace("/", "-"),
+                                 None, journal_group(d.get("source", ""))]
     for i, a in extra.items():
-        info[i] = [a.get("title", ""), a.get("journal", ""), a.get("year", "")]
+        info[i] = [a.get("title", ""), a.get("journal", ""), a.get("year", ""), None,
+                    journal_group(a.get("src") or a.get("journal"))]
+    return info
+
+
+def write_candidates(cand, history, today, months):
+    """오늘 뽑을 때 본 후보 논문 전체 목록(제목·저널·날짜)을 candidates.json으로 저장 → 후보 논문 화면"""
+    every, extra, info = cand
     today = set(today)
-    items = [[i] + info[i] + [2 if i in today else 1 if i in history else 0] for i in every if i in info]
+    items = [[i] + info[i][:3] + [2 if i in today else 1 if i in history else 0, info[i][4]] for i in every if i in info]
     (SITE / "candidates.json").write_text(json.dumps(
         {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "range": months, "items": items},
         ensure_ascii=False, separators=(",", ":")))
@@ -1980,7 +2094,8 @@ def home_page(d, arts, total, ndays):
 <div class="hcards">
 <section><h3>📰 오늘의 10편</h3><ul>
 <li>매일 새벽(보통 5~7시 사이)에 척추 논문 10편이 새로 올라옵니다. 한 번 나온 논문은 다시 나오지 않습니다.</li>
-<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 140개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중 무작위로 고릅니다.</li>
+<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 219개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중에서 고릅니다.</li>
+<li>10편 = 척추 전문지 SCIE 2 · ESCI 1, 신경외과 SCIE 1 · ESCI 1, 정형외과 SCIE 1 · ESCI 1 + 나머지 3편은 전체에서 무작위.</li>
 <li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
 <li>논문 목록을 좌우로 밀면 전날·다음날로 갑니다. 즐겨찾기·검색 결과·이 사용법도 좌우로 밀어 넘길 수 있습니다. 논문 창은 <b>← 이전 / 다음 →</b>을 누르거나 좌우로 밀어서 넘기고, <b>전체 선택·복사</b>로 번역기에 붙여 넣을 수 있습니다.</li></ul></section>
 <section><h3>🏛 원문 보기 · 도서관</h3><ul>
@@ -2004,7 +2119,7 @@ def home_page(d, arts, total, ndays):
 <li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁힙니다.</li>
 <li><b>Archive</b>에서 연도 › 월 › 달력으로 지난 날짜의 10편을 다시 보고, <b>☆ 이 날</b>로 날짜를 즐겨찾기합니다.</li>
 <li>달력의 <b>📥 기기 저장 관리</b>에서 날짜별로 기기에 저장하거나 지우고, 사용량을 항목별로 확인합니다. <b>🧹 임시 파일 정리</b>로 불필요한 파일을 지웁니다(PDF는 지우지 않습니다). 즐겨찾기 밖 PDF가 있으면 지우는 버튼이 따로 나옵니다.</li>
-<li>Archive의 <b>📋 포함 저널</b>에서 논문을 고르는 140개 저널과 저널별 현재 후보 논문 수를 봅니다. 저널을 누르면 그 저널의 후보 논문이 나옵니다.</li></ul></section>
+<li>Archive의 <b>📋 포함 저널</b>에서 논문을 고르는 219개 저널과 저널별 현재 후보 논문 수를 봅니다. 저널을 누르면 그 저널의 후보 논문이 나옵니다.</li></ul></section>
 <section><h3>📱 설치 · 화면</h3><ul>
 <li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</li>
 <li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있습니다.</li>
@@ -2087,6 +2202,7 @@ placeholder="제목 · 저널 · 저자 · 초록 · 요약에서 검색" autoco
 CAND_CSS = """
 .cstat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .cstat .pill.on{background:#fff;color:#0b2547;border-color:#fff}
+.csel{font:inherit;font-size:13px;font-weight:700;color:#0b2547;background:#fff;border:0;border-radius:999px;padding:8px 12px;max-width:100%}
 .clist{--rj:42;--rp:60;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px}
 body[data-mode=cand] .ctool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 body[data-mode=cand] .ctool .sbar{flex:1 1 240px;margin:0}body[data-mode=cand] .ctool .cstat{margin:0}
@@ -2115,7 +2231,7 @@ body[data-mode=cand] .pager{display:flex}
 CAND_JS = r"""(()=>{
 const $=s=>document.getElementById(s),list=$('clist'),info=$('cinfo');
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const JL=JSON.parse($('jlist').textContent);   // [이름, 'S'=척추 전문지 | 'O'=척추 논문만, PubMed 밖이면 1]
+const JL=JSON.parse($('jlist').textContent),GL=JSON.parse($('jgroups').textContent);   // JL: [이름, 분야 코드, PubMed 밖이면 1]
 const N=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 let ALL=[],BY=new Map(),view='j',jsel=null,grp='all',q='',pg=0,pages=1,upd='';
 function link(id){return id.startsWith('pmid:')?'https://pubmed.ncbi.nlm.nih.gov/'+id.slice(5)+'/?otool=ikrcumlib':'https://doi.org/'+id.slice(4)}
@@ -2123,7 +2239,7 @@ function per(k){const cs=getComputedStyle(list),h=+cs.getPropertyValue(k)||50,ga
 function paint(){let html='',n;$('cback').hidden=view!=='p';
  if(view==='j'){let v=JL.filter(j=>grp==='all'||j[1]===grp);if(q){const w=q.toLowerCase();v=v.filter(j=>j[0].toLowerCase().includes(w))}
   n=per('--rj');pages=Math.max(1,Math.ceil(v.length/n));pg=Math.min(pg,pages-1);
-  html=v.slice(pg*n,pg*n+n).map(j=>{const c=(BY.get(N(j[0]))||[]).length;return `<button class="crow j" type="button" data-j="${esc(j[0])}"${c?'':' disabled'}><span class="cj">${esc(j[0])}${j[2]?' <i class="cx">PubMed 밖</i>':''}</span><span class="cn">${j[1]==='S'?'전체':'척추만'} · 후보 <b>${c}</b>편</span></button>`}).join('');
+  html=v.slice(pg*n,pg*n+n).map(j=>{const c=(BY.get(N(j[0]))||[]).length;return `<button class="crow j" type="button" data-j="${esc(j[0])}"${c?'':' disabled'}><span class="cj">${esc(j[0])}${j[2]?' <i class="cx">PubMed 밖</i>':''}</span><span class="cn">${esc(GL[j[1]]||'')} · 후보 <b>${c}</b>편</span></button>`}).join('');
   $('csub2').textContent=`${v.length}개 저널`+(upd?` · 후보 수는 ${upd} 기준`:'');if(!v.length)html='<div class="cempty">해당하는 저널이 없습니다.</div>'}
  else{const w=BY.get(N(jsel))||[];n=per('--rp');pages=Math.max(1,Math.ceil(w.length/n));pg=Math.min(pg,pages-1);
   html=w.slice(pg*n,pg*n+n).map(x=>`<a class="crow p" href="${link(x[0])}" target="_blank" rel="noopener"><span class="ct"><b>${esc(x[1])}</b><em>${esc(x[3])}</em></span>${x[4]===2?'<span class="cbadge t">오늘</span>':x[4]===1?'<span class="cbadge">나옴</span>':''}</a>`).join('');
@@ -2133,8 +2249,8 @@ list.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||b.
 $('cback').onclick=()=>{view='j';jsel=null;pg=0;paint()};
 $('cprev').onclick=()=>{if(pg>0){pg--;paint()}};$('cnext').onclick=()=>{if(pg<pages-1){pg++;paint()}};
 $('cq').addEventListener('input',e=>{q=e.target.value.trim();view='j';pg=0;paint()});
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));view='j';pg=0;paint()});
-$('ga').textContent=`전체 ${JL.length}`;$('gs').textContent=`척추 전문지 ${JL.filter(j=>j[1]==='S').length}`;$('go').textContent=`기타 (척추 논문만) ${JL.filter(j=>j[1]==='O').length}`;
+$('cg').innerHTML=`<option value="all">전체 ${JL.length}개</option>`+Object.keys(GL).map(g=>`<option value="${g}">${esc(GL[g])} ${JL.filter(j=>j[1]===g).length}개</option>`).join('');
+$('cg').onchange=e=>{grp=e.target.value;view='j';pg=0;paint()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paint,120)});
 addEventListener('DOMContentLoaded',()=>{if(window.sdSwipe)sdSwipe(list,$('cprev'),$('cnext'))});
 paint();
@@ -2147,18 +2263,23 @@ fetch('candidates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.j
 
 
 def candidates_page():
-    jl = ([[j, "S", 0] for j in SPINE_JOURNALS] + [[t, "S" if so else "O", 1] for t, so, _ in EXTRA_JOURNALS if so]
-          + [[j, "O", 0] for j in OTHER_JOURNALS] + [[t, "O", 1] for t, so, _ in EXTRA_JOURNALS if not so])
-    body = """<div class="head"><div><h1>포함 저널</h1><div class="sub" id="csub">매일 이 저널들의 척추 논문 중에서 무작위로 고릅니다</div></div>
+    order = {g: k for k, g in enumerate(list(JOURNAL_GROUPS) + ["X"])}
+    jl = sorted([[j, journal_group(j), 0] for j in SPINE_JOURNALS + OTHER_JOURNALS + FRACTURE_ONLY_JOURNALS]
+                + [[t, journal_group(t), 1] for t, _, _ in EXTRA_JOURNALS], key=lambda x: order[x[1]])
+    groups = {g: lab for g, (lab, _) in JOURNAL_GROUPS.items()}
+    groups["X"] = OTHER_GROUP
+    body = """<div class="head"><div><h1>포함 저널</h1><div class="sub" id="csub">분야별 몫을 채운 뒤 나머지는 무작위로 고릅니다</div></div>
 <div class="pills"><button class="pill" id="cback" type="button" hidden>← 저널 목록</button><a class="pill" href="archive.html">← Archive</a></div></div>
 <div class="ctool"><div class="sbar"><input id="cq" class="search" type="search" placeholder="저널 이름으로 찾기" autocomplete="off"></div>
-<div class="cstat"><button class="pill on" type="button" data-g="all" id="ga">전체</button><button class="pill" type="button" data-g="S" id="gs">척추 전문지</button><button class="pill" type="button" data-g="O" id="go">기타</button></div></div>
+<div class="cstat"><select id="cg" class="csel" aria-label="분야"></select></div></div>
 <div class="csub2" id="csub2"></div>
 <div class="clist" id="clist"></div>
 <div class="pager" id="cpager"><button id="cprev" type="button">◀ 이전</button><span id="cinfo">1 / 1</span><button id="cnext" type="button">다음 ▶</button></div>"""
     data = json.dumps(jl, ensure_ascii=False).replace("</", "<\\/")
+    gdata = json.dumps(groups, ensure_ascii=False)
     return page(f"{SITE_TITLE} · 포함 저널", "cand", "archive", body, "",
-                f'<style>{CAND_CSS}</style><script id="jlist" type="application/json">{data}</script><script>{CAND_JS}</script>')
+                f'<style>{CAND_CSS}</style><script id="jlist" type="application/json">{data}</script>'
+                f'<script id="jgroups" type="application/json">{gdata}</script><script>{CAND_JS}</script>')
 
 
 def build_site():
