@@ -115,7 +115,7 @@ OTHER_JOURNALS = [
     "Eur J Med Res", "BMC Med", "Int J Surg", "Intern Med", "Ir J Med Sci", "Int J Gen Med", "J Korean Med Sci",
     "Biomedicines", "PeerJ", "Life (Basel)", "Med Sci Monit",
     # 외상·응급, 척추 감염 (척추 관련 논문만)
-    "J Trauma Acute Care Surg", "Eur J Trauma Emerg Surg", "Am J Emerg Med", "Front Cell Infect Microbiol",
+    "J Trauma Acute Care Surg", "Eur J Trauma Emerg Surg", "Am J Emerg Med",
 ]
 
 # (C) PubMed에 없는 저널 — Crossref에서 가져오고, 초록이 없으면 OpenAlex에서 보충
@@ -164,7 +164,7 @@ JOURNAL_GROUPS = {
         "Acta Ortop Bras", "Bone Joint J", "Clin Orthop Relat Res", "Clin Orthop Surg", "Curr Rev Musculoskelet Med",
         "EFORT Open Rev", "Geriatr Orthop Surg Rehabil", "HSS J", "Indian J Orthop", "Jt Dis Relat Surg",
         "J Orthop Surg (Hong Kong)", "J Orthop Traumatol", "Oper Orthop Traumatol", "Orthopadie (Heidelb)",
-        "Orthop Clin North Am", "Orthopedics", "Z Orthop Unfall", "Injury", "J Pediatr Orthop", "J Pediatr Orthop B",
+        "Orthop Clin North Am", "Orthopedics", "Z Orthop Unfall", "J Pediatr Orthop", "J Pediatr Orthop B",
         "Orthop J Sports Med"]),
     "OE": ("정형외과 ESCI", [
         "J Orthop", "J Am Acad Orthop Surg Glob Res Rev", "Adv Orthop", "Arch Bone Jt Surg", "Bone Jt Open",
@@ -275,6 +275,23 @@ def eutils(endpoint, params):
 # ============================================================
 # 척추가 '측정 부위'로만 나오는 논문이 많은 저널: 척추골절·척추 수술·변형 논문만 받음
 FRACTURE_ONLY_JOURNALS = ["Bone", "J Clin Densitom"]
+# 척추 전문지가 아닌 저널에서는 운동신경 질환(루게릭병·척수성 근위축증 등) 논문을 뺌
+#   (단, 측만·유합·척수병증·신경근병증·협착 등 척추 질환과 함께 다룬 논문은 남김)
+MND_TERMS = ('("Motor Neuron Disease"[mh] OR amyotrophic[tiab] OR "motor neuron disease"[tiab] OR "motor neurone disease"[tiab]'
+             ' OR "motor neuron diseases"[tiab] OR "spinal muscular atrophy"[tiab] OR spinobulbar[tiab] OR bulbospinal[tiab]'
+             ' OR "Kennedy disease"[tiab])')
+MND_KEEP = ('(scoliosis[tiab] OR kyphosis[tiab] OR "spinal fusion"[tiab] OR "spine surgery"[tiab] OR "spinal surgery"[tiab]'
+            ' OR myelopathy[tiab] OR radiculopathy[tiab] OR spondyl*[tiab] OR stenosis[tiab] OR "disc herniation"[tiab]'
+            ' OR "Spinal Fusion"[mh] OR "Spinal Curvatures"[mh] OR "Spinal Stenosis"[mh] OR "Radiculopathy"[mh]'
+            ' OR "Spinal Cord Compression"[mh] OR "Spondylosis"[mh])')
+MND_OUT = f" NOT ({MND_TERMS} NOT {MND_KEEP})"
+# 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
+INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
+INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
+                   ' OR discitis[tiab] OR osteomyelitis[tiab] OR abscess*[tiab] OR tubercul*[tiab] OR brucell*[tiab]'
+                   ' OR meningitis[tiab] OR ventriculitis[tiab] OR sepsis[tiab] OR septic[tiab] OR pathogen*[tiab]'
+                   ' OR "Infections"[mh] OR "Spondylitis"[mh] OR "Discitis"[mh] OR "Epidural Abscess"[mh]'
+                   ' OR "Surgical Wound Infection"[mh] OR "Tuberculosis, Spinal"[mh] OR "Osteomyelitis"[mh] OR "Meningitis"[mh])')
 FRACTURE_TERMS = ('("Spinal Fractures"[mh] OR vertebral fracture*[tiab] OR spine fracture*[tiab] OR spinal fracture*[tiab]'
                   ' OR vertebral compression[tiab] OR kyphoplasty[tiab] OR vertebroplasty[tiab] OR vertebral augmentation[tiab]'
                   ' OR "Spinal Fusion"[mh] OR spine surgery[tiab] OR spinal surgery[tiab] OR spinal fusion[tiab]'
@@ -292,9 +309,11 @@ def build_queries(chunk=25):
     tail = " AND hasabstract NOT (" + " OR ".join(f'"{t}"[pt]' for t in EXCLUDE_TYPES) + ")"
     queries = [ta(SPINE_JOURNALS) + tail]
     for i in range(0, len(OTHER_JOURNALS), chunk):
-        queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){tail}")
+        queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){MND_OUT}{tail}")
     if FRACTURE_ONLY_JOURNALS:
-        queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{tail}")
+        queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{MND_OUT}{tail}")
+    if INFECTION_ONLY_JOURNALS:
+        queries.append(f"{ta(INFECTION_ONLY_JOURNALS)} AND ({spine}) AND {INFECTION_TERMS}{MND_OUT}{tail}")
     return queries
 
 
@@ -2280,7 +2299,7 @@ fetch('candidates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.j
 
 def candidates_page():
     order = {g: k for k, g in enumerate(list(JOURNAL_GROUPS) + ["X"])}
-    jl = sorted([[j, journal_group(j), 0] for j in SPINE_JOURNALS + OTHER_JOURNALS + FRACTURE_ONLY_JOURNALS]
+    jl = sorted([[j, journal_group(j), 0] for j in SPINE_JOURNALS + OTHER_JOURNALS + FRACTURE_ONLY_JOURNALS + INFECTION_ONLY_JOURNALS]
                 + [[t, journal_group(t), 1] for t, _, _ in EXTRA_JOURNALS], key=lambda x: order[x[1]])
     groups = {g: lab for g, (lab, _) in JOURNAL_GROUPS.items()}
     groups["X"] = OTHER_GROUP
