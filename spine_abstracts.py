@@ -297,6 +297,9 @@ REGION_ONLY = ('("incisional hernia"[ti] OR "lumbar hernia"[ti] OR "abdominal wa
 REGION_KEEP = ('(spine[tiab] OR "spinal surgery"[tiab] OR "spine surgery"[tiab] OR vertebra*[tiab] OR "disc herniation"[tiab]'
                ' OR spondyl*[tiab] OR myelopathy[tiab] OR radiculopathy[tiab] OR laminectomy[tiab] OR "spinal fusion"[tiab])')
 MND_OUT += f" NOT ({REGION_ONLY} NOT {REGION_KEEP})"
+# 가려움(소양증)·아토피 피부염 연구는 '척수 후각' 등으로 걸려 들어와도 척추외과·통증 조절과 무관 → 뺌
+ITCH_TERMS = '(itch*[tiab] OR pruritus[tiab] OR pruritic[tiab] OR pruritogen*[tiab] OR "atopic dermatitis"[tiab] OR "Pruritus"[mh])'
+MND_OUT += f" NOT {ITCH_TERMS}"
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
