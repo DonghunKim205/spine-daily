@@ -1,0 +1,265 @@
+{
+ "date": "2026-12-21",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:42879435",
+   "title": "Transcutaneous spinal cord stimulation for functional recovery in individuals with hereditary spastic paraplegia: Protocol for a pilot clinical trial.",
+   "journal": "PLoS One",
+   "year": "2026",
+   "authors": "Pandey VK, Elliott HM, Sharp AG et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Hereditary spastic paraplegia (HSP) is a rare genetic neurodegenerative disorder characterized by progressive lower-extremity spasticity, weakness, and gait impairment resulting from corticospinal tract degeneration. With no disease-modifying therapies available, novel strategies to improve motor function are needed. Transcutaneous spinal cord stimulation (tSCS) is a non-invasive neuromodulation approach that may improve motor function but has not been prospectively evaluated in HSP. This study will assess the safety, feasibility, and preliminary efficacy of repeated tSCS in adults with HSP."
+    ],
+    [
+     "METHODS AND ANALYSIS",
+     "This prospective, open-label, single-arm pilot trial will enroll 15 adults with HSP. Participants will receive 16 tSCS sessions over 8 weeks targeting the lower thoracic and upper lumbar vertebral levels, followed by an 8-week follow-up. Outcomes will assess gait performance, spasticity, disease severity, mobility, walking endurance, muscle strength, 3D gait biomechanics, electromyography, and HSP-specific patient-reported measures. Exploratory blood-based neurodegenerative biomarkers and metabolomic and lipidomic profiles will investigate potential biological correlates of treatment response. Assessments will occur at baseline and weeks 4, 8, and 16. Feasibility and safety will be evaluated through recruitment, retention, adherence, and adverse events."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42879435/",
+   "doi": "10.1371/journal.pone.0359948",
+   "ko": "배경: 유전성 경직성 하반신마비(HSP) 환자의 운동 기능 회복을 위해 비침습적 신경조절술인 경피적 척수 자극술(tSCS)의 안전성과 타당성을 평가하고자 했다.\n방법: 15명의 성인 HSP 환자를 대상으로 8주간 16회의 tSCS를 시행한 후 8주간 추적 관찰하는 전향적 공개 단일군 파일럿 임상시험 프로토콜이다.\n결과: 초록에 기재 없음 (본문은 임상시험 프로토콜로 핵심 결과 및 수치는 기재되어 있지 않다).\n결론: 본 연구는 HSP 환자에서 tSCS의 안전성, 타당성, 예비 유효성 및 잠재적 생물학적 상관관계를 평가하기 위한 기초 자료를 제공할 것이다."
+  },
+  {
+   "id": "pmid:42263857",
+   "title": "The value of recovery after spinal cord injury: long-term healthcare costs in relation to home time in a population-based cohort.",
+   "journal": "Spine J",
+   "year": "2026",
+   "authors": "Lozano CS, Karthikeyan V, Haas B et al.",
+   "abstract": [
+    [
+     "BACKGROUND CONTEXT",
+     "Traumatic spinal cord injury (SCI) is associated with substantial long-term healthcare utilization. While prior studies have quantified costs, few have contextualized expenditures in relation to patient-centered recovery and healthcare value."
+    ],
+    [
+     "PURPOSE",
+     "To characterize 5-year longitudinal healthcare cost following traumatic SCI, estimate phenotype-specific cost trajectories, and evaluate healthcare value by integrating costs with days alive and at home (DAH)."
+    ],
+    [
+     "STUDY DESIGN/SETTING",
+     "Population-based retrospective cohort study using linked administrative health data from Ontario, Canada."
+    ],
+    [
+     "PATIENT SAMPLE",
+     "Adults (≥18 years) presenting to trauma centers with acute traumatic SCI between 2009 and 2023 (n=614)."
+    ],
+    [
+     "OUTCOME MEASURES",
+     "Total direct healthcare costs over 5 years; DAH within 2 years (DAH-2y); change in Functional Independence Measure (FIM) motor score during inpatient rehabilitation."
+    ],
+    [
+     "METHODS",
+     "Multisector healthcare costs were ascertained from provincial single-payer records using validated person-level costing algorithms. Longitudinal costs were modeled using generalized estimating equations with a gamma distribution and log link. Five-year phenotype-specific population-averaged costs were estimated via marginal standardization. Healthcare value was assessed by integrating 2-year costs with DAH-2y using cost-per-DAH metrics and modeling of the association between DAH and total costs using multivariable gamma regression. Associations between FIM motor improvement and costs were also evaluated."
+    ],
+    [
+     "RESULTS",
+     "Healthcare spending was heavily front-loaded, with median total costs of CA$78,572 in the first 30 days following SCI and declining to < $10,000 annually after year 1. Median 5-year cumulative costs were $204,924 (interquartile range [IQR] $112,357-$367,952). Adjusted 5-year population-averaged costs varied substantially by phenotype, ranging from $440,383 for complete cervical injuries to $191,273 for incomplete lumbar injuries. Cost differentials by injury completeness were most pronounced within the first 2 years and attenuated thereafter. Median DAH-2y was 603 days (IQR: 229-664). Greater DAH-2y was independently associated with lower 2-year costs (10% reduction per 100 additional days; cost-ratio 0.90, 95% CI: 0.87-0.92; p<.001). Among patients with DAH>0, median spending intensity was $268 per DAH (IQR: $155-$515) and varying by phenotype ($577 per DAH for complete cervical vs $228 for incomplete cervical injuries). Greater improvement in FIM motor score was independently associated with lower 1-year costs (0.86% reduction per point; p<.001)."
+    ],
+    [
+     "CONCLUSIONS",
+     "Long-term healthcare expenditures after traumatic SCI vary substantially by injury phenotype and are concentrated early after injury. Integrating costs with DAH and functional recovery reframes resource use through a value-based lens relative to patient-centered outcomes."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42263857/",
+   "doi": "10.1016/j.spinee.2026.06.007",
+   "ko": "배경: 외상성 척추손상(traumatic SCI) 환자의 장기 의료 비용을 파악하고, 환자 중심의 회복 지표인 재택 일수(DAH)를 결합하여 의료 가치를 평가하고자 했다.\n방법: 캐나다 온타리오주의 행정 건강 데이터를 활용한 인구 기반 후향적 코호트 연구로, 2009년부터 2023년까지 급성 외상성 척추손상으로 내원한 18세 이상 성인 환자 614명을 대상으로 5년간의 직접 의료 비용, 2년 내 재택 일수(DAH-2y), FIM 운동 점수 변화를 분석했다.\n결과: 첫 30일간 중앙값 78,572 캐나다달러(CA$)의 비용이 발생하여 초기 의료 지출이 컸으며, 5년 누적 비용 중앙값은 204,924 CA$였고, 완전 경수 손상군이 440,383 CA$로 가장 높았다. 2년 내 재택 일수(DAH-2y) 증가 및 입원 재활 중 기능적 독립성 측정(FIM) 운동 점수의 향상은 2년 및 1년 의료 비용 감소와 독립적인 연관성을 보였다.\n결론: 외상성 척추손상 이후의 장기 의료 비용은 손상 양상에 따라 크게 다르며 부상 초기인 전반부에 집중된다. 의료 비용을 재택 일수 및 기능적 회복과 통합하는 것은 환자 중심 결과에 기반한 가치 중심의 자원 이용 평가를 가능하게 한다."
+  },
+  {
+   "id": "pmid:42960464",
+   "title": "Surgical Treatment of Pyogenic Spondylodiscitis: Is Intradiscal Debridement Necessary?",
+   "journal": "Global Spine J",
+   "year": "2026",
+   "authors": "Alkassm E, Matt M, Berger B et al.",
+   "abstract": [
+    [
+     "",
+     "Study DesignRetrospective Cohort Study.ObjectivesTo investigate the role of intradiscal debridement and fusion in the surgical treatment of pyogenic spondylodiscitis.MethodsPertinent clinical and imaging data were retrospectively analyzed for 147 consecutive patients who underwent surgery for primary pyogenic spondylodiscitis with (DF) vs. without discectomy/fusion (noDF) between 2016 and 2023.Results84/129 (65.1%) patients with mono-site infections (cervical: 21, thoracic: 38, lumbosacral: 70) underwent DF surgery, whereas 45 (34.9%) had noDF surgery. DF and noDF patients did not differ significantly with respect to age, sex, septic presentation, ASA score, admission KPS and MRC grade, or paravertebral abscess. DF patients had a higher incidence of epidural empyema (p = 0.005), and DF surgery was more often performed in cases with severe vertebral body destruction and for non-thoracic spondylodiscitis (statistical trends only). (Antibiotic) treatment duration, hospital stay, mortality, and complication rates did not differ significantly between the DF and noDF groups. 18 patients had multi-site infections. Treatment duration, complication rates, and outcomes did not vary with the surgical strategy. Complications requiring revision surgery occurred in 19.7% of patients. CTCAE grade ≥3 medical complications were seen in 19.0%. There were 9 (6.1%) in-hospital deaths, and 3-month mortality was 15/140 (10.7%).ConclusionsTreatment duration, outcomes and complication rates did not vary significantly between DF and noDF patients, while the respective patient cohorts were relatively well balanced with respect to many clinical characteristics. These data suggest that surgery without routine intradiscal debridement may be a reasonable option in carefully selected patients with spondylodiscitis."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42960464/",
+   "doi": "10.1177/21925682261494609",
+   "ko": "배경: 화농성 척추디스크염(pyogenic spondylodiscitis) 수술적 치료에서 추간판 절제술 및 유합술(intradiscal debridement and fusion)의 역할을 알아보고자 했다.\n방법: 2016년부터 2023년까지 원발성 화농성 척추디스크염으로 수술받은 환자 147명을 대상으로 디스크 절제/유합술(DF군, 84명)과 비시술군(noDF군, 45명 등)의 임상 및 영상 데이터를 후향적 코호트 분석했다.\n결과: 항생제 치료 기간, 재원 기간, 사망률, 합병증 발생률은 DF군과 noDF군 간에 유의미한 차이가 없었으며, 재수술이 필요한 합병증은 19.7%, 3개월 사망률은 10.7%(15/140명)였다.\n결론: 환자 코호트가 임상적으로 잘 균형 잡힌 상태에서 두 군 간 결과의 차이가 없었으므로, 신중히 선택된 환자에서는 루틴한 추간판 절제술을 생략하는 수술이 합리적인 선택일 수 있다."
+  },
+  {
+   "id": "pmid:41537661",
+   "title": "Factors Associated With Failure of Symptomatic Relief After Single-Level Posterior Cervical Foraminotomy for Unilateral Radiculopathy.",
+   "journal": "Oper Neurosurg",
+   "year": "2026",
+   "authors": "Ansari D, Bethel JA, Greeneway GP et al.",
+   "abstract": [
+    [
+     "BACKGROUND AND OBJECTIVES",
+     "Posterior cervical foraminotomy (PCF) is a motion-sparing treatment for cervical radiculopathy with rates of symptomatic pain relief similar to anterior cervical diskectomy in patients with persistent symptoms despite nonsurgical management. Although the operation is effective in well-selected patients, some who undergo PCF do not show significant symptomatic improvement, and objective radiographic parameters to identify these patients would assist with operative planning. We sought to determine the radiographic, demographic, and operative factors that are associated with failure to achieve the minimum clinically important difference (MCID) in visual analog scale neck or arm pain after PCF."
+    ],
+    [
+     "METHODS",
+     "This was a retrospective case-control study at a tertiary academic center. All adult patients undergoing single-level PCF for unilateral radicular arm or neck pain were identified, and their preoperative imaging, comorbidities, physical examination, and postoperative outcomes were reviewed. Patients undergoing additional concurrent procedures were excluded. Radiographic parameters included disk space height, foraminal and nerve root dimensions, and facet joint degeneration. Univariate and multivariate logistic regression analyses were performed to identify characteristics associated with the primary outcome, failure to reach the MCID in visual analog scale arm or neck pain, based on presenting symptom."
+    ],
+    [
+     "RESULTS",
+     "A total of 106 patients met criteria for analysis, of whom 77 (72.6%) met the MCID for symptomatic relief, and 29 (27.4%) did not. Multivariate regression revealed factors associated with achieving the MCID were increasing disk space height, increasing foraminal height, and increasing extraforaminal nerve root width. Factors negatively associated with achieving the MCID included smoking and increasing number of reported allergies."
+    ],
+    [
+     "CONCLUSION",
+     "In this retrospective analysis, disk height loss was independently associated with lower rates of symptomatic relief after foraminotomy. Given that this is a surgically modifiable parameter, surgeons may instead opt for anterior cervical diskectomy followed by fusion or arthroplasty in this specific patient population."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41537661/",
+   "doi": "10.1227/ons.0000000000001904",
+   "ko": "배경: 단일 레벨 후방 경추 추간공절제술(posterior cervical foraminotomy, PCF) 후 증상 완화 실패와 연관된 방사선학적, 인구통계학적, 수술적 요인을 파악하고자 했다.\n방법: 3차 대학병원에서 단일 레벨 PCF를 받은 성인 환자 106명을 대상으로 한 후향적 환자-대조군 연구로, 시각통증척도(VAS)의 최소임상적중요차이(MCID) 달성 여부를 분석했다.\n결과: 106명 중 77명(72.6%)은 MCID를 달성했고 29명(27.4%)은 달성하지 못했으며, 디스크 높이·추간공 높이·신경근 너비의 증가는 MCID 달성과 연관된 반면 흡연과 알레르기 수의 증가는 부정적 연관을 보였다.\n결론: 디스크 높이 감소는 수술 후 증상 완화 실패와 독립적으로 연관되어 있으며, 이 경우 집도의는 전방경추유합술이나 인공디스크치환술을 선택할 수 있다."
+  },
+  {
+   "id": "pmid:41974418",
+   "title": "Clinical study on the treatment of complex sacral fractures with lumbopelvic fixation.",
+   "journal": "Orthop Traumatol Surg Res",
+   "year": "2026",
+   "authors": "Tian J, Zhao X, Wang Z et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To explore the efficacy of lumbopelvic internal fixation in the treatment of complex sacral fractures."
+    ],
+    [
+     "METHODS",
+     "A retrospective analysis was conducted on 39 patients with complex sacral fractures admitted between 2012 and 2024, including 3 cases of Denis Zone I, 20 cases of Denis Zone II, and 16 cases of Denis Zone III. There were 8 cases of Tile B type and 31 cases of Tile C type. All patients underwent open reduction and lumbopelvic internal fixation, decompression was performed in those with sacral nerve compression. The therapeutic effect was evaluated using the Majeed score at the final follow-up and the Gibbons score before surgery and at the final follow-up."
+    ],
+    [
+     "RESULTS",
+     "All 39 patients were followed up for 12-73 months (mean 42.2 months), with a fracture healing time of 6-13 months (mean 10.6 months). The Majeed score at the final follow-up was 79.3 ± 14.8, including 17 excellent cases, 13 good cases, 7 fair cases, and 2 poor cases. The Gibbons score at the final follow-up was significantly better than that before surgery, with a statistically significant difference (Z = -3.674, P < 0.05)."
+    ],
+    [
+     "CONCLUSION",
+     "Lumbopelvic internal fixation is an effective method for the treatment of complex sacral fractures, achieving satisfactory reduction and fixation. Early decompression is recommended for patients with sacral nerve injury and compression."
+    ],
+    [
+     "LEVEL OF EVIDENCE",
+     "IV; Therapeutic retrospective case series."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41974418/",
+   "doi": "10.1016/j.otsr.2026.104700",
+   "ko": "배경: 복잡성 천골 골절(complex sacral fracture) 치료에 있어 요골반 내부 고정술(lumbopelvic internal fixation)의 유효성을 탐색하고자 했다.\n방법: 2012년부터 2024년까지 복잡성 천골 골절 환자 39명을 대상으로 후향적 분석을 진행했으며, 모든 환자에게 개방성 정복술 및 요골반 내부 고정술을 시행하고 마지드 점수(Majeed score)와 기븐스 점수(Gibbons score)로 치료 효과를 평가했다.\n결과: 평균 42.2개월의 추시 결과 최종 마지드 점수는 79.3±14.8점이었고, 기븐스 점수는 수술 전에 비해 통계적으로 유의하게 개선되었다(Z = -3.674, P < 0.05).\n결론: 요골반 내부 고정술은 복잡성 천골 골절 치료에 효과적인 방법이며, 천골 신경 손상 및 압박이 있는 환자에게는 조기 감압술이 권장된다."
+  },
+  {
+   "id": "pmid:43119880",
+   "title": "Does Consulting Clinicians on Pillow Recommendation Help for Neck Pain Symptoms? Analysis of a Survey-Based Study.",
+   "journal": "Int J Spine Surg",
+   "year": "2026",
+   "authors": "Gebeyehu TF, Teague JM, Shahabi K et al.",
+   "abstract": [
+    [
+     "BACKGROUND/OBJECTIVES",
+     "Neck pain is a common presentation in clinical practice, yet pillow- and sleep-related factors remain understudied. This study aimed to assess how often patients with neck pain consult health care professionals about pillow selection and whether patients found the consultation useful."
+    ],
+    [
+     "METHODS",
+     "A cross-sectional online survey was distributed via the National Spine Health Foundation's website, email, and social media from October 2025 to March 2026. Eligible participants were adults aged ≥21 years. The survey captured demographics, body mass index, neck pain status (none, occasional, and current), pain severity (0-10 scale), whether respondents had consulted a health care professional about pillow choice, and if so, whether they found the information useful. χ 2/Fisher exact tests assessed associations between consultation, perceived usefulness, and neck pain status."
+    ],
+    [
+     "RESULTS",
+     "Of 905 respondents, 432 (48.3%) reported current neck pain, and 223 (24.9%) reported occasional neck pain. Among 820 respondents answering the consultation question, 13.3% (109) indicated consulting about pillows, and 44.0% found the information useful; perceived usefulness was not significantly associated with neck pain status (P = 0.4478). Among respondents who did not consult a health care professional about pillow recommendations (711), 71% had current neck pain (χ² = 16.3, P < 0.0001)."
+    ],
+    [
+     "CONCLUSION",
+     "Despite the high prevalence of neck pain, consultation with health care professionals about pillow selection is uncommon, and when it occurs, it is often not perceived as useful. These findings highlight a gap in clinical communication and an underexplored area of neck pain management, warranting further evidence-based, individualized pillow counseling research."
+    ],
+    [
+     "CLINICAL RELEVANCE",
+     "Physicians and health care professionals should incorporate consultation about pillow choice and related symptoms for patients with neck pain. They should also equip themselves with knowledge of the subject matter."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43119880/",
+   "doi": "10.14444/9004",
+   "ko": "배경: 목 통증 환자에서 베개 선택 및 수면 관련 요인에 대한 의료진 상담 빈도와 유용성을 평가하고자 했다.\n방법: 21세 이상 성인 905명을 대상으로 온라인 설문조사를 시행한 단면 연구(cross-sectional study)이며, 인구통계, 목 통증 상태, 베개 상담 여부 및 유용성을 조사했다.\n결과: 응답자의 13.3%만이 베개에 대해 상담했으며 그중 44.0%만 유용하다고 느꼈고, 상담을 받지 않은 집단의 71%가 현재 목 통증을 겪고 있었다(P < 0.0001).\n결론: 목 통증 환자에서 베개 선택 상담은 드물고 유용성 인식도 낮아, 향후 근거 기반의 개별화된 베개 상담에 대한 연구와 임상적 소통 개선이 필요하다."
+  },
+  {
+   "id": "pmid:43019561",
+   "title": "Urinary Tract Infection, Asymptomatic Bacteriuria, and Perioperative Decision-Making in Spine Surgery.",
+   "journal": "JBJS Rev",
+   "year": "2026",
+   "authors": "Lazkani A, Batrash F, Jasti S et al.",
+   "abstract": [
+    [
+     "",
+     "Preoperative urinary screening should focus on symptom-based treatment, delaying surgery until symptoms have resolved. Do not screen for or treat asymptomatic bacteriuria and do not cancel surgery for a positive dipstick or urine culture alone because treatment adds antimicrobial harm without lowering surgical site infection. Spinal instrumentation raises the consequences of a postoperative infection but does not definitively lower the preoperative treatment threshold because the reported association between urinary and surgical site infection is inconsistent. Reserve targeted screening and individualized perioperative planning (catheter strategy, selective urology or infectious disease input, and closer postoperative surveillance) for high-risk patients such as those with neurogenic bladder, chronic catheterization, recurrent urinary tract infection, resistant organisms, or prolonged hospitalization. Prevent postoperative urinary tract infection through catheter stewardship with early removal and daily review of necessity, proactive recognition of postoperative urinary retention, antibiotic prophylaxis limited to no more than 24 hours after wound closure, and treatment of symptomatic infection only."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43019561/",
+   "doi": "10.2106/JBJS.RVW.26.00178",
+   "ko": "배경: 척추 수술 전후의 요로 감염(Urinary Tract Infection), 무증상 세균뇨(Asymptomatic Bacteriuria), 그리고 수술 결정에 대한 가이드라인을 제시하고자 했다.\n방법: 초록에 기재 없음\n결과: 무증상 세균뇨에 대한 선별검사나 치료는 수술 부위 감염(Surgical Site Infection)을 낮추지 못하고 항균제 부작용만 가중하므로, 소변검사 양성만으로 수술을 취소해서는 안 된다.\n결론: 증상이 있는 감염만 치료하고 고위험군에 한해 개별화된 수술 전후 계획을 적용해야 하며, 도뇨관 관리와 24시간 이내의 제한된 예방적 항생제를 통해 수술 후 요로 감염을 예방해야 한다."
+  },
+  {
+   "id": "pmid:42888307",
+   "title": "Changes in biventricular myocardial function after six months of ixekizumab therapy in patients with psoriatic arthritis: a prospective speckle-tracking echocardiographic study.",
+   "journal": "Rheumatol Int",
+   "year": "2026",
+   "authors": "Kougkas N, Deligeorgakis D, Koulaouzidis G et al.",
+   "abstract": [
+    [
+     "",
+     "To evaluate longitudinal changes in conventional and speckle-tracking echocardiographic indices in patients with psoriatic arthritis (PsA) who achieved a disease activity index for psoriatic arthritis (DAPSA)-defined clinical response during ixekizumab therapy.In this prospective single-centre observational cohort, 21 adults with PsA underwent clinical, laboratory and transthoracic echocardiographic assessment before ixekizumab initiation and after 6 months of treatment. The principal echocardiographic outcome was the within-patient change in absolute left vetricle global longitudinal strain (LV GLS) between baseline and 6 months. Secondary echocardiographic outcomes included right ventricle (RV) GLS, left ventricular ejection fraction (LVEF), tricuspid annular plane systolic excursion (TAPSE), tricuspid annular systolic velocity (RV S') and tricuspid E to E' ratio (E/E'), while clinical secondary outcomes included DAPSA, body surface area (BSA), minimal disease activity (MDA), C-reactive protein (CRP) and erythrocyte sedimentation rate (ESR). Mean age was 49.6 ± 11.6 years, 57.1% were male and 11 patients (52.4%) were biologic-naïve. MDA was achieved by 17 patients (81.0%). DAPSA decreased from 28.9 ± 4.3 to 7.7 ± 4.2, accompanied by reductions in CRP and ESR (all p < 0.001). Absolute LV GLS increased from 18.5 ± 1.3% to 20.5 ± 1.9% (mean change 2.0%, 95% CI 1.49-2.51; p < 0.001), while absolute RV GLS increased from 21.5 ± 3.3% to 25.8 ± 4.2% (mean change 4.29%, 95% CI 3.37-5.20; p < 0.001). LVEF, TAPSE, RV S' and E/E' also improved significantly. Although DAPSA reduction correlated with increased LVEF, while BSA reduction with increased LV GLS and TAPSE, these associations were exploratory and should be interpreted cautiously. Among patients with PsA who achieved clinical response to ixekizumab, 6 months of treatment was accompanied by improvements in left- and right-ventricular functional indices. Because the cohort was small, responder-enriched and lacked a comparator group, these findings should be considered hypothesis-generating and require confirmation in larger controlled studies."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42888307/",
+   "doi": "10.1007/s00296-026-06332-9",
+   "ko": "배경: 익세키주맙(ixekizumab) 치료로 임상적 반응을 얻은 건선성 관절염(PsA) 환자에서 양심실 심근 기능의 종단적 변화를 평가하고자 했다.\n방법: 단일 기관 전향적 관찰 코호트 연구로 21명의 성인 환자를 대상으로 하였으며, 치료 전과 6개월 후의 심장초음파 지표와 임상 지표를 비교 측정했다.\n결과: 6개월 후 절대 좌심실 전신 종방향 변형률(LV GLS)이 18.5%에서 20.5%로, 절대 우심실 전신 종방향 변형률(RV GLS)이 21.5%에서 25.8%로 유의하게 증가했다(모두 p < 0.001).\n결론: 익세키주맙 치료에 반응을 보인 건선성 관절염 환자에서 6개월간 좌심실 및 우심실 기능 지표의 개선이 관찰되었으나, 소규모 연구이므로 대규모 대조군 연구를 통한 확인이 필요하다."
+  },
+  {
+   "id": "pmid:43071951",
+   "title": "Primary spinal bone tumors presenting as foraminal nerve sheath lesions: illustrative cases.",
+   "journal": "J Neurosurg Case Lessons",
+   "year": "2026",
+   "authors": "Patil A, Limbania D, Odukoya A et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Dumbbell-shaped foraminal lesions are usually benign nerve sheath tumors, but primary bone tumors can adopt the same silhouette. When they do, preoperative imaging is often misread as a schwannoma and oncological therapy is delayed."
+    ],
+    [
+     "OBSERVATIONS",
+     "Five patients (2 women, ages 25-66 years) had cervical (n = 2), thoracic (n = 2), or lumbosacral (n = 1) lesions interpreted as benign nerve sheath tumors on MRI. On CT, available in 4 cases, each lesion showed cortical breach or expansile lysis that had not altered the initial diagnosis. Final pathological analysis revealed vertebral hemangioma (n = 2), giant cell tumor of bone (n = 1), synovial sarcoma (n = 1), and undifferentiated pleomorphic sarcoma (n = 1). Gross-total resection was achieved in 4 patients. At a median 7-month follow-up, 4 patients improved neurologically and 1 remained stable; the synovial sarcoma recurred locally and was salvaged with revision surgery and chemoradiation therapy."
+    ],
+    [
+     "LESSONS",
+     "Cortical discontinuity, matrix mineralization, or a disproportionately large extraspinal soft tissue component on imaging of a foraminal dumbbell lesion warrants dedicated CT and multidisciplinary review before resection to preserve oncological margins and neurological function. https://thejns.org/doi/10.3171/CASE26428."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43071951/",
+   "doi": "10.3171/CASE26428",
+   "ko": "배경: 아령 모양의 추간공 병변은 대개 양성 신경초종(nerve sheath tumor)으로 오인되나, 원발성 척추 골종양도 유사한 형태를 보여 치료 지연을 초래할 수 있어 본 연구를 진행했다.\n방법: 양성 신경초종으로 오인된 5명의 환자(여성 2명, 연령 25~66세)를 대상으로 경추 2명, 흉추 2명, 요천추 1명에 발생한 병변의 영상, 수술 및 병리 소견을 분석했다.\n결과: 최종 병리 결과 척추 혈관종(vertebral hemangioma) 2명, 거대세포종(giant cell tumor of bone) 1명, 활막육종(synovial sarcoma) 1명, 미분화 다형성 육종(undifferentiated pleomorphic sarcoma) 1명으로 확인되었고, 4명은 육안적 전절제술을 시행했으며 7개월 추시 결과 4명이 신경학적으로 호전되었다.\n결론: 추간공 아령 모양 병변에서 피질골 단절 등이 관찰될 경우, 종양학적 경계와 신경 기능을 보존하기 위해 수술 전 전산화단층촬영(CT)과 다학제적 검토를 시행해야 한다."
+  },
+  {
+   "id": "pmid:42876009",
+   "title": "Development and Validation of a Clinical Prediction Rule to Identify Preoperatively Patients With Acute Refractory Pain After Lumbar Spine Surgery.",
+   "journal": "Pain Pract",
+   "year": "2026",
+   "authors": "van de Wijgert IH, Vissers KCP, Heymans MW et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Preoperative risk stratification to identify patients who develop acute refractory pain after lumbar spine surgery is a first step to prevent unfavorable outcomes. In this study, we aimed to develop and internally validate a clinically relevant, multidimensional prediction rule for preoperative risk assessment."
+    ],
+    [
+     "METHODS",
+     "This is a retrospective analysis of prospectively collected data conducted at an orthopedic hospital specialized in spine care. Baseline and outcome data on patients who underwent lumbar spine surgery between July 2012 and December 2022 were included in this study. 105 factors were considered as potential predictive factors for acute refractory pain after lumbar spine surgery. Multivariable logistic lasso regression analysis and multivariable logistic regression analysis were performed to develop a prediction model. Performance measures (ROC-AUC and Nagelkerke's R2) and a prediction rule for clinical use were presented."
+    ],
+    [
+     "RESULTS",
+     "Data on 1156 patients was included in this analysis. The prevalence of patients developing acute refractory pain was 19.6% (n = 228/1156). Multivariable logistic lasso regression identified 13 relevant predictive factors for acute refractory pain after lumbar spine surgery: age, prior hospital treatment for back pain, professional sports participation, duration of back pain, back pain before age 45, numeric pain rating scale for back pain, preoperative opioid use, circumferent surgery, instrumented surgery, anxiety, catastrophizing, return-to-work attitude, high score for psychosocial burden of low back pain. Five of these were selected by logistic regression. The discriminative ability of the multivariable logistic lasso regression model was ROC-AUC of 0.69 (95% CI 0.66-0.73), and the multivariable logistic regression model 0.67 (95% CI 0.63-0.71). Nagelkerke's R2 of the logistic regression model was 8.4%."
+    ],
+    [
+     "CONCLUSION",
+     "Multidimensional predictive factors for acute refractory pain were identified using a clinical prediction rule. This rule creates a patient profile which can help anesthesiologists to preoperatively determine the individual risk for developing acute refractory pain despite the use of a standardized multimodal analgesic treatment."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42876009/",
+   "doi": "10.1111/papr.70213",
+   "ko": "배경: 요추 수술 후 급성 난치성 통증(acute refractory pain)을 겪을 환자를 수술 전에 미리 파악하여 위험도를 층화하기 위한 임상적 예측 규칙을 개발하고 내부 검증하고자 했다.\n방법: 2012년 7월부터 2022년 12월까지 요추 수술을 받은 환자 1156명을 대상으로 전향적으로 수집된 데이터를 후향적으로 분석하였으며, 105개의 잠재적 예측 요소를 바탕으로 다변수 로지스틱 라소 회귀 분석(multivariable logistic lasso regression) 등을 시행했다.\n결과: 급성 난치성 통증의 유병률은 19.6%(228/1156명)였으며, 라소 회귀 분석을 통해 연령, 수술 전 오피오이드 사용, 불안 등 13개의 예측 요인을 식별했고 모델의 ROC-AUC는 0.69였다.\n결론: 본 연구에서 개발된 임상 예측 규칙은 환자 프로필을 생성하여, 표준화된 다모달 진통 치료에도 불구하고 급성 난치성 통증이 발생할 개인별 위험을 마취과 의사가 수술 전에 판단하는 데 도움을 줄 수 있다."
+  }
+ ]
+}
