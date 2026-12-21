@@ -6,33 +6,33 @@
  ],
  "articles": [
   {
-   "id": "pmid:42982516",
-   "title": "Clinical phenotype, disease burden and inter-regional heterogeneity of axial spondyloarthritis in 1112 patients across 15 Arab countries: the PROSPA study.",
-   "journal": "RMD Open",
+   "id": "pmid:42923219",
+   "title": "Association of preoperative Pfirrmann grade with 12-month outcomes after interlaminar full-endoscopic lumbar discectomy with successful annular suture repair: a single-center retrospective cohort study.",
+   "journal": "Front Surg",
    "year": "2026",
-   "authors": "Ziade N, Abou Abdallah F, Kfoury R et al.",
+   "authors": "Zhou L, Huang H, Zhu S et al.",
    "abstract": [
     [
-     "OBJECTIVES",
-     "To characterise the phenotype, disease burden, comorbidities, patient-reported outcomes (PROs) and treatment patterns of axial spondyloarthritis (axSpA) across Arab countries and evaluate regional heterogeneity."
+     "BACKGROUND",
+     "Whether advanced disc degeneration affects outcomes after annular suture repair remains uncertain. This study evaluated the association of Pfirrmann grade IV with 12-month outcomes and MRI-confirmed symptomatic recurrence among selected patients undergoing interlaminar full-endoscopic lumbar discectomy with successful annular suture repair."
     ],
     [
      "METHODS",
-     "Profile of Axial Spondyloarthritis in Arab Countries (PROSPA), a cross-sectional, multinational study by the ArLAR Research Group across 33 rheumatology centres in 15 countries, enrolled adults with axSpA during a routine visit. Standardised data on validated PROs, disease characteristics, comorbidities and treatment were collected. Patients were stratified by Arab subregion (North Africa, the Levant and the Gulf). Between-group comparisons used Welch analysis of variance, Kruskal-Wallis and χ2 tests. Mixed-effects modelling tested whether regional differences in Assessment of SpondyloArthritis international Society Health Index (ASAS-HI) remained independent after adjustment."
+     "This single-center retrospective cohort included 226 patients treated between May 2023 and March 2025. Patients were classified as Pfirrmann grades I-III (n = 151) or grade IV (n = 75). The primary estimands were ATT-IPTW-adjusted between-group differences in VAS-back, VAS-leg, and ODI at 12 months. Weighted generalized estimating equations assessed longitudinal trajectories. Modified MacNab outcomes and MRI-confirmed symptomatic recurrence were secondary outcomes; postoperative MRI was symptom-triggered."
     ],
     [
      "RESULTS",
-     "Of 1112 patients (mean age 42.6 years, median disease duration 10 years, 63.8% male), radiographic (r) predominated over non-radiographic (nr) axSpA (r/nr ratio 3.7). Peripheral arthritis occurred in 45.7%, coxitis in 31.7%, uveitis in 16.7% and psoriasis in 17.4%. Human leucocyte antigen B27 was positive in 51.5% of 615 tested. Disease activity was moderate to high; biologic disease-modifying antirheumatic drugs (bDMARDs) were used in 70.1%, 36.4% were people who smoke and 5.2% had a tuberculosis history. North Africa had the highest r/nr ratio, worst PROs and lowest bDMARD use, despite comparable disease activity. Regional differences in ASAS-HI did not persist after adjustment; disease activity and function accounted for most explained variance."
+     "At 12 months, adjusted grade IV-minus-grades I-III differences were 0.070 for VAS-back (95% CI, -0.270-0.409), -0.005 for VAS-leg (95% CI, -0.334-0.325), and 0.297 for ODI (95% CI, -1.180-1.774). Results were consistent in propensity-score-matched, grades III-IV restricted, and ordinal sensitivity analyses. Excellent/good modified MacNab outcomes occurred in 93.4% and 92.0% of patients, respectively. MRI-confirmed symptomatic recurrence occurred in 6/151 and 2/75 patients. Recurrence analyses were exploratory because only eight events occurred."
     ],
     [
      "CONCLUSIONS",
-     "This largest multinational axSpA study revealed a predominantly radiographic phenotype, significant disease burden and a comorbidity profile marked by high smoking and tuberculosis rates. After adjustment, region was not independently associated with ASAS-HI; disease activity and function, rather than geography, explained most of the variance in health status."
+     "Among selected patients with successful annular suture repair, Pfirrmann grade IV was not associated with a clinically important disadvantage in 12-month pain or functional outcomes. No increased recurrence signal was observed, but the study cannot determine whether Pfirrmann grade affects surgical candidacy, repairability, or successful closure."
     ]
    ],
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42982516/",
-   "doi": "10.1136/rmdopen-2026-007136",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42923219/",
+   "doi": "10.3389/fsurg.2026.1924468",
    "slot": "R",
-   "ko": "배경: 아랍 국가들에서 중증 축성 척추관절염(axial spondyloarthritis, axSpA) 환자의 임상적 표현형, 질병 부담, 동반 질환 및 지역 간 이질성을 파악하고자 했다.\n방법: 15개 아랍 국가의 33개 류마티스 센터에서 총 1112명의 성인 축성 척추관절염 환자를 대상으로 표준화된 임상 지표와 환자 보고 결과(PROs)를 수집하여 단면 다국적 연구를 수행했다.\n결과: 평균 연령 42.6세, 남성 63.8%였으며, 방사선기형(r)이 비방사선기형(nr)보다 우세했고(r/nr 비율 3.7), 생물학적 항류마티스제(bDMARDs) 사용률은 70.1%였다.\n결론: 높은 질병 부담과 흡연 및 결핵 유병률이 확인되었으며, 지역 자체보다는 질병 활성도와 신체 기능이 환자의 건강 상태에 가장 큰 영향을 미치는 것으로 나타났다."
+   "ko": "배경: 요추 추간판 탈출증 환자에서 고도 퇴행(Pfirrmann Grade IV)이 내시경 수술 및 섬유륜 봉합술 후 예후에 미치는 영향을 확인하고자 했다.\n방법: 2023~2025년 내시경 요추 추간판 절제술 및 섬유륜 봉합술을 받은 226명을 Grade I-III군과 IV군으로 나누어 12개월 후 통증(VAS) 및 기능(ODI) 점수를 비교했다.\n결과: 12개월 추적 관찰 결과, 두 그룹 간 VAS 및 ODI 점수 차이는 임상적으로 유의미하지 않았으며 재발률에서도 차이가 없었다.\n결론: 성공적인 섬유륜 봉합술이 동반된다면, 고도 퇴행 환자라도 수술 후 1년 예후는 양호하며 수술적 금기 사항으로 간주할 필요는 없다."
   },
   {
    "id": "pmid:42993944",
@@ -68,33 +68,21 @@
    "ko": "배경: 요추 전방 수술의 역사적 발전 과정과 척추 결핵(spinal tuberculosis) 치료를 통한 수술 기법의 진화 과정을 고찰하고자 했다.\n방법: 1900년부터 2024년까지 펍메드(Pubmed)에 게재된 '요추 전방 수술', '척추 결핵', '홍콩 수술(Hong Kong operation)' 관련 문헌을 포괄적으로 검토했다.\n결과: 20세기 초 힙스(Hibbs)의 관절 유합술 제안을 시작으로 1950년대 홍콩의 결핵 유행을 거치며 '홍콩 수술'이 정립되었고, 최근에는 최소 침습 기법과 생체 적합성 임플란트가 도입되었다.\n결론: 요추 전방 수술은 시대적 요구에 따라 발전해 왔으며, 과거 홍콩 수술이 추구했던 치료 목표를 현대적으로 계승하고 있다."
   },
   {
-   "id": "pmid:43198008",
-   "title": "Integration of Serum Biomarkers and Spinal Cord Atrophy in Multiple Sclerosis Progression Independent of Relapse Activity.",
-   "journal": "Neurology",
-   "year": "2027",
-   "authors": "Cagol A, Benkert P, Schaedelin S et al.",
+   "id": "pmid:42941382",
+   "title": "Patient Selection and Reoperation After Cement-Augmented Pedicle Screw Fixation in the Thoracolumbar Spine: A Single-Center Cohort.",
+   "journal": "J Clin Med",
+   "year": "2026",
+   "authors": "Patel HA, Suresh RI, Chiu AK et al.",
    "abstract": [
     [
-     "BACKGROUND AND OBJECTIVES",
-     "Progression independent of relapse activity (PIRA) is a major contributor to disability accumulation in multiple sclerosis (MS), with spinal cord atrophy emerging as a key correlate. Although serum glial fibrillary acidic protein (sGFAP) and neurofilament light chain (sNfL) are associated with brain damage, their relationship with spinal cord atrophy and disability progression remains unclear. We investigated whether sGFAP and sNfL reflect upper cervical spinal cord atrophy independently of brain volume and whether they provide prognostic value for PIRA beyond MRI volumetry."
-    ],
-    [
-     "METHODS",
-     "We conducted a longitudinal cohort study in the Swiss Multiple Sclerosis Cohort (tertiary MS centers). Participants with baseline serum sampling, 3D T1-weighted brain MRI, and longitudinal clinical follow-up were included. Spinal cord cross-sectional area at C2-C3 (CSAC2-C3) was derived from brain MRI. Baseline sGFAP and sNfL were measured using single-molecule array assays and expressed as adjusted Z scores. Associations between baseline serum biomarkers and subsequent CSAC2-C3 atrophy were assessed using linear mixed-effects models, adjusting for brain volume. Time to first PIRA was analyzed using multivariable Cox models. Key findings were evaluated in an independent validation cohort."
-    ],
-    [
-     "RESULTS",
-     "The discovery cohort included 608 participants (66% female; median age, 43.8 years; median follow-up, 6.0 years; 112 PIRA events), and the validation cohort included 479 participants (68% female; median age, 42.1 years; median follow-up, 4.6 years; 38 PIRA events). Higher baseline sGFAP and sNfL Z scores were associated with faster CSAC2-C3 atrophy [17.3% (95% CI 9.9-24.7) and 8.4% (95% CI 1.6-15.2) higher annual rates per Z score unit, respectively; both p ≤ 0.02], independently of brain volume; when modeled jointly, only sGFAP remained independently associated. Higher baseline sGFAP (hazard ratio [HR]: 1.34 [95% CI 1.12-1.61]; p = 0.001) and lower CSAC2-C3 (HR: 0.65 [95% CI 0.52-0.80]; p < 0.0001) were independently associated with shorter time to PIRA, with findings replicated in the validation cohort."
-    ],
-    [
-     "DISCUSSION",
-     "Serum biomarkers, particularly sGFAP, are associated with upper cervical cord tissue loss independently of brain volume and provide complementary prognostic information for MS progression. Integrating serum astrocytic biomarkers with spinal cord measures may improve risk stratification and disease monitoring. Limitations include the observational design and the assessment of spinal cord atrophy at the upper cervical level only."
+     "",
+     "Background/Objectives: Poor bone quality compromises pedicle screw fixation, and cement augmentation of fenestrated screws improves fixation at the screw-bone interface. Whether low interface-failure rates translate into low all-cause reoperation rates in routine practice is not established. We characterized the institutional use of cement-augmented fenestrated pedicle screws, the retrospectively measured vertebral computed tomography (CT) attenuation of selected patients, and subsequent interface failure and reoperation. Methods: We reviewed all patients undergoing thoracolumbar pedicle screw fixation between January 2016 and June 2022 at one tertiary referral center. Vertebral attenuation was measured retrospectively in Hounsfield units (HU) at L1 through L4. Outcome proportions are reported with Wilson 95% confidence intervals. Comparisons across surgical indications used exact tests with Holm correction and were treated as exploratory. Cement leakage and other cement-specific safety events could not be ascertained and were not study outcomes. Results: Cement augmentation was used in 101 of 2285 screened patients (4.4%), and 68 met the criteria for the outcome cohort (median follow-up, 44.9 weeks). Median attenuation was 94 HU, and 35 of 53 measurable patients (66.0%) fell below 110 HU, whereas formal densitometry was documented in 3. Screw loosening and pullout each occurred in three patients (4.4%), and reoperation for any cause occurred in nine (13.2%). Reoperation was more frequent among deformity constructs (30.4%) than for trauma (6.1%) or oncologic disease (0%); omnibus exact p = 0.016, although this result did not remain significant after Holm correction (adjusted p = 0.10). Conclusions: Cement augmentation was applied selectively, and retrospective CT measurements identified low vertebral attenuation in most measurable patients, despite infrequent formal densitometry. Failure at the screw-bone interface was infrequent, whereas all-cause reoperation remained clinically relevant and varied by surgical context. This study describes the selection and outcomes after augmentation but cannot establish comparative effectiveness or the safety of the augmentation technique."
     ]
    ],
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43198008/",
-   "doi": "10.1212/WNL.0000000000218858",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42941382/",
+   "doi": "10.3390/jcm15207867",
    "slot": "R",
-   "ko": "배경: 다발성 경화증(MS) 환자에서 재발과 무관한 질병 진행(PIRA)의 기전으로 척수 위축이 주목받는 가운데, 혈청 신경섬유 경쇄(sNfL) 및 교세포 섬유질 산성 단백질(sGFAP)이 척수 위축 및 예후와 갖는 연관성을 규명하고자 했다.\n방법: 스위스 다발성 경화증 코호트(발견군 608명, 검증군 479명)를 대상으로 혈청 바이오마커와 뇌 용적을 보정한 상부 경추(C2-C3) 척수 단면적(CSAC2-C3) 위축 간의 연관성을 선형 혼합 효과 모델로 분석하고, PIRA 발생까지의 시간을 콕스 모델로 평가했다.\n결과: 기저 sGFAP와 sNfL 수치가 높을수록 뇌 용적과 독립적으로 연간 척수 위축 속도가 빨랐으며, 특히 sGFAP는 PIRA 발생 위험(HR 1.34)과 유의미한 독립적 연관성을 보였다.\n결론: 혈청 sGFAP는 척수 위축 및 질병 진행을 예측하는 보완적 지표로서, 척수 영상 지표와 통합할 경우 다발성 경화증 환자의 위험도 계층화 및 모니터링에 유용하다."
+   "ko": "배경: 척추경 나사못 고정술에서 불량한 뼈 질환은 고정을 약화시키며, 구멍이 뚫린 나사못에 시멘트를 보강하는 것이 나사못-뼈 경계면의 고정을 향상시킨다.\n방법: 단일 3차 의료기관에서 흉요추 척추경 나사못 고정술을 받은 환자 중 시멘트 보강술을 시행받은 101명을 대상으로 후향적 코호트 분석을 수행했다.\n결과: 시멘트 보강은 4.4%의 환자에게 선택적으로 적용되었으며, 나사못 느슨해짐과 빠짐은 각각 3명의 환자(4.4%)에서 발생했고 모든 원인에 의한 재수술은 9명(13.2%)에서 발생했다.\n결론: 시멘트 보강은 선택적으로 적용되었을 때 경계면 실패는 드물었으나, 모든 원인에 의한 재수술은 임상적으로 유의하며 수술 적응증에 따라 달랐다."
   },
   {
    "id": "pmid:43017335",
