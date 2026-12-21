@@ -284,22 +284,33 @@ MND_KEEP = ('(scoliosis[tiab] OR kyphosis[tiab] OR "spinal fusion"[tiab] OR "spi
             ' OR myelopathy[tiab] OR radiculopathy[tiab] OR spondyl*[tiab] OR stenosis[tiab] OR "disc herniation"[tiab]'
             ' OR "Spinal Fusion"[mh] OR "Spinal Curvatures"[mh] OR "Spinal Stenosis"[mh] OR "Radiculopathy"[mh]'
             ' OR "Spinal Cord Compression"[mh] OR "Spondylosis"[mh])')
-MND_OUT = f" NOT ({MND_TERMS} NOT {MND_KEEP})"
+EXCLUDE_RULES_A = [f"({MND_TERMS} NOT {MND_KEEP})"]
 # 건선성·반응성·소아 관절염은 PubMed 분류상 '척추 질환' 아래라 걸려 들어옴 → 척추(축성) 침범을 다룬 논문만 남김
 PSA_TERMS = ('("Arthritis, Psoriatic"[mh] OR "psoriatic arthritis"[tiab] OR "Arthritis, Reactive"[mh]'
              ' OR "reactive arthritis"[tiab] OR "Arthritis, Juvenile"[mh])')
 PSA_KEEP = ('(axial[tiab] OR spine[tiab] OR spinal[tiab] OR sacroiliac[tiab] OR sacroiliitis[tiab] OR vertebra*[tiab]'
             ' OR "back pain"[tiab] OR ankylosing[tiab] OR "Spondylitis, Ankylosing"[mh] OR "Axial Spondyloarthritis"[mh])')
-MND_OUT += f" NOT ({PSA_TERMS} NOT {PSA_KEEP})"
+EXCLUDE_RULES_A.append(f"({PSA_TERMS} NOT {PSA_KEEP})")
 # '요추(lumbar)'가 제목에 있어도 척추가 아닌 것: 옆구리 탈장, 요추천자, 두개저 수술 뒤 요추 배액 등
 REGION_ONLY = ('("incisional hernia"[ti] OR "lumbar hernia"[ti] OR "abdominal wall"[ti] OR "lumbar puncture"[ti]'
                ' OR "lumbar punctures"[ti] OR "lumbar drain"[ti] OR "lumbar drainage"[ti])')
 REGION_KEEP = ('(spine[tiab] OR "spinal surgery"[tiab] OR "spine surgery"[tiab] OR vertebra*[tiab] OR "disc herniation"[tiab]'
                ' OR spondyl*[tiab] OR myelopathy[tiab] OR radiculopathy[tiab] OR laminectomy[tiab] OR "spinal fusion"[tiab])')
-MND_OUT += f" NOT ({REGION_ONLY} NOT {REGION_KEEP})"
+EXCLUDE_RULES_A.append(f"({REGION_ONLY} NOT {REGION_KEEP})")
 # 가려움(소양증)·아토피 피부염 연구는 '척수 후각' 등으로 걸려 들어와도 척추외과·통증 조절과 무관 → 뺌
 ITCH_TERMS = '(itch*[tiab] OR pruritus[tiab] OR pruritic[tiab] OR pruritogen*[tiab] OR "atopic dermatitis"[tiab] OR "Pruritus"[mh])'
-MND_OUT += f" NOT {ITCH_TERMS}"
+EXCLUDE_RULES_A.append(ITCH_TERMS)
+# 신경과·류마티스 내과 논문(다발경화증 등 탈수초 질환, 척추관절염)은 수술·골절·변형·압박성 척수병증을 다룰 때만 받음
+DEMYEL_TERMS = ('("Multiple Sclerosis"[mh] OR "multiple sclerosis"[tiab] OR "Neuromyelitis Optica"[mh] OR neuromyelitis[tiab]'
+                ' OR NMOSD[tiab] OR MOGAD[tiab] OR "Demyelinating Diseases"[mh] OR "transverse myelitis"[tiab]'
+                ' OR "Myelitis, Transverse"[mh])')
+SPA_TERMS = ('("Spondylarthritis"[mh] OR "Spondylitis, Ankylosing"[mh] OR spondyloarthritis[tiab] OR spondylarthritis[tiab]'
+             ' OR "ankylosing spondylitis"[tiab] OR axSpA[tiab])')
+SURGICAL_KEEP = ('(surgery[tiab] OR surgical[tiab] OR operative[tiab] OR fracture*[tiab] OR osteotomy[tiab] OR kyphosis[tiab]'
+                 ' OR kyphotic[tiab] OR fusion[tiab] OR instrumentation[tiab] OR deformity[tiab] OR decompression[tiab]'
+                 ' OR "degenerative cervical myelopathy"[tiab] OR "cervical spondylotic"[tiab] OR compressive[tiab] OR stenosis[tiab]'
+                 ' OR "Orthopedic Procedures"[mh] OR "Neurosurgical Procedures"[mh])')
+EXCLUDE_RULES_B = [f"(({DEMYEL_TERMS} OR {SPA_TERMS}) NOT {SURGICAL_KEEP})"]
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
@@ -324,11 +335,23 @@ def build_queries(chunk=25):
     tail = " AND hasabstract NOT (" + " OR ".join(f'"{t}"[pt]' for t in EXCLUDE_TYPES) + ")"
     queries = [ta(SPINE_JOURNALS) + tail]
     for i in range(0, len(OTHER_JOURNALS), chunk):
-        queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){MND_OUT}{tail}")
+        queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){tail}")
     if FRACTURE_ONLY_JOURNALS:
-        queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{MND_OUT}{tail}")
+        queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{tail}")
     if INFECTION_ONLY_JOURNALS:
-        queries.append(f"{ta(INFECTION_ONLY_JOURNALS)} AND ({spine}) AND {INFECTION_TERMS}{MND_OUT}{tail}")
+        queries.append(f"{ta(INFECTION_ONLY_JOURNALS)} AND ({spine}) AND {INFECTION_TERMS}{tail}")
+    return queries
+
+
+def exclude_queries(chunk=25):
+    """척추 전문지가 아닌 저널에서 뺄 논문을 찾는 검색어 (검색어가 길면 PubMed가 거부해서 따로 검색해 빼 줌)"""
+    def ta(js):
+        return "(" + " OR ".join(f'"{j}"[ta]' for j in js) + ")"
+    js = OTHER_JOURNALS + FRACTURE_ONLY_JOURNALS + INFECTION_ONLY_JOURNALS
+    queries = []
+    for i in range(0, len(js), chunk):
+        for rules in (EXCLUDE_RULES_A, EXCLUDE_RULES_B):
+            queries.append(f"{ta(js[i:i + chunk])} AND (" + " OR ".join(rules) + ")")
     return queries
 
 
@@ -338,26 +361,25 @@ def pubmed_window(days):
     t = datetime.now(KST).date()
     d0 = t - timedelta(days=days)
     years = f" AND ({t.year - 1}:{t.year + 1}[dp])"
-    ids = []
-    for q in build_queries():
-        res = json.loads(eutils("esearch.fcgi", {
-            "db": "pubmed", "term": q + years, "retmode": "json", "retmax": 10000,
-            "datetype": "edat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": t.strftime("%Y/%m/%d"),
-        }))
-        ids += res.get("esearchresult", {}).get("idlist", [])
-    return list(dict.fromkeys("pmid:" + p for p in ids))
+    return _search(years, {"datetype": "edat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": t.strftime("%Y/%m/%d")})
+
+
+def _search(suffix, dates):
+    """척추 검색어로 찾은 id − 뺄 논문 id"""
+    def run(qs):
+        ids = []
+        for q in qs:
+            res = json.loads(eutils("esearch.fcgi", dict({"db": "pubmed", "term": q + suffix, "retmode": "json",
+                                                          "retmax": 10000}, **dates)))
+            ids += res.get("esearchresult", {}).get("idlist", [])
+        return ids
+    drop = set(run(exclude_queries()))
+    return list(dict.fromkeys("pmid:" + p for p in run(build_queries()) if p not in drop))
 
 
 def pubmed_pdat(d0, d1):
     """출판일(인쇄·온라인 중 하나)이 d0~d1인 논문"""
-    ids = []
-    for q in build_queries():
-        res = json.loads(eutils("esearch.fcgi", {
-            "db": "pubmed", "term": q, "retmode": "json", "retmax": 10000,
-            "datetype": "pdat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": d1.strftime("%Y/%m/%d"),
-        }))
-        ids += res.get("esearchresult", {}).get("idlist", [])
-    return list(dict.fromkeys("pmid:" + p for p in ids))
+    return _search("", {"datetype": "pdat", "mindate": d0.strftime("%Y/%m/%d"), "maxdate": d1.strftime("%Y/%m/%d")})
 
 
 def pubmed_month(y, m):
