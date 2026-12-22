@@ -1,0 +1,1328 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spine Daily 10 · 2026-12-23</title>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0a1a33">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spine 10">
+<script>(function(){try{if(window.SDApp)document.documentElement.classList.add('app');if(/iPhone|iPad|iPod|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}})();(function(){var K='sd-orient',de=document.documentElement;
+function ang(){var a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
+function apply(){var m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}de.dataset.orient=m;
+ try{if(window.SDApp&&SDApp.setOrientation){if(window.__sdOri!==m){SDApp.setOrientation(m);window.__sdOri=m}m='auto'}}catch(e){}
+ if(window.__sdTyping)m='auto';
+ var w=innerWidth,h=innerHeight,phone=Math.min(w,h)<=560,wl=w>h,c=de.classList;
+ ['P','L','D','rot','r90','rm90','short'].forEach(function(x){c.remove(x)});if(!phone){c.add('D');return}
+ var lay=m==='auto'?(wl?'L':'P'):(m==='land'?'L':'P'),rot=(lay==='L')!==wl,aw=w,ah=h;
+ if(rot){aw=h;ah=w;c.add('rot');c.add(wl&&ang()===90?'rm90':'r90')}
+ c.add(lay);if(lay==='P'&&ah<720)c.add('short');de.style.setProperty('--aw',aw+'px');de.style.setProperty('--ah',ah+'px')}
+window.__applyOrient=apply;apply();
+function again(){apply();window.dispatchEvent(new Event('layoutchange'))}
+addEventListener('resize',again);addEventListener('orientationchange',function(){setTimeout(again,150)});
+addEventListener('focusin',function(e){var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!/^(checkbox|radio|button|file)$/.test(t.type||'')&&de.classList.contains('rot')){window.__sdTyping=1;again();setTimeout(function(){try{t.focus()}catch(x){}},60)}});
+addEventListener('focusout',function(){if(!window.__sdTyping)return;setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;window.__sdTyping=0;again()},200)})})();</script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#0f172a;
+font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:
+ radial-gradient(900px 520px at 8% -8%,rgba(59,130,246,.55),transparent 60%),
+ radial-gradient(800px 480px at 105% 5%,rgba(20,184,166,.45),transparent 60%),
+ radial-gradient(900px 700px at 50% 115%,rgba(139,92,246,.40),transparent 60%),
+ linear-gradient(160deg,#0a1a33 0%,#11305a 55%,#0b2547 100%);
+background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.wrap{position:relative;max-width:1480px;margin:0 auto;
+padding:max(28px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 50px max(22px,env(safe-area-inset-left))}
+a{color:inherit}
+/* 상단 메뉴 */
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+html{background:#0b2547}
+.nav a.tab{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:14px;color:#cbd5e1;
+text-decoration:none;border:1px solid transparent;transition:background .15s}
+.nav a.tab:hover{background:rgba(255,255,255,.10)}
+.nav a.tab.on{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
+.nav svg{width:16px;height:16px;flex:0 0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;color:#fff;margin-bottom:20px}
+h1{margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.sub{color:#cbd5e1;font-size:15px;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;
+color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s;font-family:inherit;cursor:pointer}
+html,body{overscroll-behavior-x:none}
+body[data-mode=day] .grid{touch-action:pan-y}
+.pill:hover{background:rgba(255,255,255,.20)}.pill.off{opacity:.35;pointer-events:none}
+.pill.on{background:#fff;color:#0f172a;border-color:#fff}
+/* 홈 */
+.hero{color:#fff;padding:26px 0 30px}
+.hero .date{font-size:15px;color:#93c5fd;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(40px,7vw,76px);margin:6px 0 10px;letter-spacing:-.035em;
+background:linear-gradient(90deg,#fff 0%,#bfdbfe 60%,#99f6e4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:22px;flex-wrap:wrap;color:#cbd5e1;font-size:14px}
+.librow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.libbtn{background:rgba(255,255,255,.16);font-weight:700}
+.libbtn.on{background:#16a34a;border-color:#22c55e;color:#fff;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.libx{font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:999px;color:#cbd5e1;background:none;border:1px dashed rgba(255,255,255,.3)}
+.btn.inst.on{background:#16a34a;color:#fff}
+.dirtip{font-style:normal;color:#cbd5e1;font-size:12px}
+.libhow,.apklink{font-size:12px;color:#cbd5e1;text-decoration:underline dotted}
+.tsel{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 4px;min-height:44px}
+.tsel.full{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tchip{font:inherit;font-size:12.5px;cursor:pointer;border:0;border-radius:999px;padding:5px 10px;background:#ccfbf1;color:#115e59;font-weight:600}
+.tchip i{font-style:normal;background:#0f766e;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-right:5px}
+.tnone{font-size:13px;color:#64748b;padding:5px 0}
+.tlist{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:8px 16px}
+.titem{font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#0f172a;font-size:13.5px;line-height:1.3;flex:none}
+.titem b{flex:none;width:24px;height:24px;border-radius:50%;background:#f1f5f9;color:#64748b;font-size:12px;display:flex;align-items:center;justify-content:center}
+.titem.on{border-color:#14b8a6;background:#f0fdfa}.titem.on b{background:#0f766e;color:#fff}
+.tnav{display:flex;align-items:center;gap:6px;margin-right:auto}.tpg{font-size:12.5px;color:#64748b;min-width:44px;text-align:center}
+.tbox{display:flex;flex-direction:column}.tbox .hfoot{align-items:center}
+html.L .tbox .altip,html.short .tbox .altip{display:none}html.L .tsel{padding:6px 14px 0;min-height:0}html.L .titem{padding:5px 8px;font-size:13px}
+.mine-tag{color:#0f766e;font-weight:800;margin-right:4px}
+.kwbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(20,184,166,.18);color:#ccfbf1;border:1px solid rgba(94,234,212,.45)}
+.helpbtn,.alarmbtn{font:inherit;font-size:12.5px;cursor:pointer;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
+.help{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.helpbox{background:#fff;color:#0f172a;border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.hhead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#0f2a4a,#0f766e);color:#fff}
+.hhead b{font-size:16px}.hpage{flex:1;font-size:12.5px;opacity:.8}
+.hx{font:inherit;font-size:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;width:32px;height:32px;cursor:pointer}
+.hcards{flex:1;min-height:0;overflow:auto;padding:16px 18px}
+.hcards section{display:none}.hcards section.on{display:block}
+.hcards h3{margin:0 0 10px;font-size:17px}
+.hcards ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.55}
+.hfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px 14px;border-top:1px solid #e2e8f0}
+.hfoot .btn:disabled{opacity:.35}
+html:not(.app) .only-app,html.app .not-app,html:not(.ios) .only-ios,html.ios .not-ios{display:none}
+.bkmsg{font-size:12px;color:#cbd5e1}
+.alarmbtn.on{background:#16a34a;border-color:#22c55e;color:#fff}
+.alarmbox{width:min(420px,100%)}
+.alrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #eef2f7;font-size:15px}
+.alrow input[type=time]{font:inherit;font-size:17px;font-weight:700;padding:6px 10px;border:1px solid #cbd5e1;border-radius:10px;color:#0f172a;background:#f8fafc}
+.sw{position:relative;width:50px;height:30px;flex:none}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s;cursor:pointer}
+.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+i{background:#16a34a}.sw input:checked+i:before{transform:translateX(20px)}
+.seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px}.seg label{cursor:pointer}.seg input{display:none}
+.seg b{display:block;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#475569}.seg input:checked+b{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.altip{margin:0;padding:10px 18px;font-size:12.5px;color:#64748b}
+.alarmbox .al-save{background:var(--c,#2563eb);color:#fff}
+.updbtn{font:inherit;font-size:12.5px;cursor:default;background:rgba(255,255,255,.08);color:#94a3b8;border:1px solid rgba(255,255,255,.15)}
+.updbtn.on{cursor:pointer;font-weight:800;background:#16a34a;color:#fff;border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.3);animation:updpulse 1.6s ease-in-out infinite}
+@keyframes updpulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,.12)}}
+.updchk{font-size:12px;padding:3px 9px;margin-left:4px}
+.pdfbar .bt{margin-left:4px}@media (max-width:380px){.pdfbar .bt{display:none}}
+html.app .libhow,html.app .apklink,html.ios .apklink{display:none!important}
+.stats b{display:block;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tiles{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;
+color:#0f172a;background:rgba(255,255,255,.94);box-shadow:0 12px 34px rgba(2,8,23,.30);overflow:hidden;
+transition:transform .18s ease,box-shadow .18s ease;min-height:150px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(2,8,23,.4)}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.tile .ic svg{width:22px;height:22px}
+.tile h2{margin:4px 0 0;font-size:21px;letter-spacing:-.01em}
+.tile p{margin:0;color:#64748b;font-size:14px}
+.tile .go{margin-top:auto;font-weight:700;font-size:14px;color:var(--c)}
+.tile.big{grid-row:span 2;background:linear-gradient(150deg,#ffffff 0%,#eef4ff 100%)}
+.tile.wide{grid-column:span 2}
+.tile.big h2{font-size:28px}
+.tile ol{margin:6px 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tile li{display:flex;gap:10px;font-size:14.5px;font-weight:600;line-height:1.4;color:#1e293b}
+.tile li span{flex:0 0 auto;font-weight:800;color:var(--c);min-width:22px}
+.tile li b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile li em{display:block;font-style:normal;font-weight:500;font-size:12px;color:#64748b;margin-top:2px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.tile.big{grid-column:span 2;grid-row:auto}}
+
+/* 카드 */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:250px;outline:none;
+padding:18px 18px 16px;border-radius:18px;background:rgba(255,255,255,.94);position:relative;overflow:hidden;
+box-shadow:0 10px 30px rgba(2,8,23,.28);transition:transform .18s ease,box-shadow .18s ease}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 40px rgba(2,8,23,.38)}
+.card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px}
+.num{font-size:24px;font-weight:800;color:var(--c);letter-spacing:-.03em;line-height:1}
+.jr{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;color:var(--c);min-width:0;
+background:color-mix(in srgb,var(--c) 12%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{all:unset;cursor:pointer;margin-left:auto;font-size:22px;line-height:1;color:#94a3b8;padding:2px 2px 2px 6px;transition:transform .12s}
+.star:hover{transform:scale(1.15)}.star.on{color:#f59e0b}
+.ttl{font-size:15.5px;font-weight:700;line-height:1.4;color:#0f172a;
+display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.au{margin-top:auto;font-size:12.5px;color:#64748b}
+.more{font-size:13px;font-weight:600;color:var(--c)}
+/* 검색 */
+.sbar{display:flex;gap:10px;margin-bottom:12px}
+.search{flex:1;min-width:0;display:block;width:100%;padding:14px 18px;border:0;border-radius:14px;
+font:inherit;font-size:16px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(2,8,23,.28);outline:none}
+.search:focus{box-shadow:0 0 0 3px #93c5fd,0 10px 30px rgba(2,8,23,.28)}
+.sbtn{border:0;border-radius:14px;padding:0 20px;font:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer;
+background:linear-gradient(135deg,#3b82f6,#14b8a6);box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;color:#cbd5e1;font-size:14px}
+.opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.opts select{font:inherit;font-size:14px;border-radius:999px;padding:7px 12px;border:1px solid rgba(255,255,255,.18);
+background:rgba(255,255,255,.10);color:#e2e8f0}
+.opts select option{color:#0f172a}
+.count{color:#cbd5e1;font-size:14px;margin:-4px 0 12px}
+.opts .sh{display:none}
+.ftools{display:flex;gap:8px;align-items:center;margin:-4px 0 12px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border-radius:14px;background:rgba(15,118,110,.35);color:#fff}
+.selbar b{font-size:13px;margin-right:4px}.selbar .pill{padding:5px 10px;font-size:12.5px}.selbar .pill:disabled{opacity:.4}
+.selbar .warn{background:rgba(225,29,72,.85);border-color:#fb7185;color:#fff}
+#fselect.on{background:#0f766e;color:#fff;border-color:#14b8a6}
+body.selecting .card{position:relative}
+body.selecting .card::after{content:"";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:2px solid #94a3b8;background:#fff}
+body.selecting .card.sel{outline:3px solid #14b8a6;outline-offset:-3px}
+body.selecting .card.sel::after{content:"✓";background:#14b8a6;border-color:#14b8a6;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+body.selecting .card .star,body.selecting .card .fold{visibility:hidden}
+html.P .selbar{padding:6px 8px;gap:5px;margin-bottom:6px}html.P .selbar .pill{padding:4px 8px;font-size:11.5px}html.P .selbar b{font-size:12px}
+html.L .selbar{padding:4px 8px;gap:5px;margin-bottom:6px}html.L .selbar .pill{padding:3px 8px;font-size:11.5px}
+.ftools select{flex:0 1 auto;min-width:0;font:inherit;font-size:14px;border-radius:999px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);
+background:rgba(255,255,255,.10);color:#e2e8f0}.ftools select option{color:#0f172a}
+.ftools .pill{flex:0 0 auto}
+.fold{all:unset;cursor:pointer;font-size:15px;line-height:1;opacity:.75;padding:2px}.fold:hover{opacity:1}
+.ftag{font-weight:600;color:var(--c)}
+.sheetbg{display:none;position:fixed;inset:0;z-index:40;background:rgba(2,8,23,.55)}.sheetbg.on{display:block}
+.sheet{display:none;position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92%);max-height:86%;overflow:auto;
+background:#fff;border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#0f172a}
+.sheet.on{display:block}.sheet h3{margin:0 0 4px;font-size:18px}
+.sub2{color:#64748b;font-size:13px;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.fbtn{font:inherit;font-size:15px;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;color:#0f172a}
+.fbtn.on{border-color:#3b82f6;background:#eff6ff;font-weight:700}
+.frow{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+.frow span{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frow em{font-style:normal;font-weight:500;color:#64748b;font-size:12.5px}
+.frow .btn{padding:6px 10px;font-size:12.5px}.frow .btn.warn{background:#fee2e2;color:#b91c1c}
+.frow input.rn{width:100%;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid #93c5fd}
+.fnew{display:flex;gap:8px}.fnew input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1}
+.btn.go2{background:#3b82f6;color:#fff}.sheet-end{display:flex;justify-content:flex-end;margin-top:12px}
+html.P .ftools{gap:6px;margin:0 0 8px}html.P .ftools select{flex:1 1 0;font-size:12.5px;padding:6px 8px}html.P .ftools .pill{padding:6px 9px;font-size:12px}
+html.P body[data-mode=search] .ttl,html.P body[data-mode=fav] .ttl{-webkit-line-clamp:3}
+html.P.short body[data-mode=search] .ttl,html.P.short body[data-mode=fav] .ttl{-webkit-line-clamp:2}
+html.D body[data-mode=search] .ttl,html.D body[data-mode=fav] .ttl{-webkit-line-clamp:4}
+html.D body[data-mode=fav] .au{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.L body[data-mode=search] .ttl,html.L body[data-mode=fav] .ttl{-webkit-line-clamp:4}
+html.P .librow{margin-top:10px}html.P .libbtn{padding:6px 12px;font-size:12.5px}html.L .librow{margin:0}html.L .libbtn{padding:5px 11px;font-size:12px}html.P .libx,html.L .libx{padding:4px 8px;font-size:11px}
+html.L .ftools{margin:0 0 6px}html.L .ftools select{font-size:12.5px;padding:5px 9px}html.L .ftools .pill{padding:5px 10px;font-size:12px}
+.advbtn{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 13px;border-radius:999px;color:#e2e8f0;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}.advbtn.on{background:#fbbf24;color:#422006;border-color:#fbbf24}
+.advp{display:none;margin:-4px 0 16px;padding:16px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.advp.open{display:block}
+.advp .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.advp label{flex:0 0 46px;font-weight:700;font-size:13.5px;color:#334155}
+.advp input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a}
+.advp #a-from,.advp #a-to{flex:0 1 160px;min-width:130px}
+.advp .yrs{display:flex;gap:6px;flex-wrap:wrap}.advp .yrs button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:#334155}
+.advp .row.end{justify-content:flex-end;margin:4px 0 0}.sbtn.small{padding:10px 16px;font-size:14px}
+.engines{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 12px;color:#cbd5e1;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;
+color:#cbd5e1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.28);transition:all .15s}
+.chip i{font-style:normal}.chip.on{color:#0f172a;background:#fff;border:1px solid #fff}
+.chip:not(.on) i{opacity:.45}
+.engines i,.srcs i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10.5px;font-weight:800;color:#fff;font-style:normal}
+.s-D{background:#8b5cf6}.s-P{background:#2563eb}.s-O{background:#0d9488}
+.srcs{display:inline-flex;gap:3px;flex:0 0 auto}.srcs i{width:16px;height:16px;font-size:9.5px}
+.empty{display:none;color:#cbd5e1;text-align:center;padding:50px 10px;font-size:15px}
+.morebtn{display:none;margin:22px auto 0}
+.backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:30px;color:#94a3b8;font-size:13px}
+/* 팝업 */
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;
+background:rgba(2,8,23,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.panel{position:relative;width:min(780px,100%);max-height:88vh;max-height:min(88vh,calc(100dvh - 40px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px;
+padding:26px 28px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel:before{content:"";position:sticky;display:block;top:-26px;margin:-26px -28px 18px;height:6px;background:var(--c)}
+.x{position:sticky;float:right;top:8px;z-index:6;margin:-12px -14px 0 8px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);
+background:#f1f5f9;color:#334155;font-size:20px;line-height:36px}
+.p-top{display:flex;gap:10px;align-items:center;margin-bottom:8px;margin-right:44px}
+.p-ttl{font-size:21px;line-height:1.35;font-weight:800;margin:0 40px 6px 0;color:#0f172a}
+.p-meta{color:#64748b;font-size:13.5px;margin:0 40px 10px 0}
+.p-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.p-tools .btn{padding:7px 12px;font-size:13px}.p-tools .sel{background:var(--c);color:#fff}
+.p-hint{font-size:12.5px;color:#64748b}
+.p-sel{-webkit-user-select:text;user-select:text}
+.p-sel .p-ttl{margin-bottom:12px}
+.p-abs p{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#1e293b}
+.p-abs b{color:var(--c)}
+.p-ko{margin-top:6px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);
+border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.p-ko:empty{display:none}
+.p-ko b{display:block;font-size:12.5px;color:var(--c);margin-bottom:4px;letter-spacing:.02em}
+.p-ko p{margin:0 0 6px;font-size:15.5px;line-height:1.7;color:#1e293b;display:flex;gap:10px}.p-ko p:last-child{margin:0}
+.p-ko i{font-style:normal;font-weight:700;color:var(--c);flex:0 0 auto;min-width:34px}
+.p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0}
+.p-foot>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.p-foot .btn,.p-tools .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn{border:0;cursor:pointer;padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}
+.btn.go{background:var(--c);color:#fff;text-decoration:none}
+.btn.inst{text-decoration:none;background:#0f172a;color:#fff}
+.p-tools .pdfadd,.p-tools .pdfopen{background:#fef3c7;color:#92400e}.p-tools .pdfdel{padding:7px 9px}
+.haspdf{font-size:13px;flex:0 0 auto}.pdfuse{color:#fbbf24;font-weight:700}
+.pdfv{display:none;position:fixed;inset:0;z-index:60;background:#1e293b;flex-direction:column}.pdfv.on{display:flex}
+.pdfbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#0f172a;color:#e2e8f0}
+.pdfbar .pdft{flex:1;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfbar .btn{padding:7px 11px;font-size:13px;background:#1e293b;color:#e2e8f0;text-decoration:none;flex:0 0 auto}
+.pdfpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;position:relative;touch-action:pan-x pan-y;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pdfpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:none;flex:none;margin:0 auto;will-change:transform}
+.pdfmsg{color:#cbd5e1;margin-top:40px}.pdfif{width:100%;height:100%;border:0;background:#fff}
+.btn.fav.on{background:#fef3c7;color:#b45309}
+
+/* 지난 날짜 */
+.arch{flex:1;min-height:0;display:flex;flex-direction:column}
+.argrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start}
+.argrid.ms{grid-template-columns:repeat(4,1fr)}
+.artile{font:inherit;cursor:pointer;text-decoration:none;border:0;border-radius:16px;padding:16px 12px;background:rgba(255,255,255,.94);color:#0f172a;
+ display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 24px rgba(2,8,23,.25)}
+.artile b{font-size:24px}.artile span{font-size:12.5px;color:#64748b}.artile:disabled{opacity:.35;cursor:default}
+.artile.favt b{color:#f59e0b}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:rgba(255,255,255,.94);border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.cal .dow{font-style:normal;text-align:center;font-size:12px;color:#64748b;font-weight:700;padding:2px 0}.cal .sun{color:#e11d48}.cal .sat{color:#2563eb}
+.cday{font:inherit;position:relative;aspect-ratio:1/1;max-height:56px;border:0;border-radius:12px;background:#eff6ff;color:#1d4ed8;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cday b{font-weight:700}.cday.off{background:none;color:#cbd5e1;cursor:default}
+.cday.today{box-shadow:inset 0 0 0 2px #2563eb}.cday.fav{background:#fef3c7;color:#92400e}
+.cday em{position:absolute;top:1px;right:4px;font-style:normal;font-size:10px;color:#f59e0b}
+.cday u{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#16a34a}
+.cday.ed{outline:1px dashed #94a3b8}.cday.ed.sv{background:#dcfce7;color:#166534}.cday.busy{opacity:.4}
+.arfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;min-height:20px}
+.arfoot .use{font-size:12px;color:#cbd5e1}
+.fpg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;color:#e2e8f0}
+.dayfav.on{background:#f59e0b;color:#fff;border-color:#fbbf24}
+#aredit.on{background:#16a34a;color:#fff}
+html.P .argrid{gap:8px;grid-template-columns:repeat(2,1fr)}html.P .argrid.ms{grid-template-columns:repeat(3,1fr)}
+html.P .artile{padding:12px 8px;border-radius:14px}html.P .artile b{font-size:20px}
+html.P .cal{gap:4px;padding:8px}html.P .cday{font-size:13.5px;border-radius:9px}
+html.L .argrid{grid-template-columns:repeat(4,1fr);gap:8px}html.L .argrid.ms{grid-template-columns:repeat(6,1fr)}html.L .artile{padding:8px}html.L .artile b{font-size:18px}
+html.L .cal{gap:3px;padding:6px 10px;grid-auto-rows:auto;flex:1;min-height:0;grid-template-rows:auto;align-content:stretch}html.L .cday{aspect-ratio:auto;max-height:none;font-size:12.5px;border-radius:7px;min-height:0}html.L .cal .dow{font-size:10.5px;padding:0}
+@media(prefers-color-scheme:dark){.artile,.cal{background:rgba(15,23,42,.9);color:#e2e8f0}.cday{background:#1e293b;color:#93c5fd}.cday.off{color:#334155}.cday.fav{background:#451a03;color:#fcd34d}}
+.months{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.month{background:rgba(255,255,255,.94);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(2,8,23,.28)}
+.month h2{margin:0 0 10px;font-size:18px}
+.month a{display:inline-block;margin:0 6px 8px 0;padding:6px 11px;border-radius:10px;background:#eff6ff;color:#1d4ed8;
+text-decoration:none;font-size:14px;font-weight:600}
+/* 휴대폰 가로 화면 */
+
+@media(prefers-color-scheme:dark){
+.card,.month,.tile{background:rgba(15,23,42,.88);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#e2e8f0}
+.tile.big{background:linear-gradient(150deg,rgba(15,23,42,.92),rgba(30,41,59,.92))}.tile li{color:#e2e8f0}
+.ttl,.month h2{color:#e2e8f0}.au,.tile p{color:#94a3b8}.month a{background:#1e293b;color:#93c5fd}
+.panel{background:#0f172a}.p-ttl{color:#f1f5f9}.p-abs p{color:#cbd5e1}.p-meta{color:#94a3b8}
+.search{background:rgba(15,23,42,.9);color:#e2e8f0}
+.sheet{background:#0f172a;color:#e2e8f0}.fbtn,.frow{background:#1e293b;border-color:#334155;color:#e2e8f0}.fbtn.on{background:#1e3a8a}
+.fnew input,.frow input.rn{background:#0f172a;border-color:#334155;color:#e2e8f0}
+.advp{background:rgba(15,23,42,.94)}.advp label{color:#cbd5e1}.advp input{background:#0f172a;border-color:#334155;color:#e2e8f0}
+.advp .yrs button{background:#1e293b;border-color:#334155;color:#cbd5e1}
+.btn,.x{background:#1e293b;color:#cbd5e1}.p-ko p{color:#e2e8f0}.p-foot{border-color:#1e293b}
+.btn.fav.on{background:#422006;color:#fbbf24}}
+
+/* ===== 휴대폰: 스크롤 없이 한 화면 ===== */
+
+
+
+
+/* ===== 휴대폰 세로(P) / 가로(L) — 앱이 정한 방향에 따라 ===== */
+html.P .tiles{grid-template-columns:1fr 1fr;gap:12px}
+html.P .tile{min-height:0;padding:18px}
+html.P .tile h2{font-size:19px}
+html.P .tile.big,html.P .tile.wide{grid-column:span 2}
+html.P .tile.big h2{font-size:24px}
+html.P .grid{grid-template-columns:1fr}
+html.P h1{font-size:27px}
+html.P .card{min-height:0}
+html.P .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+html.P .tabs{position:fixed;z-index:15;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+padding:6px 4px max(8px,env(safe-area-inset-bottom));background:rgba(8,20,40,.92);border-top:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.P .nav a.tab{flex-direction:column;gap:3px;padding:6px 0;font-size:10.5px;border-radius:12px;color:#94a3b8;justify-content:center}
+html.P .nav a.tab.on{background:none;border-color:transparent;color:#fff}
+html.P .nav a.tab.on svg{color:#60a5fa}
+html.P .nav svg{width:22px;height:22px}
+html.P .ov{padding:0;align-items:flex-end}
+html.P .panel{max-height:92vh;max-height:calc(var(--ah,100dvh) - 24px);border-radius:22px 22px 0 0;padding:22px 18px 18px}
+html.P .panel:before{top:-22px;margin:-22px -18px 16px}
+html.P .p-ttl{font-size:19px}
+html.P .nav{margin-bottom:10px}
+html.P .brand{font-size:16px}
+html.P .brand img{width:26px;height:26px}
+html.P .head{margin-bottom:10px;align-items:center}
+html.P h1{font-size:22px}
+html.P .sub{font-size:12.5px;margin-top:2px}
+html.P .head .pill{padding:6px 10px;font-size:12.5px}
+html.P .grid{grid-template-columns:1fr 1fr;gap:9px}
+html.P .card{min-height:0;padding:10px 11px 9px;gap:5px;border-radius:13px;overflow:hidden}
+html.P .card:before{height:3px}
+html.P .num{font-size:16px}
+html.P .jr{font-size:10px;padding:2px 7px}
+html.P .star{font-size:18px;padding-left:2px}
+html.P .ttl{font-size:12.5px;line-height:1.32;-webkit-line-clamp:5}
+html.P .au,html.P .more{display:none}
+html.P body[data-mode=day] .wrap{height:100%;display:flex;flex-direction:column;
+ padding-top:max(14px,env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html.P body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+/* 세로 화면 Today: 10×1 줄, 번호 | 제목 3줄 | ☆ (저널은 눌렀을 때 창에서) */
+html.P body[data-mode=day] .grid{grid-template-columns:1fr;grid-template-rows:repeat(10,minmax(0,1fr));gap:5px}
+html.P body[data-mode=day] .card{display:grid;grid-template-columns:30px 1fr 22px;grid-template-rows:1fr 1fr;column-gap:8px;row-gap:0;padding:4px 10px 4px 8px;align-items:center}
+html.P body[data-mode=day] .card:before{height:auto;width:3px;top:0;bottom:0;right:auto}
+html.P body[data-mode=day] .card .top{display:contents}
+html.P body[data-mode=day] .card .num{grid-column:1;grid-row:1/3;font-size:17px;text-align:center}
+html.P body[data-mode=day] .card .jr{display:none}
+.ttlj{display:none}
+html.P body[data-mode=day] .card .ttlj{display:inline;color:var(--c);font-weight:800;margin-right:5px}
+html.P body[data-mode=day] .card .ttlj:after{content:' ·';color:#94a3b8;font-weight:700}
+html.P body[data-mode=day] .card .star{grid-column:3;grid-row:1/3;font-size:17px;padding:0;justify-self:center}
+html.P body[data-mode=day] .card .haspdf{grid-column:3;grid-row:1;font-size:11px;justify-self:center;align-self:end}
+html.P body[data-mode=day] .card:has(.haspdf) .star{grid-row:2;align-self:start}
+html.P body[data-mode=day] .card .ttl{grid-column:2;grid-row:1/3;font-size:12px;line-height:1.28;-webkit-line-clamp:3;margin:0}
+html.P body[data-mode=home] .wrap{padding-top:max(14px,env(safe-area-inset-top))}
+html.P .hero{padding:4px 0 14px}
+html.P .hero .date{font-size:13px}
+html.P .hero h1{font-size:38px;margin:2px 0 8px}
+html.P .stats{gap:16px;font-size:12px}
+html.P .stats b{font-size:20px}
+html.P .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+html.P .tile{padding:14px;gap:6px;border-radius:16px}
+html.P .tile.big{grid-column:span 3}
+html.P .tile.wide{grid-column:auto}
+html.P .tile .go{display:none}
+html.P .tile.big .go{display:block}
+html.P .tile .ic{width:34px;height:34px;border-radius:10px}
+html.P .tile .ic svg{width:18px;height:18px}
+html.P .tile h2{font-size:15px}
+html.P .tile.big h2{font-size:21px}
+html.P .tile p{font-size:11.5px}
+html.P .tile ol{gap:8px}
+html.P .tile li{font-size:13px}
+html.P .sbar{margin-bottom:8px}
+html.P .search{padding:12px 14px}
+html.P .sbtn{padding:0 14px}
+html.P body[data-mode=search] .engines{flex-wrap:nowrap;overflow:hidden;margin:0 0 8px;padding:0;gap:6px}html.P body[data-mode=search] .engines>span{display:none}html.P body[data-mode=search] .chip{flex:1 1 0;min-width:0;justify-content:center;padding:6px 4px;font-size:12.5px;gap:5px;white-space:nowrap}
+html.P body[data-mode=search] .engines span{flex:0 0 auto}
+html.P .chip{flex:0 0 auto;font-size:13px;padding:6px 11px 6px 7px}
+html.P .opts{margin-bottom:10px;font-size:12.5px;gap:10px}
+html.P .count{font-size:12.5px}
+html.L .wrap{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:28px}
+html.L .nav{margin-bottom:12px}
+html.L .head{margin-bottom:12px}
+html.L h1{font-size:22px}
+html.L .sub{font-size:13px;margin-top:2px}
+html.L .nav a.tab span{display:inline}
+html.L .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+html.L .card{min-height:0;padding:13px 14px 12px;gap:7px;border-radius:14px}
+html.L .num{font-size:19px}
+html.L .ttl{font-size:14px;-webkit-line-clamp:4}
+html.L .au{font-size:11.5px}
+html.L .hero{padding:6px 0 14px}
+html.L .hero h1{font-size:40px;margin:2px 0 6px}
+html.L .stats b{font-size:19px}
+html.L .tiles{grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto}
+html.L .tile.big,html.L .tile.wide{grid-row:auto;grid-column:auto}
+html.L .tile{min-height:0;padding:16px;border-radius:18px}
+html.L .tile.big h2,html.L .tile h2{font-size:18px}
+html.L .tile ol{gap:6px}
+html.L .tile li{font-size:13px}
+html.L .tile li em{display:none}
+html.L .tile p{font-size:12.5px}
+html.L .ov{padding:10px}
+html.L .panel{max-height:96vh;max-height:calc(var(--ah,100dvh) - 20px);padding:18px 22px 16px}
+html.L .panel:before{top:-18px;margin:-18px -22px 12px}
+html.L .nav{margin-bottom:6px}
+html.L .brand{font-size:16px}
+html.L .brand img{width:26px;height:26px}
+html.L .nav a.tab{padding:6px 10px;font-size:13px}
+html.L .head{margin-bottom:8px;align-items:center}
+html.L h1{font-size:20px}
+html.L .sub{font-size:12px}
+html.L .head .pill{padding:5px 10px;font-size:12.5px}
+html.L .card{min-height:0;padding:9px 11px 8px;gap:5px;border-radius:12px;overflow:hidden}
+html.L .card:before{height:3px}
+html.L .num{font-size:15px}
+html.L .jr{font-size:10px;padding:2px 7px}
+html.L .star{font-size:17px}
+html.L .ttl{font-size:12.5px;line-height:1.3;-webkit-line-clamp:5}
+html.L .au,html.L .more{display:none}
+html.L .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+html.L body[data-mode=day] .wrap{height:100%;display:flex;flex-direction:column;
+ padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+html.L body[data-mode=day] .grid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+html.L body[data-mode=home] .wrap{height:100%;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+html.L .hero{display:flex;align-items:flex-end;gap:26px;padding:0 0 10px;flex-wrap:wrap}
+html.L .hero .date{width:100%;font-size:12.5px}
+html.L .hero h1{font-size:32px;margin:0}
+html.L .stats{gap:16px;font-size:11.5px}
+html.L .stats b{font-size:17px}
+html.L .tiles{flex:1;min-height:0;grid-template-columns:1.7fr 1fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px}
+html.L .tile{min-height:0;padding:13px;gap:5px;border-radius:15px}
+html.L .tile .ic{width:30px;height:30px;border-radius:9px}
+html.L .tile .ic svg{width:16px;height:16px}
+html.L .tile.big h2,html.L .tile h2{font-size:16px;margin:0}
+html.L .tile p{font-size:11.5px}
+html.L .tile ol{gap:6px;margin:2px 0}
+html.L .tile li{font-size:12px}
+html.L .tile li:nth-child(3),html.L .tile li em{display:none}
+html.L .tile .go{font-size:12.5px}
+html.L .sbar{margin-bottom:6px}
+html.L .search{padding:10px 14px}
+html.L .opts{margin-bottom:6px;font-size:12.5px}
+html.L .count{margin:0 0 8px;font-size:12.5px}
+html.P.short .hero{padding-bottom:8px}
+html.P.short .hero h1{font-size:30px;margin:0 0 6px}
+html.P.short .stats b{font-size:17px}
+html.P.short .stats{font-size:11px}
+html.P.short .tile{padding:11px}
+html.P.short .tile.big h2{font-size:18px}
+html.P.short .tile li:nth-child(3),html.P.short .tile li em{display:none}
+html.P.short .tile ol{gap:6px}
+html.P.short .tile .ic{width:30px;height:30px}
+html.P.short .tile p{display:none}
+html.P.short .ttl{font-size:12px;line-height:1.3;-webkit-line-clamp:3}
+
+/* 앱 화면 틀: 페이지 전체는 움직이지 않고 한 화면에 고정 */
+html.P body,html.L body{position:fixed;top:0;left:0;margin:0;min-height:0;width:var(--aw,100vw);height:var(--ah,100vh);overflow:hidden}
+html.P .wrap,html.L .wrap{height:100%;overflow-y:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+html.rot body{transform-origin:0 0}
+html.rot.r90 body{transform:rotate(90deg) translateY(-100%)}
+html.rot.rm90 body{transform:rotate(-90deg) translateX(-100%)}
+/* 컴퓨터(D): 모든 페이지를 한 화면에 */
+html.D body{height:100vh;min-height:0;overflow:hidden}
+html.D .wrap{height:100vh;display:flex;flex-direction:column;overflow-y:auto;padding-top:22px;padding-bottom:18px}
+html.D .nav{margin-bottom:14px}
+html.D .card{min-height:0;overflow:hidden}
+html.D body[data-mode=day] .grid{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+html.D body[data-mode=day] .head{margin-bottom:14px}
+html.D body[data-mode=home] .hero{padding:4px 0 18px}
+html.D body[data-mode=home] .tiles{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+html.D body[data-mode=home] .tile{min-height:0;overflow:hidden}
+html.D body[data-mode=search] .grid,html.D body[data-mode=fav] .grid{flex:1;min-height:0;align-content:stretch}
+html.D body[data-mode=search] .head{display:none}
+html.D .pager{display:flex}html.D .morebtn{display:none!important}
+html.D .advp.open{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,92%);max-height:90%;
+overflow:auto;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+html.D .advbg.on{display:block}
+html.D body[data-mode=fav] .backup{margin-top:10px}
+@media(max-height:760px){html.D body[data-mode=home] .hero h1{font-size:54px}html.D body[data-mode=home] .tile li em{display:none}
+html.D .ttl{-webkit-line-clamp:4}}
+/* 화면 방향 버튼 */
+.orient{display:none;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:6px 11px;border-radius:999px;
+color:#e2e8f0;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);margin-left:8px}
+html.P .orient,html.L .orient{display:inline-flex}
+html.P .nav{flex-wrap:nowrap}
+/* 검색·즐겨찾기: 결과를 한 화면에 맞추고 페이지로 넘김 */
+.pager{display:none;align-items:center;justify-content:center;gap:12px;margin-top:9px;color:#e2e8f0;font-size:13.5px}
+.pager button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:7px 16px;border-radius:999px;color:#e2e8f0;
+background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.pager button:disabled{opacity:.3}
+html.P .pager,html.L .pager{display:flex}
+html.P .morebtn,html.L .morebtn{display:none!important}
+html.P body[data-mode=search] .grid,html.P body[data-mode=fav] .grid,
+html.L body[data-mode=search] .grid,html.L body[data-mode=fav] .grid{flex:1;min-height:0;align-content:stretch}
+html.P body[data-mode=search] .head,html.L body[data-mode=search] .head{display:none}
+html.L body[data-mode=fav] .head{margin-bottom:6px}
+html.P body[data-mode=fav] .backup,html.L body[data-mode=fav] .backup{margin-top:8px;font-size:11.5px;gap:6px}
+html.P body[data-mode=fav] .backup span,html.L body[data-mode=fav] .backup span{display:none}
+html.P body[data-mode=fav] .backup .pill,html.L body[data-mode=fav] .backup .pill{padding:5px 11px;font-size:12px}html.P body[data-mode=fav] .dirtip,html.L body[data-mode=fav] .dirtip{font-size:11px}html.P .empty,html.L .empty{padding:8px 10px;font-size:13px}html.P .libhow,html.L .libhow,html.P .apklink,html.L .apklink{font-size:11px}html.P .updbtn,html.L .updbtn,html.P .helpbtn,html.L .helpbtn,html.P .alarmbtn,html.L .alarmbtn{font-size:11.5px;padding:4px 9px}html.P .hcards ul{font-size:14px}html.L .hcards ul{font-size:13px;gap:6px}html.L .hcards{padding:10px 16px}html.L .hhead{padding:8px 14px}html.P .lhow{display:none}html.P .librow{gap:6px}
+html.L .sbar{margin-bottom:6px}html.L .opts{margin-bottom:6px}html.L .engines{margin:0 0 6px}
+html.L body[data-mode=search] .engines,html.L body[data-mode=search] .opts{display:inline-flex;vertical-align:middle;margin-right:10px}
+html.P .count,html.L .count{margin:0 0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.P .opts{gap:6px;font-size:11.5px;flex-wrap:nowrap;overflow:hidden}html.P #pmopts{gap:6px!important;flex-wrap:nowrap!important}html.P .opts .lg{display:none}html.P .opts .sh{display:inline}html.P .opts select{padding:5px 8px;font-size:12px}
+html.P .advbtn,html.L .advbtn{padding:5px 11px;font-size:12.5px;flex:0 0 auto}
+/* Advanced 조건 창: 화면을 밀지 않고 위에 뜸 */
+.advbg{display:none;position:fixed;inset:0;z-index:29;background:rgba(2,8,23,.55)}
+html.P .advp.open,html.L .advp.open{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
+width:min(680px,92%);max-height:90%;overflow:auto;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+html.P .advbg.on,html.L .advbg.on{display:block}
+html.L .advp .row{margin-bottom:6px}html.L .advp input{padding:6px 10px;font-size:14px}
+</style></head><body data-mode="day"><div class="wrap">
+<nav class="nav"><a class="brand" href="../index.html"><img src="../icon-192.png" alt="">Spine Daily 10</a><div class="tabs"><a class="tab" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a><a class="tab" href="../today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Today</span></a><a class="tab" href="../favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>즐겨찾기</span></a><a class="tab on" href="../archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg><span>Archive</span></a><a class="tab" href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a></div><button class="orient" id="orient" type="button" aria-label="화면 방향">⟳ 자동</button></nav>
+<div class="head"><div><h1>2026년 12월 23일 수요일</h1>
+<div class="sub">Spine Daily 10</div></div>
+<div class="pills"><button class="pill dayfav" type="button" data-day="2026-12-23">☆ 이 날</button><a class="pill dprev" href="../days/2026-12-22.html">← 전날</a><span class="pill off">다음날 →</span></div></div>
+<div class="grid" id="grid"></div><div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" aria-label="닫기">×</button>
+<div class="p-top"><span class="num"></span><span class="jr"></span></div>
+<div class="p-meta"></div>
+<div class="p-tools"><button class="btn sel">전체 선택</button><button class="btn cp">복사</button>
+<button class="btn pdfadd" type="button">📎 PDF 저장</button><button class="btn pdfopen" type="button" hidden>📄 PDF 열기</button>
+<button class="btn pdfdel" type="button" hidden title="이 기기에서 PDF 지우기">🗑</button>
+<input type="file" accept="application/pdf,.pdf" class="pdffile" hidden><span class="p-hint"></span></div>
+<div class="p-sel"><h2 class="p-ttl"></h2><div class="p-abs"></div></div><div class="p-ko"></div>
+<div class="p-foot"><div><button class="btn prev">← 이전</button> <button class="btn next">다음 →</button></div>
+<div><button class="btn fav">☆ 즐겨찾기</button> <a class="btn go" target="_blank" rel="noopener">원문 보기 ↗</a></div></div></div></div>
+<div class="pdfv" id="pdfv"><div class="pdfbar"><button class="btn pdfclose" type="button">✕ 닫기</button><span class="pdft"></span>
+<button class="btn pzout" type="button" aria-label="축소">－</button><button class="btn pzin" type="button" aria-label="확대">＋</button>
+<a class="btn pdfdl" download="paper.pdf" title="메일·카카오톡·텔레그램·네이버 웍스 등으로 보내기">📤<span class="bt">보내기</span></a><a class="btn pdfsave" download="paper.pdf" title="원하는 폴더에 파일로 저장">💾<span class="bt">저장</span></a></div><div class="pdfpages"></div></div>
+</div><script id="data" type="application/json">[{"id": "pmid:42552131", "doi": "10.14444/8929", "title": "Lumbar Discal Cyst Causing Lumbar Radiculopathy: A Case Series of Multidisciplinary Management.", "journal": "Int J Spine Surg", "year": "2026", "authors": "Hunker JJ, Yoon E, Shue J et al.", "abstract": [["BACKGROUND", "Lumbar discal cysts are a rare phenomenon that may result in clinical symptoms of back pain and lumbar radiculopathy. The natural history of these cysts and best practices are not well established in the literature."], ["OBJECTIVE", "To report an illustrative case series of the diagnosis, management, and outcomes of a rare clinical/radiological entity known as lumbar discal cyst."], ["METHODS", "Three patients were included in the case series. Patient 1 is a 36-year-old man who presented with lumbar radiculopathy, initially diagnosed as a lumbar herniated disc. The patient underwent a successful microdiscectomy; however, symptoms returned within 6 weeks. Repeat imaging showed enlargement of a previously undiagnosed discal cyst. The patient underwent a subsequent computed tomography (CT)-guided discogram followed by cyst fenestration/rupture, with good resolution of his symptoms. Patient 2 is a 32-year-old man who presented with symptoms of lumbar radiculopathy and a known diagnosis of lumbar discal cyst. This patient was treated successfully with a CT-guided interlaminar cyst fenestration/rupture; however, symptoms returned within 3 months. Repeat imaging showed a persistent/recurrent cyst in the same location. Patient 2 subsequently underwent laminotomy and cyst excision with durable resolution of his symptoms. Patient 3 is a 47-year-old man who presented with lumbar radiculopathy that was diagnosed with a discal cyst extending into the neuroforamen. He underwent CT-guided interlaminar cyst aspiration with early and durable resolution of symptoms."], ["RESULTS", "Patient 1 first underwent successful microdiscectomy with return of symptoms within 6 weeks. He went on to CT-guided fenestration/rupture of the discal cyst with durable relief at 6 months. Patient 2 was first treated with CT-guided interlaminar cyst aspiration with return of symptoms within 3 months. He went on to laminotomy and cyst excision with durable relief of symptoms at 6 months. Patient 3 underwent CT-guided interlaminar cyst aspiration with resolution of symptoms, with follow-up imaging showing resolution of the discal cyst."], ["CONCLUSIONS", "We present our experience with lumbar distal cysts here, treated with initial success via different means and 2 patients subsequently requiring revision due to recrudescence of symptoms, ultimately resulting in excellent clinical outcomes. Due to their rarity and paucity of high-quality data, these entities should be treated on a case-by-case basis. Where appropriate or applicable, a multidisciplinary approach between spine surgeons and interventional radiologists may afford patients reasonable options to use a tailored approach to care."], ["CLINICAL RELEVANCE", "A multidisciplinary, patient-tailored approach to lumbar discal cysts can afford satisfactory outcomes while minimizing patient morbidity."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42552131/", "ko": "배경: 요추 추간판 낭종(lumbar discal cyst)은 요통과 요추 신경근병증(lumbar radiculopathy)을 유발하는 드문 질환으로, 최적의 치료법이 명확히 정립되지 않아 이를 보고하고자 했다.\n방법: 요추 신경근병증을 보인 환자 3명을 대상으로 다학제적 관리(multidisciplinary management)의 진단, 치료, 결과를 분석한 증례 군(case series) 연구를 시행했다.\n결과: 환자 3명 모두 초기 치료(미세현미경 추간판제거술 또는 CT 유도 하 낭종 흡인·파열술) 후 증상이 재발하여 2명은 추가 수술(추궁판절개술 및 낭종 절제술 등)을 받았으나, 최종적으로 모든 환자가 6개월 시점 등에서 양호한 증상 호전을 보였다.\n결론: 요추 추간판 낭종은 드물고 근거가 부족하므로 개별 환자에 맞추어 치료해야 하며, 척추 외과의와 중재적 영상의학과의 다학제적 접근이 환자 맞춤형 치료에 유용하다.", "slot": "SE", "date": "2026-12-23"}, {"id": "pmid:42257842", "doi": "10.1007/s00586-026-10063-7", "title": "Readmission rate following surgical treatment for spinal deformity: a systematic review and meta-analysis.", "journal": "Eur Spine J", "year": "2026", "authors": "Wang B, Li H, Zhang Q et al.", "abstract": [["BACKGROUND", "Readmission after surgery for spinal deformities is linked to the recurrence of hospital stays and considerable healthcare expenditures. Yet, there is significant ambiguity surrounding the incidence and risks associated with hospital readmissions. The objective of this study was to provide a quantitative and thorough synthesis of the readmission rates and associated risk factors after spinal deformity surgery, thereby guiding the development of preventative measures."], ["METHODS", "We systematically searched PubMed, Embase, Web of Science, China National Knowledge Infrastructure, and the Cochrane Library from inception to September 1, 2025, for studies published in English or Chinese studies evaluating postoperative readmission rates and risk factors in spinal deformity. Eleven studies involving 222,307 patients were included. Study quality was assessed using the Newcastle-Ottawa Scale (NOS). A systematic review and meta-analysis were performed to estimate pooled readmission rates and quantify risk factors."], ["RESULTS", "The meta-analysis showed that the pooled 30-day readmission rate after surgical treatment in patients with spinal deformity was 10.2% (95% CI: 6.3-14.2%), while the pooled 90 - day readmission rate was 17.2% (95% CI: 11.6-22.7%). The pooled 30-day reoperation rate after surgical treatment in patients with spinal deformity was 5.8% (95% CI: 0.9-10.8%), and the pooled 90 - day reoperation rate was 6.2% (95% CI: 3.0-9.5%). Obesity was identified as a risk factor for readmission after surgical treatment in patients with spinal deformity (OR = 1.30, 95% CI: 1.14-1.49)."], ["CONCLUSIONS", "The pooled 30-day readmission rate after surgical treatment in patients with spinal deformity was 10.2%, and the pooled 90-day readmission rate was 17.2%. The pooled 30-day reoperation rate was 5.8%, and the pooled 90-day reoperation rate was 6.2%. Given the heterogeneity among the included studies, we believe that interpreting the readmission and reoperation rates in conjunction with their confidence intervals provides greater clinical relevance. In addition, this study identified obesity as a risk factor for postoperative readmission in patients with spinal deformity."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42257842/", "ko": "배경: 척추 변형(spinal deformity) 수술 후 재입원은 의료 비용 증가와 관련이 있으나, 발생률과 위험 요소에 대한 명확한 근거가 부족하여 이를 규명하고자 했다.\n방법: 2025년 9월 1일까지 주요 데이터베이스를 체계적으로 검색하여 척추 변형 수술 환자 222,307명이 포함된 11편의 연구를 분석했다.\n결과: 척추 변형 수술 후 통합 30일 재입원율은 10.2%, 90일 재입원율은 17.2%였으며, 비만은 재입원의 위험 요소(OR = 1.30)로 확인되었다.\n결론: 척추 변형 수술 후 상당한 재입원 및 재수술 발생률을 보이므로, 신뢰구간을 고려한 해석이 필요하며 비만이 주요 위험 요인임을 인지해야 한다.", "slot": "SS", "date": "2026-12-23"}, {"id": "pmid:42891446", "doi": "10.2106/JBJS.ST.26.00004", "title": "Vertebral Body Tethering of Double Major Curvature via Mini-Open, Thoracoscopically-Assisted Thoracic and Thoracoabdominal Approaches.", "journal": "JBJS Essent Surg Tech", "year": "2026", "authors": "Lonner BS, Kurapatti M, Dolgopolov S et al.", "abstract": [["BACKGROUND", "We describe key pearls and principles of a mini-open, thoracoscopically-assisted vertebral body tethering case for double-major scoliosis with 2 distinct anterior approaches: thoracic and thoracoabdominal."], ["DESCRIPTION", "The thoracic curve is addressed through a mini-thoracotomy combined with thoracoscopic portals utilizing single-lung ventilation to provide clear visualization. Key steps include precise fluoroscopic marking of vertebral levels, muscle-sparing entry between the ribs, controlled pleural entry and mobilization, and careful management of segmental vessels. Vertebral body screws are placed under direct and fluoroscopic guidance with strict adherence to orthogonal trajectories and avoidance of disc violation. Tether placement proceeds segment-by-segment, maximizing correction at the apex while maintaining appropriate laxity distally to prevent overcorrection. Major tethering principles include maintaining colinear screw alignment to prevent tether kinking and utilizing bicortical fixation when anatomy permits. These principles ensure uniform force transmission and minimize stress concentrations within the tether construct, optimizing tether durability. The lumbar curve is accessed through a thoracoabdominal exposure that includes mobilization of the diaphragm with cuffed detachment and blunt retroperitoneal dissection to safely identify the iliopsoas muscle and sympathetic chain. Double-screw constructs are used at most accessible lumbar levels, with priority given to the apical region to enhance durability under higher mechanical loads. Screws are positioned posteriorly within the vertebral body to help maintain lumbar lordosis and are inserted with a controlled trajectory to achieve bicortical fixation while avoiding a posterior cortical breach and maintaining a safe distance from the spinal canal. Two tethers are applied (first posterior, then anterior) to distribute corrective forces and reduce peak tether strain, balancing correction with load-sharing. Adherence to these principles optimizes lordosis preservation, construct longevity, and safe modulation during growth."], ["ALTERNATIVES", "The primary alternative treatment is posterior spinal fusion (PSF), the current standard surgical treatment for adolescent idiopathic scoliosis1. PSF generally provides greater and more predictable curve correction, particularly for thoracic-major curves, but sacrifices motion across the fused spinal segments."], ["RATIONALE", "This surgical technique is appropriately applied in skeletally immature patients with flexible double-major adolescent idiopathic scoliosis who are undergoing vertebral body tethering through combined thoracic and thoracoabdominal anterior approaches1-7. A representative scenario is a patient with a right thoracic and a left lumbar curve demonstrating ≥50% correction of both curves on preoperative bending radiographs, indicating sufficient flexibility for growth modulation. Ideal candidates typically have Cobb angles between 40° and 65° and are skeletally immature (Risser 0 to 2, Sanders 3 to 4). The principles demonstrated are particularly relevant when treating double-curve deformities that require 2 distinct anterior exposures, wherein precise screw alignment, safe vessel and soft-tissue management, and differential tether tensioning are critical to predictable growth modulation. In the thoracic spine, this technique is useful when placing vertebral body screws through a mini-thoracotomy with thoracoscopic assistance, wherein colinear screw alignment and segmental tensioning are necessary to avoid tether kinking and maintain physiologic thoracic kyphosis. In the lumbar spine, thoracoabdominal exposure requires diaphragm mobilization and screws are posteriorly positioned; dual-screw constructs and staged posterior-then-anterior tethering help preserve lumbar lordosis and improve construct durability. These use cases emphasize scenarios in which precise fluoroscopic planning, harmonious screw trajectories, and controlled tether laxity are essential to avoid overcorrection, minimize mechanical stress on the tether, and achieve durable correction through guided spinal growth."], ["EXPECTED OUTCOMES", "In appropriately selected adolescents with double-curve adolescent idiopathic scoliosis, bilateral vertebral body tethering can provide meaningful correction of both curves while preserving spinal motion1-3. Outcomes appear more favorable for thoracolumbar-major curves than thoracic-major curves, but patients should be counseled regarding risks of tether breakage, overcorrection, loss of correction, and potential revision or fusion. Long-term durability remains uncertain."], ["IMPORTANT TIPS", "Maintain optimal orthogonal fluoroscopic views throughout screw placement.Align screw tulips colinearly to avoid tether shear forces.Leave controlled laxity distally in patients with substantial remaining growth.Use bicortical fixation posteriorly in the lumbar spine for reliable fixation.Avoid placing screws too anteriorly or posteriorly, which increases the risk of a visceral or canal breach.Avoid overtensioning end segments, which increases the risk of overcorrection.Avoid grasping or damaging the tether with instruments.Avoid insufficient thoracotomy and/or portal placement, which can lead to poor exposure and suboptimal screw trajectory."], ["ACRONYMS AND ABBREVIATIONS", "VBT = vertebral body tethering."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42891446/", "ko": "배경: 골격 성장이 남아있는 유연한 이중 주만곡 청소년 특발성 척추측만증(double-major adolescent idiopathic scoliosis) 환자를 대상으로 최소침습 흉골 및 흉복부 전방 접근법을 이용한 척추체 유합술 대체 고정술(vertebral body tethering, VBT)의 핵심 기법과 원리를 기술하고자 했다.\n방법: 흉추 만곡은 미니 흉골절개술과 흉강경 보조(mini-open, thoracoscopically-assisted)를 통해, 요추 만곡은 횡격막 거상과 후복막 박리를 포함한 흉복부 접근법을 통해 각각 척추체 나사와 이중 고정 줄(tether)을 적용하는 수술 기법을 설명했다.\n결과: 초록에 기재 없음\n결론: 적절히 선택된 환자에서 양측성 척추체 고정술(bilateral vertebral body tethering)은 척추의 움직임을 보존하면서 두 만곡 모두에 의미 있는 교정을 제공할 수 있으나, 장기적인 내구성 유지를 위해서는 정밀한 나사 정렬과 긴장도 조절이 필수적이다.", "slot": "OE", "date": "2026-12-23"}, {"id": "pmid:42904804", "doi": "10.4103/neurol-india.Neurol-India-D-26-00373", "title": "Microsurgical Ligation of Spinal Dural Arteriovenous Fistula.", "journal": "Neurol India", "year": "2026", "authors": "Srinivasan S, Thorell B, Pipinos A et al.", "abstract": [["", "Spinal dural arteriovenous fistulas are a reversible cause of progressive thoracic myelopathy, for which definitive treatment requires complete disconnection of the pathological arteriovenous shunt. We demonstrate microsurgical clip occlusion and disconnection of a right T4 spinal dural arteriovenous fistula using indocyanine green (ICG) videoangiography and intraoperative neuromonitoring. Following T4-T5 laminectomy, the fistulous point was identified near the right T4 nerve root exit zone, with ICG confirming arterialized venous drainage. A clip was placed immediately adjacent to the dural fistulous point, and repeat ICG demonstrated obliteration of the shunt. The draining vein was subsequently coagulated and divided, with stable somatosensory and motor evoked potentials throughout the procedure. Precise angiographic localization and disconnection as close as possible to the dural fistulous point are critical to minimize residual shunting, vascular recruitment, and recurrence. ICG videoangiography and neuromonitoring provide valuable intraoperative confirmation for safe and definitive microsurgical treatment."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42904804/", "ko": "배경: 척수 경막외 동정맥루(spinal dural arteriovenous fistula)는 진행성 흉추 척수병증(thoracic myelopathy)의 가역적 원인으로, 병적 단락의 완전한 차단이 근본적 치료이다.\n방법: 인도시아닌 그린(ICG) 비디오혈관조영술과 술 중 신경계 감시를 이용해 T4 척수 경막외 동정맥루에 대한 미세수술적 클립 폐쇄 및 단락 분리술을 시행했다.\n결과: T4-T5 추궁절제술 후 ICG로 단락을 확인하고 클립을 배치해 폐쇄를 입증했으며, 배출정맥을 응고 및 절제하는 동안 체성감각 및 운동유발전위는 안정적으로 유지되었다.\n결론: 정확한 혈관조영술적 국소화와 경막 동정맥루 직전의 정밀한 분리는 잔류 단락과 재발을 최소화하는 데 필수적이다.", "slot": "NS", "date": "2026-12-23"}, {"id": "pmid:43036715", "doi": "10.7717/peerj.21947", "title": "Task-specific effects of noisy galvanic vestibular stimulation on gait symmetry in adolescent idiopathic scoliosis.", "journal": "PeerJ", "year": "2026", "authors": "Li Y, Zhang Z, Yasen A et al.", "abstract": [["BACKGROUND", "Vestibular dysfunction has been identified as a potential contributor to postural instability and gait asymmetry in adolescent idiopathic scoliosis (AIS). Noisy galvanic vestibular stimulation (nGVS) enhances gait performance by optimizing vestibular signal processing via stochastic resonance. However, how nGVS modulates gait symmetry in AIS and whether its efficacy depends on locomotor tasks or spinal deformity severity remain to be elucidated. This study aimed to investigate the effects of nGVS on medial-lateral gait symmetry in patients with AIS during level walking and single-step stair negotiation."], ["METHODS", "This single-group crossover study recruited 30 patients with AIS to perform level walking, stair ascent, and stair descent under nGVS, sham-stimulation, and no-stimulation conditions. Primary dependent measures included medial-lateral gait symmetry across kinematic (lateral trunk displacement (T), lateral trunk lean (α), lateral pelvic displacement (P), pelvic obliquity (β), and hip adduction (θ)) and kinetic domains (first (ML1) and second (ML2) medial-lateral ground reaction force peaks), quantified by the symmetry index (SI) and normalized cross-correlation coefficient (Xcorr). Post-hoc comparisons prioritized the (nGVS vs. sham) contrast to isolate true nGVS efficacy. Correlations between the sham-controlled net efficacy (Δ) and Cobb angle were also examined."], ["RESULTS", "Compared to sham stimulation, nGVS significantly increased Xcorr_α (descent: p = 0.017; ascent: p = 0.033), Xcorr_β (descent: p = 0.006), Xcorr_θ (ascent: p = 0.008), and Xcorr_ML (descent: p < 0.001), while decreasing SI_ML1 (descent: p = 0.015; ascent: p = 0.022) during single-step stair negotiation. Correlation analyses revealed that greater Cobb angle was significantly correlated with Δ Xcorr_ML (descent: ρ = 0.583, p = 0.001; ascent: r = 0.575, p = 0.001), Δ Xcorr_α (descent: r = 0.539, p = 0.002; ascent: ρ = 0.427, p = 0.019), Δ Xcorr_β (descent: ρ = 0.394, p = 0.031), Δ Xcorr_θ (ascent: r = 0.398, p = 0.030), and Δ SI_ML1 (descent: ρ = - 0.444, p = 0.014). However, this state-dependent relationship did not reach statistical significance across Δ SI_α (r = - 0.394, p = 0.137) and Δ SI_β (r = - 0.423, p = 0.108)."], ["CONCLUSIONS", "These findings demonstrated that nGVS ameliorated medial-lateral gait symmetry in AIS by refining multi-segmental control under heightened biomechanical demands, indicating a task-specific pattern. Furthermore, nGVS-induced enhancements in medial-lateral gait symmetry were state-dependent, wherein patients exhibiting larger Cobb angles within the mild-to-moderate range (10°-30°) derived greater biomechanical gains."]], "url": "https://pubmed.ncbi.nlm.nih.gov/43036715/", "ko": "배경: 청소년기 특발성 척추측만증(adolescent idiopathic scoliosis, AIS) 환자의 보행 비대칭성에 대해 잡음 전정 자극(noisy galvanic vestibular stimulation, nGVS)이 미치는 과제별 영향을 조사하고자 했다.\n방법: 30명의 AIS 환자를 대상으로 단일군 교차 연구를 진행하여 평지 보행과 계단 오르내리기 동안 nGVS, 가짜 자극(sham-stimulation), 무자극 조건을 비교하고 대칭성 지수(SI)와 교차상관계수(Xcorr) 등을 측정했다.\n결과: 가짜 자극에 비해 nGVS는 계단 보행 시 내측-외측 보행 대칭성 지표(Xcorr_α, Xcorr_β, Xcorr_θ, Xcorr_ML 등)를 유의하게 향상시키고 SI_ML1을 감소시켰으며, 콥 각도가 클수록 이러한 개선 효과가 컸다(descent: ρ = 0.583, p = 0.001 등).\n결론: nGVS는 높은 생체역학적 요구도가 필요한 상황에서 과제 특이적인 방식으로 AIS 환자의 내측-외측 보행 대칭성을 개선했으며, 이는 콥 각도가 더 큰 환자에게서 효과가 더 컸다.", "slot": "R", "date": "2026-12-23"}, {"id": "pmid:42867680", "doi": "10.1007/s00586-026-10378-5", "title": "Longitudinal trajectories and determinants of urinary outcomes after spinal ependymoma surgery.", "journal": "Eur Spine J", "year": "2026", "authors": "Colonna S, Talarico J, Mai G et al.", "abstract": [["OBJECTIVE", "Urinary dysfunction is an underexplored component of postoperative morbidity in spinal ependymomas. This study aimed to characterize longitudinal urinary and fecal outcomes, bladder-management trajectories, and predictors of early dysfunction and long-term catheter dependency following surgical resection."], ["METHODS", "A retrospective cohort study of adult patients undergoing resection of spinal ependymomas was performed (2018-2024). Urinary and fecal outcomes were assessed at baseline, discharge, and 12 months. Bladder management was longitudinally assessed at discharge, 3, 6, and 12 months. Univariable logistic regression was used to identify predictors of postoperative urinary dysfunction and catheter dependency."], ["RESULTS", "Fifty-five adult patients undergoing surgical resection for spinal ependymoma were included. Urinary dysfunction increased from 1.8% at baseline to 20.0% at discharge, then decreased to 12.7% at 12 months, mainly due to urinary retention. Fecal dysfunction remained uncommon throughout follow-up. Among patients with postoperative urinary retention (n = 10), bladder-management trajectories demonstrated progressive recovery over time, with six patients showing a lower level of catheter dependency at 12 months, four remaining unchanged, and no patients worsening. Most favorable transitions occurred within the first 6 months after surgery. Notably, no patient requiring an indwelling catheter at discharge remained dependent on it at 12-month follow-up. Subtotal resection (OR 6.34, p = 0.012) and intraoperative neurophysiological alterations (SSEP: OR 17.50, p < 0.001; MEP: OR 16.88, p < 0.001) were associated with postoperative urinary dysfunction. Histological subtype and tumor location were not associated with early postoperative urinary dysfunction but showed a descriptive relationship with longitudinal bladder-management outcomes."], ["CONCLUSION", "Urinary dysfunction is common after spinal ependymoma surgery but often improves over time. Early indwelling catheter dependency should not be considered a definitive poor prognostic sign, while extent of resection and intraoperative neurophysiological alterations appear to identify patients at increased risk of early postoperative urinary dysfunction."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42867680/", "ko": "배경: 척추 뇌실막세포종(spinal ependymoma) 수술 후 발생하는 배뇨 및 배변 장애의 경과와 위험 인자를 규명하고자 했다.\n방법: 2018년부터 2024년까지 척추 뇌실막세포종 절제술을 받은 성인 환자 55명을 대상으로 수술 전후 및 12개월 추적 관찰을 통해 후향적 코호트 연구를 시행했다.\n결과: 수술 직후 배뇨 장애는 20.0%로 증가했으나 12개월 후 12.7%로 감소했으며, 아전절제술(subtotal resection)과 수술 중 신경생리학적 변화(SSEP, MEP)가 조기 배뇨 장애의 유의미한 예측 인자로 확인되었다.\n결론: 수술 후 배뇨 장애는 흔하지만 시간이 지나며 호전되는 경향을 보이므로, 초기 도뇨관 의존 상태가 반드시 나쁜 예후를 의미하지는 않는다.", "slot": "SS", "date": "2026-12-23"}, {"id": "pmid:42777337", "doi": "10.1016/j.ejrad.2026.113252", "title": "A new perspective on modic type 1 changes in degenerative disc disease: a systematic evidence-based educational review.", "journal": "Eur J Radiol", "year": "2026", "authors": "Faiella E, Tondo M, Lamja S et al.", "abstract": [["BACKGROUND", "Modic type 1 changes (MC1) are magnetic resonance imaging (MRI)-defined vertebral endplate and subchondral bone marrow alterations frequently observed in degenerative disc disease (DDD). Compared with other Modic subtypes, MC1 has been more frequently associated with chronic low back pain and inflammatory features; however, its causal, prognostic, and treatment-predictive significance remains uncertain. The purpose of this systematic evidence-based educational review is to critically synthesize the current MC1-specific literature across clinically distinct domains, including its association with low back pain, prognostic significance and natural history, MRI diagnostic discrimination, and treatment-response evidence, while considering the hierarchy and methodological quality of the available evidence."], ["METHODS", "A PRISMA-compliant systematic search of PubMed and Scopus was conducted to identify radiological studies evaluating Modic type 1 changes on MRI. Studies were included if MC1 was clearly defined according to the original Modic classification and if diagnostic, clinical, longitudinal, or therapeutic outcomes were reported. Twenty studies met the eligibility criteria; however, one article was excluded due to unavailable full text, resulting in nineteen studies included in the qualitative synthesis. This systematic review was conducted in accordance with the Preferred Reporting Items for Systematic Reviews and Meta‑Analyses (PRISMA 2020) guidelines. The review protocol was registered in PROSPERO (CRD420261369453). A formal risk‑of‑bias assessment was performed: the methodological quality of the included studies was assessed using the Joanna Briggs Institute (JBI) critical appraisal tools, selecting the checklist appropriate to each study design. The risk of bias of the review process was additionally assessed using the Risk of Bias in Systematic Reviews (ROBIS) tool."], ["RESULTS", "Nineteen studies were included in the qualitative synthesis. The available evidence suggests that MC1 may represent a biologically active MRI phenotype within the spectrum of degenerative disc-endplate disease, characterized by fibrovascular marrow replacement, inflammatory signaling, endplate disruption, and nociceptive nerve ingrowth. MC1 was frequently associated with low back pain, particularly in patients with disc pathology or persistent lesions; however, the strength of this association varied across studies and causality could not be established. Longitudinal data indicate that MC1 is a dynamic finding that may develop, persist, regress, or interconvert with other Modic subtypes over time. Clinical and histopathological studies support an inflammatory and nociceptive phenotype, while diagnostic studies emphasize the need to distinguish MC1 from inflammatory and infectious mimics. Therapeutic evidence remains limited: short-term responses to anti-inflammatory or mechanical unloading strategies have been reported, basivertebral nerve ablation appears promising in selected patients, and antibiotic therapy is not supported for routine use because of conflicting randomized evidence."], ["DISCUSSION", "MC1 should be interpreted as a potentially meaningful but non-specific imaging biomarker of active disc-endplate degeneration and possible vertebrogenic pain, rather than as an isolated or universally causal pain generator. Its clinical relevance depends on the broader context, including coexisting degenerative abnormalities, endplate morphology, inflammatory clinical features, psychosocial contributors, and possible imaging selection bias. The review process showed low concern for bias according to ROBIS; however, the certainty of evidence is limited by the heterogeneous methodological quality of the included studies, variable MRI protocols, small or selected cohorts, incomplete confounder adjustment, and limited long-term comparative data. Further prospective, adequately powered, and methodologically rigorous studies are needed to standardize MRI definitions, clarify the natural history and diagnostic specificity of MC1, and determine its prognostic and treatment-guiding value in patients with low back pain."]], "url": "https://pubmed.ncbi.nlm.nih.gov/42777337/", "ko": "배경: 퇴행성 디스크 질환에서 흔히 관찰되는 모딕 1형 변화(Modic type 1 changes, MC1)의 임상적 의미와 통증과의 인과관계, 예후 및 치료적 가치를 체계적으로 고찰하고자 했다.\n방법: PRISMA 가이드라인에 따라 PubMed와 Scopus에서 모딕 1형 변화를 다룬 연구 19편을 선정하여 문헌 고찰 및 질 평가를 수행했다.\n결과: MC1은 섬유혈관성 골수 대체 및 염증성 표현형을 보이며 요통과 연관성이 있으나 인과관계는 불분명하고, 시간에 따라 변화하는 동적인 영상 소견임을 확인했다.\n결론: MC1은 단독적인 통증 원인이라기보다 활동성 디스크-종판 퇴행의 비특이적 영상 바이오마커로 해석해야 하며, 향후 표준화된 진단과 예후 예측을 위한 엄격한 전향적 연구가 필요하다.", "slot": "R", "date": "2026-12-23"}, {"id": "pmid:43162776", "doi": "10.3389/fpain.2026.1897035", "title": "Sensorimotor recovery and neuropathic pain reduction after remotely-delivered cognitive multisensory rehabilitation or remotely-delivered exercise in adults with spinal cord injury: a feasibility pilot clinical trial.", "journal": "Front Pain Res (Lausanne)", "year": "2026", "authors": "Van de Winckel A, Herrmann AA, Carpentier ST et al.", "abstract": [["INTRODUCTION", "Reduced or lost sensation and movement after spinal cord injury (SCI) impairs the brain's ability to accurately localize paralyzed body parts, affecting the brain's internal \"mental body representations\" (MBR). These deficits hinder functional recovery and contribute to neuropathic pain. Medications for neuropathic pain are often ineffective and may cause side effects. Our pilot trials showed in-person Cognitive Multisensory Rehabilitation (CMR), a physical therapy to restore MBR, led to sustained pain reduction, improved sensorimotor function, and enhanced brain function. To increase access, we examined feasibility, and whether remotely-delivered CMR or exercise would improve function, reduce neuropathic pain, and increase brain function in adults with SCI."], ["METHODS", "Fifteen adults with SCI (51 ± 15 years old, 8 ± 10 years post-SCI) were randomized to 12 weeks of remotely-delivered CMR or exercise (45 min, 3x/week). Eight reported neuropathic pain ≥3/10. We assessed pain and sensorimotor function at baseline, post-intervention, and 6-month follow-up using Numeric Pain Rating Scale (NPRS), ASIA Impairment Scale (AIS), and Neuromuscular Recovery Scale (NRS). Functional MRI covered resting-state and four imagery or sensation tasks."], ["RESULTS", "After CMR (n = 8), participants showed significant AIS and NRS core and leg function improvements with large effect sizes (AIS touch: d = 1.30; pinprick: d = 1.21; lower limb strength: d = 1.83; NRS core: d = 1.48; leg function: d = 1.25), and non-significant NRS arm function improvements (d = 0.69). Exercise (n = 7) produced non-significant improvements with small-to-large effect sizes (AIS touch: d = 0.35; pinprick: d = 0.36; lower limb: d = 0.80; NRS core: d = 0.31; arm: d = 0.74; leg: d = 0.83). Benefits persisted at follow-up. In those with pain, CMR (n = 3) exceeded minimally clinically important difference (MCID) in pain reduction for highest, average and lowest pain post-intervention, and for highest pain at follow-up. The exercise group (n = 5) did not exceed MCID. Contrary to our hypothesis and prior studies, no group-level neuroimaging changes were observed in the CMR group (n = 6), likely due to inter-subject heterogeneity and the underpowered sample size. The exercise group (n = 5) showed increased task-based activation, including in the lateral occipital cortex."], ["DISCUSSION", "These preliminary findings support the potential of remotely-delivered CMR and exercise to improve function and reduce neuropathic pain in adults with SCI. Larger trials are needed to confirm these results."], ["CLINICAL TRIAL REGISTRATION", "https://clinicaltrials.gov/study/NCT05870189, Clinicaltrial.gov: NCT05870189."]], "url": "https://pubmed.ncbi.nlm.nih.gov/43162776/", "ko": "배경: 척추 손상(SCI) 후 발생하는 감각·운동 기능 저하와 신경병성 통증을 개선하기 위해 원격 인지 다감각 재활(CMR)과 운동 요법의 타당성을 평가하고자 했다.\n방법: 척추 손상 성인 15명을 대상으로 12주간 원격 CMR 또는 운동 요법을 시행하였으며, 통증 척도(NPRS), ASIA 손상 척도(AIS), 신경근 회복 척도(NRS) 및 기능적 MRI를 통해 평가했다.\n결과: CMR군에서 AIS 및 NRS의 체간과 하지 기능이 유의미하게 개선되었고(d=1.21~1.83), 통증 환자에서 최소 임상적 중요 차이(MCID)를 넘는 통증 감소 효과를 보였으나 운동군에서는 유의미한 변화가 없었다.\n결론: 원격 CMR은 척추 손상 환자의 기능 회복과 신경병성 통증 완화에 잠재적 효과가 있으나, 향후 결과를 확증하기 위한 대규모 연구가 필요하다.", "slot": "R", "date": "2026-12-23"}, {"id": "pmid:43210057", "doi": "10.5435/JAAOS-D-25-01639", "title": "Durability of Lumbar Laminectomy: A Survivorship Analysis Based on Revision Surgery Rates.", "journal": "J Am Acad Orthop Surg", "year": "2027", "authors": "Ware W, Crawford CH, Glassman SD et al.", "abstract": [["INTRODUCTION", "Durability of surgical treatment is important to patients, providers, and payors as revision surgery rates provide a basis for future research and quality improvement initiatives. Lumbar laminectomy is one of the most commonly performed spinal procedures."], ["PURPOSE", "The aim of this study was to determine the prevalence and indications for revision surgery after lumbar laminectomy."], ["METHODS", "A multisurgeon, single-institution database was queried for revision surgery after a primary lumbar laminectomy (CPT = 63047) without fusion from 2014 to 2018. Standard demographic and surgical data were collected for the index surgery. Electronic medical records were then queried for any lumbar spine revision surgery within 4 years after the index surgery."], ["RESULTS", "Of 609 cases, the mean patient age was 60.54 years, the number of levels decompressed was 1.47, the body mass index was 31.03 kg/m2, the American Society of Anesthesiologists score was 2.69, the length of stay was 1.02 days, and the surgical time was 134.42 minutes. A total of 101 of 609 patients (17%) underwent unplanned revision surgery during the study period. The most common indication was instability/recurrent stenosis requiring fusion (N = 42, 7%) occurring at a mean of 615.07 (571.21) days postoperatively. The second most common was infection (N = 25, 4%) occurring at a mean of 20.40 (19.4) days postoperatively. Repeat decompression without fusion (N = 15, 2%) occurred at a mean of 443.80 (636.32) days postoperatively. Other indications for revision surgery (≤1%) included evacuation of hematoma/seroma (N = 7) at a mean of 7.86 (5.9) days postoperatively, adjacent segment disease (N = 8) at a mean of 998 (651.55) days postoperatively, and durotomy repair (N = 4) at a mean of 6.00 (2.45) days postoperatively."], ["CONCLUSION", "Laminectomy without fusion is a relatively durable procedure (83%) as currently indicated and performed in a large multisurgeon spine center. Early revision surgery (<90 days) for infection, hematoma/seroma, or durotomy repair is rare. Late revision surgery (>90 days) for same-segment pathology, including recurrent stenosis with or without instability, is more common than for adjacent segment disease."]], "url": "https://pubmed.ncbi.nlm.nih.gov/43210057/", "ko": "배경: 요추 감압술(Lumbar laminectomy) 후 재수술률을 파악하여 수술의 장기적 내구성을 평가하고자 했다.\n방법: 2014년부터 2018년까지 단일 기관에서 유합술 없이 일차 요추 감압술을 받은 609명의 환자를 대상으로 4년간의 재수술 발생 여부를 추적 조사했다.\n결과: 전체 환자의 17%(101명)가 재수술을 받았으며, 가장 흔한 원인은 유합술이 필요한 불안정성 및 재발성 협착증(7%)이었고 감염(4%)이 그 뒤를 이었다.\n결론: 유합술 없는 요추 감압술은 83%의 생존율을 보여 비교적 내구성이 우수한 수술이며, 재수술은 초기 감염보다는 후기 동일 분절 병변으로 인해 더 자주 발생했다.", "slot": "OS", "date": "2026-12-23"}, {"id": "pmid:43005020", "doi": "10.13004/kjnt.2026.22.e39", "title": "Intercostal Artery Pseudoaneurysm Presenting as Delayed Massive Hemothorax After Percutaneous Pedicle Screw Fixation Without Screw Malposition.", "journal": "Korean J Neurotrauma", "year": "2026", "authors": "Park JH, Jung JH, Han MS et al.", "abstract": [["", "Vascular complications after posterior spinal instrumentation are rare but potentially life-threatening. Intercostal artery pseudoaneurysm presenting as delayed hemothorax after percutaneous pedicle screw fixation (PPSF) is exceptionally uncommon, particularly in the absence of screw malposition. A 66-year-old man underwent short-segment T12-L2 PPSF, including the fractured L1 vertebra, for an unstable L1 burst fracture with posterior ligamentous complex injury. Immediate postoperative computed tomography confirmed accurate intrapedicular screw placement without lateral cortical breach, and postoperative chest radiography showed no evidence of massive hemothorax. On postoperative day 5, the patient developed sudden left-sided chest pain and dyspnea. Chest computed tomography angiography revealed a large left hemothorax and a 0.8-cm pseudoaneurysm arising from the left 11th intercostal artery. Superselective catheterization followed by detachable microcoil embolization achieved complete obliteration of the pseudoaneurysm. Tube thoracostomy was subsequently performed, and the patient recovered without neurological deficit or recurrent bleeding. This case suggests that delayed hemothorax after PPSF may occur even without screw malposition, possibly due to indirect vascular injury during instrument passage."]], "url": "https://pubmed.ncbi.nlm.nih.gov/43005020/", "ko": "배경: 경피적 척추경 나사 고정술(PPSF) 후 발생하는 혈관 합병증은 드물지만 치명적이며, 특히 나사 위치 이상 없이 발생하는 지연성 혈흉의 기전을 규명하고자 했다.\n방법: L1 방출성 골절로 T12-L2 경피적 척추경 나사 고정술을 받은 66세 남성 환자 1례를 대상으로 임상 경과와 영상 의학적 소견을 분석했다.\n결과: 수술 5일 후 발생한 좌측 혈흉과 11번 늑간동맥에서 기인한 0.8cm 크기의 가성동맥류를 확인하였으며, 미세코일 색전술을 통해 성공적으로 치료했다.\n결론: 나사 위치가 정확하더라도 기구 삽입 과정 중 간접적인 혈관 손상으로 인해 지연성 혈흉이 발생할 수 있음을 인지해야 한다.", "slot": "NE", "date": "2026-12-23"}]</script><script>
+const A=["#3b82f6", "#14b8a6", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#22c55e", "#ec4899", "#6366f1", "#f97316"],KEY='sd-favs',MODE=document.body.dataset.mode,SPINE_J=["Eur Spine J", "Spine (Phila Pa 1976)", "Global Spine J", "Spine J", "Spine Deform", "J Neurosurg Spine", "Clin Spine Surg", "Int J Spine Surg", "Neurospine", "Spinal Cord", "J Spinal Cord Med", "Asian Spine J", "N Am Spine Soc J", "Spine Surg Relat Res", "J Spine Surg", "J Craniovertebr Junction Spine", "JOR Spine"];
+const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const ov=document.getElementById('ov'),pn=ov?ov.querySelector('.panel'):null;
+let D=[],cur=-1;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function favs(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function setFavs(f){try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){console.log('favorites not saved',e)}}
+const PKEY='sd-proxy',LIBPM="https://pubmed.ncbi.nlm.nih.gov/?otool=ikrcumlib",LKEY='sd-lib-login',LMIN=120;
+const LIVE={has:false,on:null,t:0};
+function libOn(){if(LIVE.on!==null)return LIVE.on?(LIVE.t||Date.now()):0;
+ try{const t=+localStorage.getItem(LKEY)||0;return t&&Date.now()-t<LMIN*60000?t:0}catch(e){return 0}}
+window.addEventListener('message',e=>{if(e.source!==window||!e.data||!e.data.sdLib)return;LIVE.has=true;
+ if(e.data.on!==null){LIVE.on=!!e.data.on;LIVE.t=e.data.t||Date.now();if(!LIVE.on){try{localStorage.removeItem(LKEY)}catch(x){}}}paintLib()});
+function paintLib(){const t=libOn(),hm=t?new Date(t).toTimeString().slice(0,5):'';
+ document.querySelectorAll('.libbtn').forEach(b=>{b.classList.toggle('on',!!t);const l=b.querySelector('.lt');
+  if(l)l.textContent=t?(LIVE.on?'✓ 도서관 로그인됨 · 확인 '+hm:'✓ 도서관 로그인됨 · '+hm):b.dataset.label});
+ document.querySelectorAll('.libx').forEach(x=>x.hidden=!t||LIVE.on!==null);}
+function proxyPrefix(){try{return localStorage.getItem(PKEY)||''}catch(e){return''}}
+function pmidOf(a){const m=/^pmid:(\d+)/.exec(a&&a.id||'')||/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/.exec(a&&a.url||'');return m?m[1]:''}
+function proxied(a){if(!a)return'';
+ if(LIBPM){/* 도서관 PubMed 입구와 같은 방식: PubMed 주소에 학교 otool을 붙여서 연다 */
+  const om=/[?&]otool=([^&#]+)/.exec(LIBPM),otool=om?om[1]:'',at=LIBPM.search(/https?:\/\/(pubmed\.ncbi|www\.ncbi)/),pre=at>0?LIBPM.slice(0,at):'';
+  const pm=pmidOf(a),q=a.doi?a.doi+'[doi]':'"'+String(a.title||'').replace(/"/g,'')+'"[ti]';
+  let u=pm?'https://pubmed.ncbi.nlm.nih.gov/'+pm+'/':'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+  if(otool)u+=(u.includes('?')?'&':'?')+'otool='+otool;
+  return pre+u}
+ const p=proxyPrefix();if(!p)return'';
+ if(/\{(doi|doi_enc|pmid)\}/.test(p)){/* 도서관 원문찾기(Full Text Finder) 주소 틀 */
+  const doi=a.doi||'',pm=pmidOf(a);
+  if((/\{doi|\{doi_enc/.test(p)&&!doi)&&!(/\{pmid\}/.test(p)&&pm))return a.url;
+  return p.replace(/\{doi_enc\}/g,encodeURIComponent(doi)).replace(/\{doi\}/g,doi).replace(/\{pmid\}/g,pm)}
+ if(p.includes('{hostpath}')){/* lib.cuk.ac.kr/pubmed.ncbi.nlm.nih.gov/… 처럼 주소 뒤에 사이트 주소를 붙이는 방식 */
+  const t=String(a.url||'').startsWith('https://pubmed.ncbi.nlm.nih.gov/')||!a.doi?a.url:'https://doi.org/'+a.doi;
+  return p.replace('{hostpath}',t.replace(/^https?:\/\//,''))}
+ const t=a.doi?'https://doi.org/'+a.doi:a.url;return p.includes('{url}')?p.replace('{url}',t):p+t}
+function normProxy(v,a){v=String(v||'').trim();if(!v)return'';
+ if(a){const doi=String(a.doi||''),pm=pmidOf(a);let t=v,hit=false;
+  if(doi){const forms=[[encodeURIComponent(doi),'{doi_enc}'],[encodeURIComponent(doi).toLowerCase(),'{doi_enc}'],[doi,'{doi}']];
+   const rx=x=>new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+   for(const [f,ph] of forms){if(f&&rx(f).test(t)){t=t.replace(rx(f),ph);hit=true}}}
+  if(pm){const r=new RegExp('(^|[^0-9])'+pm+'(?![0-9])','g');if(r.test(t)){t=t.replace(new RegExp('(^|[^0-9])'+pm+'(?![0-9])','g'),'$1{pmid}');hit=true}}
+  if(hit)return t}
+ if(/link\.n2s\?url=|_Lib_Proxy_Url|\{url\}|\{hostpath\}|login\?url=/i.test(v))return v;
+ const m=/^(https?:\/\/[^/]+\/)((?:[a-z0-9-]+\.)+[a-z]{2,}(?:[\/?#].*)?)$/i.exec(v);   /* 예시 주소 전체를 붙여넣은 경우 */
+ return m?m[1]+'{hostpath}':v}
+function askProxy(){const cur=proxyPrefix();
+ const v=prompt('도서관 교외접속 주소를 붙여넣으세요.\n도서관 홈페이지 > 교외접속 안내에 있는 "주소 앞에 붙이는 주소"예요.\n예) https://○○○.cuk.ac.kr/link.n2s?url=\n예) https://○○○.cuk.ac.kr/_Lib_Proxy_Url/\n이 팝업의 논문을 도서관 「원문 찾기」 화면으로 연 주소를 통째로 붙여넣으면, 다른 논문도 같은 화면으로 열려요.\n(지우려면 빈칸으로 확인)',cur);
+ if(v===null)return false;const nv=normProxy(v,cur>=0?D[cur]:null);try{nv?localStorage.setItem(PKEY,nv):localStorage.removeItem(PKEY)}catch(e){}return !!nv}
+function md(d){if(!d)return'';const p=d.split('-');return (+p[1])+'/'+(+p[2])}
+function label(i){const a=D[i];if(a.__n)return a.__n;return MODE==='day'?String(i+1).padStart(2,'0'):(a.date?md(a.date):(a.year||''))}
+function counts(){const n=Object.keys(favs()).length;document.querySelectorAll('.fc').forEach(e=>e.textContent=n)}
+function toggle(a,fromModal){if(!a)return;const f=favs();
+ if(f[a.id])delete f[a.id];else{f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n}
+ setFavs(f);if(MODE==='fav'&&!fromModal)load();else paint()}
+function paint(){const f=favs();
+ document.querySelectorAll('[data-star]').forEach(b=>{const a=D[+b.dataset.star],on=!!(a&&f[a.id]);
+  b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});
+ if(pn){const fb=pn.querySelector('.fav');if(cur>=0&&D[cur]){const on=!!f[D[cur].id];fb.classList.toggle('on',on);fb.textContent=on?'★ 저장됨':'☆ 즐겨찾기'}}
+ counts()}
+function srcs(a){if(MODE!=='search'||!a.src)return'';const L={'보관함':'D','PubMed':'P','OpenAlex':'O'};
+ return '<span class="srcs">'+a.src.map(s=>'<i class="s-'+L[s]+'" title="'+s+'">'+L[s]+'</i>').join('')+'</span>'}
+let PG=0,PS=0,CANMORE=false;
+const de=document.documentElement;
+function paged(){return (MODE==='search'||MODE==='fav')&&!!grid&&['P','L','D'].some(c=>de.classList.contains(c))}
+function calcPS(){if(!paged()){PS=0;if(grid)grid.style.gridTemplateRows='';return}
+ const P=de.classList.contains('P'),Dk=de.classList.contains('D');
+ const cols=P?2:(Dk?Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(' ').length):5);
+ const gap=Dk?16:9,minH=P?(de.classList.contains('short')?82:98):(Dk?(innerHeight<760?170:205):100);
+ grid.style.gridTemplateRows='';const keep=grid.innerHTML;grid.innerHTML='';
+ const h=grid.clientHeight;grid.innerHTML=keep;
+ const rows=Math.max(1,Math.min(Dk?3:6,Math.floor((h+gap)/(minH+gap))));PS=rows*cols;
+ grid.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`}
+function pager(){const pg=document.getElementById('pager');if(!pg)return;
+ const pages=Math.max(1,Math.ceil(D.length/(PS||1)));
+ document.getElementById('pinfo').textContent=D.length?`${PG+1} / ${pages}${CANMORE?'+':''}`:'0';
+ document.getElementById('pprev').disabled=PG<=0;
+ document.getElementById('pnext').disabled=!(PG<pages-1||CANMORE)}
+function render(){if(!grid)return;
+ let idx=D.map((a,i)=>i);
+ if(PS){const pages=Math.max(1,Math.ceil(D.length/PS));if(PG>pages-1)PG=pages-1;if(PG<0)PG=0;idx=idx.slice(PG*PS,(PG+1)*PS)}
+ grid.innerHTML=idx.map(i=>[D[i],i]).map(([a,i])=>`<div class="card" tabindex="0" role="button" style="--c:${A[i%A.length]}" data-i="${i}">
+<div class="top"><span class="num">${esc(label(i))}</span><span class="jr">${esc(a.journal)}</span>${srcs(a)}${MODE==='fav'?`<button class="fold" data-fold="${i}" aria-label="폴더 옮기기" title="${esc(a.folder||'미분류')}">📁</button>`:''}<button class="star" data-star="${i}" aria-label="즐겨찾기">☆</button></div>
+<div class="ttl">${a.mine?`<span class="mine-tag">🎯</span>`:''}<span class="ttlj">${esc(a.journal)}</span>${esc(a.title)}</div><div class="au">${MODE==='fav'?`<b class="ftag">📁 ${esc(a.folder||'미분류')}</b> `:''}${esc([a.year,a.authors].filter(Boolean).join(' · '))}</div>
+<div class="more">초록 보기 →</div></div>`).join('');
+ if(empty)empty.style.display=D.length?'none':'block';pager();paint();markPdf();fitTtl()}
+// 세로 Today: 카드 높이에 들어가는 줄 수만큼만 보여 주고, 넘치면 마지막 줄 끝에 … (줄이 반쯤 잘리지 않게)
+function fitTtl(){if(!(MODE==='day'&&document.documentElement.classList.contains('P')))return;
+ document.querySelectorAll('.grid .card .ttl').forEach(t=>{t.style.cssText='';
+  const c=t.closest('.card'),cs=getComputedStyle(c),room=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  // 3줄(글자 11px 이상)이 들어가면 3줄, 아니면 2줄은 꼭 보이게 글자를 맞춤(최소 9.5px). 넘치면 마지막 줄 끝에 …
+  let n=3,f=Math.min(12,room/(3*1.28));if(f<11){n=2;f=Math.max(9.5,Math.min(12,room/(2*1.28)))}
+  f=Math.floor(f*10)/10;t.style.fontSize=f+'px';t.style.lineHeight='1.28';t.style.webkitLineClamp=n;t.style.maxHeight=(n*f*1.28+.5)+'px'})}
+/* 날짜 화면: 목록을 좌우로 밀어 전날(오른쪽으로) / 다음날(왼쪽으로) */
+if(MODE==='day'&&grid)(function(){const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const reset=()=>{grid.style.transition='transform .18s ease,opacity .18s ease';grid.style.transform='';grid.style.opacity=''};
+ grid.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||(ov&&ov.classList.contains('on')))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ grid.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){const to=document.querySelector(lx<0?'.dnext':'.dprev');S.lx=lx;grid.style.transition='none';grid.style.transform=`translateX(${lx*(to?.45:.12)}px)`;grid.style.opacity=String(Math.max(.5,1-Math.abs(lx)/500))}},{passive:true});
+ grid.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const to=document.querySelector(lx<0?'.dnext':'.dprev');
+  if(to&&(Math.abs(lx)>80||(fast&&Math.abs(lx)>40))){grid.style.transition='transform .15s ease,opacity .15s ease';grid.style.transform=`translateX(${lx<0?-120:120}px)`;grid.style.opacity='0';setTimeout(()=>{location.href=to.href},120)}
+  else reset()});
+ grid.addEventListener('touchcancel',()=>{S=null;reset()});
+ addEventListener('pageshow',reset)})();
+try{new ResizeObserver(()=>fitTtl()).observe(grid)}catch(e){addEventListener('resize',fitTtl)}
+function match(a,words){const s=[a.title,a.journal,a.authors,a.year,a.ko,(a.abstract||[]).map(x=>x[1]).join(' ')].join(' ').toLowerCase();
+ return words.every(w=>s.includes(w))}
+function words(){return (q.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean)}
+function show(i){if(!D.length||!pn)return;cur=(i+D.length)%D.length;const a=D[cur];pn.style.setProperty('--c',A[cur%A.length]);
+ pn.querySelector('.num').textContent=label(cur);
+ pn.querySelector('.jr').textContent=a.journal;pn.querySelector('.p-ttl').textContent=a.title;
+ pn.querySelector('.p-meta').textContent=[a.year,a.authors,a.date?md(a.date)+' 소개':'',a.src&&MODE==='search'?'출처: '+a.src.join(' + '):''].filter(Boolean).join(' · ');
+ pn.querySelector('.p-abs').innerHTML=(a.abstract||[]).length?(a.abstract).map(([l,t])=>'<p>'+(l?'<b>'+esc(l)+'.</b> ':'')+esc(t)+'</p>').join(''):'<p>초록이 없습니다.</p>';
+ pn.querySelector('.p-ko').innerHTML=a.ko?'<b>한글 요약 · AI</b>'+a.ko.split(/\n+/).filter(x=>x.trim()).map(x=>{
+  const m=x.replace(/^[-*\s]+/,'').replace(/\*\*/g,'').match(/^(배경|방법|결과|결론)\s*[:：]\s*(.*)$/);
+  return m?'<p><i>'+m[1]+'</i>'+esc(m[2])+'</p>':'<p>'+esc(x)+'</p>'}).join(''):'';
+ pn.querySelector('.go').href=(LIBPM&&pmidOf(a)?proxied(a):'')||a.url;pdfBtns(a);paintLib();pn.querySelector('.p-hint').textContent='';
+ window.getSelection().removeAllRanges();ov.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0;paint()}
+/* 기기 안 PDF 보관 (IndexedDB) — 서버로 올라가지 않음 */
+let PDFKEYS=new Set(),_pdb=null;
+function pdb(){if(_pdb)return _pdb;_pdb=new Promise((res,rej)=>{const r=indexedDB.open('sd-pdf',2);
+ r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('pdf'))db.createObjectStore('pdf');if(!db.objectStoreNames.contains('meta'))db.createObjectStore('meta')};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>{_pdb=null;rej(r.error)}});return _pdb}
+function storeReq(name,mode,fn){return pdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction(name,mode),st=tx.objectStore(name),rq=fn(st);
+ tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=()=>rej(tx.error)}))}
+function pdbReq(mode,fn){return storeReq('pdf',mode,fn)}
+/* PDF 보관 폴더 (컴퓨터 크롬·엣지에서만: 폴더를 고르면 PDF를 그 안에 복사) */
+const HAS_FS=typeof window.showDirectoryPicker==='function';
+async function dirHandle(){try{return await storeReq('meta','readonly',st=>st.get('dir'))||null}catch(e){return null}}
+async function pickDir(){const h=await window.showDirectoryPicker({id:'spine-daily-pdf',mode:'readwrite'});await storeReq('meta','readwrite',st=>st.put(h,'dir'));paintDir();return h}
+async function paintDir(){const b=document.getElementById('pdfdir'),tip=document.getElementById('pdfdirtip');if(!b)return;
+ if(!HAS_FS||window.SDApp){b.hidden=true;if(tip){tip.hidden=false;if(window.SDApp)tip.textContent='📱 앱에서 받은 PDF는 다운로드/spine 10 폴더에도 저장돼요'}return}b.hidden=false;const h=await dirHandle();b.textContent='💾 PDF 보관 폴더: '+(h?h.name:'지정 안 함')}
+function pdfFileName(a){const first=String(a.authors||'').split(/[\s,]+/)[0]||'paper';
+ return (first+'_'+(a.year||'')+'_'+String(a.title||'').slice(0,80)).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf'}
+async function copyToDir(a,file,folder){const h=await dirHandle();if(!h)return'';
+ let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});if(p!=='granted')return'';
+ const sub=await h.getDirectoryHandle(folder||'미분류',{create:true}),name=pdfFileName(a),fh=await sub.getFileHandle(name,{create:true});
+ const w=await fh.createWritable();await w.write(file);await w.close();return h.name+'/'+(folder||'미분류')+'/'+name}
+const pdfPut=(id,rec)=>pdbReq('readwrite',st=>st.put(rec,id)),pdfGet=id=>pdbReq('readonly',st=>st.get(id)),pdfDel=id=>pdbReq('readwrite',st=>st.delete(id));
+async function refreshPdfKeys(){try{PDFKEYS=new Set(await pdbReq('readonly',st=>st.getAllKeys()))}catch(e){PDFKEYS=new Set()}}
+async function pdfUsage(){try{const all=await pdbReq('readonly',st=>st.getAll());return{n:all.length,mb:all.reduce((t,r)=>t+(r.size||0),0)/1048576}}catch(e){return{n:0,mb:0}}}
+function pdfBtns(a){const has=a&&PDFKEYS.has(a.id);pn.querySelector('.pdfopen').hidden=!has;pn.querySelector('.pdfdel').hidden=!has;
+ pn.querySelector('.pdfadd').textContent=has?'📎 PDF 바꾸기':'📎 PDF 저장'}
+async function savePdf(a,file){if(!a||!file)return;const hint=pn.querySelector('.p-hint');
+ if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){hint.textContent='PDF 파일만 저장할 수 있어요';return}
+ try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
+  const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
+  let copied='';if(HAS_FS){try{copied=await copyToDir(a,file,(favs()[a.id]||{}).folder||'')}catch(e){console.log(e)}}
+  hint.textContent=`PDF 저장됨 (${(file.size/1048576).toFixed(1)}MB) · 즐겨찾기에도 추가했어요`+(copied?` · 보관 폴더: ${copied}`:'');pdfBtns(a);paint();markPdf()}
+ catch(e){hint.textContent='저장하지 못했어요: 기기 저장 공간을 확인해주세요'}}
+/* 안드로이드 앱: 앱 안 브라우저에서 받은 PDF를 마지막으로 원문을 연 논문에 붙임 */
+function lastOpen(a){if(a&&window.SDApp)try{localStorage.setItem('sd-last-open',JSON.stringify({a,t:Date.now()}))}catch(e){}}
+function appToast(m){try{window.SDApp?SDApp.toast(m):console.log(m)}catch(e){}}
+async function attachPdf(a,file){await pdfPut(a.id,{blob:file,name:file.name,size:file.size,t:Date.now(),title:a.title});PDFKEYS.add(a.id);
+ const f=favs();if(!f[a.id]){f[a.id]=Object.assign({},a,{saved:Date.now()});delete f[a.id].__n;setFavs(f)}
+ try{if(pn&&ov.classList.contains('on')&&D[cur]&&D[cur].id===a.id){pdfBtns(a);pn.querySelector('.p-hint').textContent='📥 받은 PDF를 붙였어요'}}catch(e){}
+ try{markPdf();if(typeof paint==='function')paint()}catch(e){}}
+window.sdAppPdf=async function(name){try{const r=await fetch('__app_pdf__/'+encodeURIComponent(name)+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+ const file=new File([await r.blob()],name,{type:'application/pdf'});let a=null;
+ try{const w=JSON.parse(localStorage.getItem('sd-last-open')||'null');if(w&&Date.now()-w.t<3*3600000)a=w.a}catch(e){}
+ if(!a){appToast('PDF는 다운로드/spine 10에 저장했어요. 논문 창의 📎로 붙여 주세요');return}
+ await attachPdf(a,file);try{localStorage.removeItem('sd-last-open')}catch(e){}
+ appToast('📎 PDF를 붙였어요: '+String(a.title||'').slice(0,50))}catch(e){console.log(e)}};
+function markPdf(){document.querySelectorAll('.card').forEach(c=>{const a=D[+c.dataset.i],has=a&&PDFKEYS.has(a.id);
+ let b=c.querySelector('.haspdf');if(has&&!b){b=document.createElement('span');b.className='haspdf';b.textContent='📄';b.title='PDF 저장됨';
+  c.querySelector('.top .jr').after(b)}else if(!has&&b)b.remove()})}
+/* PDF 뷰어: pdf.js로 모든 페이지를 그려서 아이폰에서도 전체가 보이게 */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let _pdfjs=null,PV={doc:null,zoom:1,url:''};
+function loadPdfJs(){if(_pdfjs)return _pdfjs;_pdfjs=new Promise((res,rej)=>{if(window.pdfjsLib)return res(window.pdfjsLib);
+ const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
+ sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';res(window.pdfjsLib)};
+ sc.onerror=()=>{_pdfjs=null;rej(new Error('viewer'))};document.head.appendChild(sc)});return _pdfjs}
+const pv=document.getElementById('pdfv');
+async function drawPdf(){if(!PV.doc)return;const box=pv.querySelector('.pdfpages');box.innerHTML='';
+ const cw=Math.max(200,Math.min(900,box.clientWidth-24)),dpr=Math.min(2.5,window.devicePixelRatio||1);
+ for(let i=1;i<=PV.doc.numPages;i++){const pg=await PV.doc.getPage(i),v1=pg.getViewport({scale:1}),sc=cw*PV.zoom/v1.width,vp=pg.getViewport({scale:sc*dpr});
+  const css=v1.width*sc,ed=Math.min(dpr,4096/css),vq=ed===dpr?vp:pg.getViewport({scale:sc*ed});
+  const cv=document.createElement('canvas');cv.width=vq.width;cv.height=vq.height;cv.style.width=(vq.width/ed)+'px';cv.style.height=(vq.height/ed)+'px';
+  box.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vq}).promise}}
+async function openPdf(a){const rec=a&&await pdfGet(a.id).catch(()=>null);if(!rec)return;
+ if(PV.url)URL.revokeObjectURL(PV.url);PV.url=URL.createObjectURL(rec.blob);PV.zoom=1;PV.rec=rec;PV.title=a.title||'';
+ pv.querySelector('.pdft').textContent=a.title;const dl=pv.querySelector('.pdfdl');dl.href=PV.url;dl.download=rec.name||'paper.pdf';const sv=pv.querySelector('.pdfsave');sv.href=PV.url;sv.download=rec.name||'paper.pdf';
+ const box=pv.querySelector('.pdfpages');box.innerHTML='<div class="pdfmsg">PDF 여는 중…</div>';pv.classList.add('on');
+ try{const lib=await loadPdfJs();PV.doc=await lib.getDocument({data:new Uint8Array(await rec.blob.arrayBuffer())}).promise;await drawPdf()}
+ catch(e){PV.doc=null;box.innerHTML='<iframe class="pdfif" title="PDF"></iframe>';box.querySelector('iframe').src=PV.url}}
+/* PDF 손가락 확대: 두 손가락으로 벌리면 그 자리를 중심으로 확대, 손을 떼면 선명하게 다시 그림 */
+(function(){const box=pv&&pv.querySelector('.pdfpages');if(!box)return;let st=null;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ const cvs=()=>[...box.querySelectorAll('canvas')];
+ box.addEventListener('touchstart',e=>{if(e.touches.length!==2||!PV.doc)return;const r=box.getBoundingClientRect();
+  const cx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,cy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+  st={d:dist(e.touches),cx,cy,ox:box.scrollLeft+cx,oy:box.scrollTop+cy,s:1};
+  cvs().forEach(c=>{c.style.transformOrigin=`${st.ox-c.offsetLeft}px ${st.oy-c.offsetTop}px`})},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!st||e.touches.length!==2)return;e.preventDefault();
+  st.s=Math.min(4/PV.zoom,Math.max(.5/PV.zoom,dist(e.touches)/st.d));cvs().forEach(c=>c.style.transform=`scale(${st.s})`)},{passive:false});
+ const end=async()=>{if(!st)return;const {s,ox,oy,cx,cy}=st;st=null;
+  if(Math.abs(s-1)<.03){cvs().forEach(c=>c.style.transform='');return}
+  const old=PV.zoom;PV.zoom=Math.min(4,Math.max(.5,old*s));const k=PV.zoom/old;
+  await drawPdf();box.scrollLeft=ox*k-cx;box.scrollTop=oy*k-cy};
+ box.addEventListener('touchend',e=>{if(e.touches.length<2)end()});box.addEventListener('touchcancel',end)})();
+/* 화면 방향 고정(돌린 화면)에서 손가락 스크롤: 휴대폰 브라우저는 돌린 화면 안의 스크롤 방향을 제대로 못 맞춰서
+   (위로 쓸어도 옆으로 밀리는 식) 직접 계산해서 움직임. 관성도 흉내냄 */
+(function(){const de=document.documentElement;let T=null,raf=0;
+ const scroller=el=>{for(;el&&el!==document.body;el=el.parentElement){const cs=getComputedStyle(el);
+   if((/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)||(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1))return el}return null};
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ addEventListener('touchstart',e=>{cancelAnimationFrame(raf);T=null;if(!de.classList.contains('rot')||e.touches.length!==1)return;
+  const el=scroller(e.target);if(!el)return;const t=e.touches[0];T={el,x:t.clientX,y:t.clientY,vx:0,vy:0,t:performance.now(),moved:false}},{passive:true,capture:true});
+ addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){T=null;return}const t=e.touches[0],now=performance.now();
+  const [lx,ly]=local(t.clientX-T.x,t.clientY-T.y);if(!T.moved&&Math.hypot(lx,ly)<4)return;T.moved=true;e.preventDefault();
+  T.el.scrollLeft-=lx;T.el.scrollTop-=ly;const dt=Math.max(1,now-T.t);T.vx=.8*(lx/dt)+.2*T.vx;T.vy=.8*(ly/dt)+.2*T.vy;T.x=t.clientX;T.y=t.clientY;T.t=now},{passive:false,capture:true});
+ addEventListener('touchend',()=>{if(!T||!T.moved){T=null;return}let {el,vx,vy}=T,last=performance.now();T=null;
+  const step=now=>{const dt=now-last;last=now;el.scrollLeft-=vx*dt;el.scrollTop-=vy*dt;vx*=Math.pow(.95,dt/16);vy*=Math.pow(.95,dt/16);
+   if(Math.abs(vx)+Math.abs(vy)>.02)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)},{capture:true});})();
+/* 휴대폰 뒤로 가기: 열린 창부터 닫기 (앱에서 부름) */
+window.sdBack=function(){
+ const pvv=document.querySelector('.pdfv.on');if(pvv){closePdf();return true}
+ for(const id of ['help','alarm','kwbox']){const m=document.getElementById(id);if(m&&!m.hidden){m.hidden=true;return true}}
+ const sh=document.querySelector('.sheet.on');if(sh){document.querySelectorAll('.sheet.on,.sheetbg.on').forEach(x=>x.classList.remove('on'));return true}
+ if(ov&&ov.classList.contains('on')){hide();return true}
+ if(window.sdCandBack&&sdCandBack())return true
+ return false};
+/* PDF 보내기: 앱이면 안드로이드 공유창, 브라우저면 기기 공유창(아이폰·안드로이드·윈도우·맥), 안 되면 파일로 내려받기 */
+function b64chunks(buf,fn){const N=786432;for(let i=0;i<buf.length;i+=N){let s='';const c=buf.subarray(i,i+N);
+ for(let j=0;j<c.length;j+=8192)s+=String.fromCharCode.apply(null,c.subarray(j,j+8192));fn(btoa(s))}}
+async function sharePdf(){const rec=PV.rec;if(!rec)return false;const name=rec.name||'paper.pdf',title=PV.title||'';
+ if(window.SDApp&&SDApp.shareBegin){SDApp.shareBegin(name);b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.shareEnd(title);return true}
+ const file=new File([rec.blob],name,{type:'application/pdf'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title});return true}}
+ catch(e){if(e&&e.name==='AbortError')return true}
+ return false}
+/* 💾 저장: 앱이면 안드로이드 '저장 위치 선택' 창, 브라우저면 파일로 내려받기(위치는 브라우저 설정) */
+async function savePdfAs(){const rec=PV.rec;if(!rec)return false;
+ if(window.SDApp&&SDApp.saveAsEnd){SDApp.shareBegin(rec.name||'paper.pdf');b64chunks(new Uint8Array(await rec.blob.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveAsEnd();return true}
+ return false}
+/* 🔔 알림 설정 (안드로이드 앱에서만) */
+(function(){const w=document.getElementById('alarm');if(!w||!window.SDApp||!SDApp.getAlarm)return;
+ const on=w.querySelector('#al-on'),tm=w.querySelector('#al-time'),btn=document.querySelector('.alarmbtn');
+ const read=()=>{try{return JSON.parse(SDApp.getAlarm())}catch(e){return {on:false,h:7,m:30,wk:false}}};
+ const pad=n=>String(n).padStart(2,'0');
+ const paintBtn=()=>{const a=read();if(!btn)return;btn.classList.toggle('on',!!a.on);btn.textContent=a.on?'🔔 '+pad(a.h)+':'+pad(a.m):'🔕 알림'};
+ const load=()=>{const a=read();on.checked=!!a.on;tm.value=pad(a.h)+':'+pad(a.m);w.querySelector('input[name=al-wk][value="'+(a.wk?1:0)+'"]').checked=true};
+ const close=()=>{w.hidden=true};
+ if(btn)btn.onclick=()=>{load();w.hidden=false};
+ w.querySelector('.hx').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
+ w.querySelector('.al-test').onclick=()=>SDApp.testAlarm();
+ w.querySelector('.al-save').onclick=()=>{const [h,m]=(tm.value||'07:30').split(':').map(Number);
+  const wk=w.querySelector('input[name=al-wk]:checked').value==='1';SDApp.setAlarm(on.checked,h||0,m||0,wk);paintBtn();close()};
+ paintBtn()})();
+/* 첫 화면 업데이트 버튼: 앱이 새 버전을 찾으면 sdUpd(최신, 내 버전, 이름)를 부름 */
+window.sdUpd=function(latest,mine,name){document.querySelectorAll('.updbtn').forEach(b=>{const on=!!(window.SDApp&&SDApp.startUpdate&&latest>mine);
+ let cur='';try{cur=SDApp.appVersion?SDApp.appVersion():''}catch(e){}
+ b.disabled=false;b.classList.toggle('on',on);
+ b.textContent=on?'⬆ 업데이트 '+(name||''):'✓ 최신 '+cur;b.title=on?'새 버전이 있어요. 누르면 받아서 설치 화면을 열어요':'최신 버전이에요. 누르면 지금 다시 확인해요';
+ b.onclick=on?()=>{b.textContent='⬇ 받는 중…';b.disabled=true;SDApp.startUpdate()}:()=>{b.textContent='확인 중…';try{SDApp.checkUpdate()}catch(e){}}})};
+(function(){if(window.SDApp)try{window.sdUpd(0,0,'')}catch(e){}})();
+/* 앱 버전 · 업데이트 확인 */
+(function(){if(!window.SDApp)return;try{const v=SDApp.appVersion?SDApp.appVersion():'';document.querySelectorAll('.appver').forEach(x=>x.textContent=v||'')}catch(e){}
+ document.querySelectorAll('.updchk').forEach(b=>{if(!SDApp.checkUpdate){b.hidden=true;return}b.onclick=()=>SDApp.checkUpdate()})})();
+/* 사용법 창 */
+(function(){const h=document.getElementById('help');if(!h)return;const cards=[...h.querySelectorAll('.hcards section')];let i=0;
+ const show=k=>{i=Math.max(0,Math.min(cards.length-1,k));cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  h.querySelector('.hpage').textContent=(i+1)+' / '+cards.length;h.querySelector('.hprev').disabled=i===0;
+  const n=h.querySelector('.hnext');n.textContent=i===cards.length-1?'닫기':'다음 ▶'};
+ const close=()=>{h.hidden=true};
+ document.querySelectorAll('.helpbtn').forEach(b=>b.onclick=()=>{show(0);h.hidden=false});
+ h.querySelector('.hx').onclick=close;h.querySelector('.hprev').onclick=()=>show(i-1);
+ h.querySelector('.hnext').onclick=()=>{if(i===cards.length-1)close();else show(i+1)};
+ h.addEventListener('click',e=>{if(e.target===h)close()});
+ sdSwipe(h.querySelector('.helpbox'),h.querySelector('.hprev'),()=>i===cards.length-1?null:h.querySelector('.hnext'));
+ document.addEventListener('keydown',e=>{if(h.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)})})();
+function closePdf(){pv.classList.remove('on');pv.querySelector('.pdfpages').innerHTML='';if(PV.doc){PV.doc.destroy&&PV.doc.destroy();PV.doc=null}}
+if(pv){pv.querySelector('.pdfclose').onclick=closePdf;
+ pv.querySelector('.pdfsave').onclick=e=>{if(window.SDApp&&SDApp.saveAsEnd){e.preventDefault();savePdfAs()}};
+ pv.querySelector('.pdfdl').onclick=e=>{if(e.currentTarget.dataset.dl){delete e.currentTarget.dataset.dl;return}e.preventDefault();const a=e.currentTarget;
+  sharePdf().then(ok=>{if(!ok){a.dataset.dl='1';a.click()}}).catch(()=>{a.dataset.dl='1';a.click()})};
+ const keepZoom=async f=>{const b=pv.querySelector('.pdfpages'),rx=(b.scrollLeft+b.clientWidth/2)/Math.max(1,b.scrollWidth),ry=(b.scrollTop+b.clientHeight/2)/Math.max(1,b.scrollHeight);
+  PV.zoom=Math.min(4,Math.max(.5,PV.zoom*f));await drawPdf();b.scrollLeft=rx*b.scrollWidth-b.clientWidth/2;b.scrollTop=ry*b.scrollHeight-b.clientHeight/2};
+ pv.querySelector('.pzin').onclick=()=>keepZoom(1.25);
+ pv.querySelector('.pzout').onclick=()=>keepZoom(1/1.25)}
+function selAll(){const el=pn.querySelector('.p-sel'),r=document.createRange();r.selectNodeContents(el);
+ const sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
+ pn.querySelector('.p-hint').textContent='선택됨 · 선택 부분을 한 번 누르면 번역 메뉴가 나와요'}
+function plain(){const a=D[cur];return a.title+'\n\n'+(a.abstract||[]).map(([l,t])=>(l?l+': ':'')+t).join('\n\n')}
+async function copyAll(){const t=plain();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){selAll();try{ok=document.execCommand('copy')}catch(x){}}
+ pn.querySelector('.p-hint').textContent=ok?'복사됨 · 번역 앱에 붙여넣으세요':'복사가 안 되면 전체 선택 후 직접 복사해주세요'}
+function hide(){ov.classList.remove('on');window.getSelection().removeAllRanges();document.body.style.overflow='';cur=-1;if(MODE==='fav')load()}
+if(grid){
+ grid.addEventListener('click',e=>{const fb=e.target.closest('[data-fold]');
+  if(fb){e.stopPropagation();openMove(D[+fb.dataset.fold]);return}
+  const s=e.target.closest('[data-star]');
+  if(s){e.stopPropagation();toggle(D[+s.dataset.star]);return}
+  const c=e.target.closest('.card');if(!c)return;
+  if(window.SELMODE){const id=D[+c.dataset.i].id;SEL.has(id)?SEL.delete(id):SEL.add(id);markSel();return}
+  show(+c.dataset.i)});
+ grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();show(+e.target.dataset.i)}});}
+if(ov){ov.addEventListener('click',e=>{if(e.target===ov)hide()});
+ ov.querySelector('.x').onclick=hide;ov.querySelector('.prev').onclick=()=>show(cur-1);ov.querySelector('.next').onclick=()=>show(cur+1);
+ /* 논문 창을 손가락으로 좌우로 밀어 이전/다음 논문 (돌린 화면이면 방향을 맞춰 계산) */
+ (function(){const de=document.documentElement;let S=null;
+  const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+  const reset=()=>{pn.style.transition='transform .18s ease,opacity .18s ease';pn.style.transform='';pn.style.opacity=''};
+  pn.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||e.target.closest('input,textarea,select,.pdfv'))return;
+   const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null}},{passive:true});
+  pn.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];
+   const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+   if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+   if(S.h){S.lx=lx;pn.style.transition='none';pn.style.transform=`translateX(${lx*.45}px)`;pn.style.opacity=String(Math.max(.55,1-Math.abs(lx)/600))}},{passive:true});
+  const end=()=>{if(!S)return;const {h,lx=0}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;
+   if(!h){return}if(Math.abs(lx)>70||(fast&&Math.abs(lx)>35)){const d=lx<0?1:-1;show(cur+d);
+     pn.style.transition='none';pn.style.transform=`translateX(${d*60}px)`;pn.style.opacity='.35';requestAnimationFrame(()=>requestAnimationFrame(reset))}
+   else reset()};
+  pn.addEventListener('touchend',end);pn.addEventListener('touchcancel',()=>{S=null;reset()})})();
+ pn.querySelector('.fav').onclick=()=>toggle(D[cur],true);
+ pn.querySelector('.sel').onclick=selAll;
+ const pfile=pn.querySelector('.pdffile');
+ pn.querySelector('.pdfadd').onclick=()=>{pfile.value='';pfile.click()};
+ pfile.onchange=()=>{if(pfile.files[0])savePdf(D[cur],pfile.files[0])};
+ pn.querySelector('.pdfopen').onclick=()=>openPdf(D[cur]);
+ pn.querySelector('.pdfdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요?';return}
+  delete b.dataset.sure;b.textContent='🗑';await pdfDel(D[cur].id).catch(()=>{});PDFKEYS.delete(D[cur].id);pdfBtns(D[cur]);markPdf();
+  pn.querySelector('.p-hint').textContent='이 기기에서 PDF를 지웠어요';if(MODE==='fav')load()};
+ pn.querySelector('.go').addEventListener('click',()=>lastOpen(D[cur]));pn.querySelector('.cp').onclick=copyAll;
+ document.addEventListener('keydown',e=>{if(pv&&pv.classList.contains('on')){if(e.key==='Escape')closePdf();return}if(!ov.classList.contains('on'))return;
+  if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
+window.addEventListener('storage',e=>{if(e.key===KEY){if(MODE==='fav')load();else paint()}});
+
+/* ---------- 페이지별 ---------- */
+/* ===== 백업: 즐겨찾기·폴더·PDF를 zip 하나로 ===== */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+  h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(h.buffer,nm,d);const c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+  c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cen.push(c.buffer,nm);off+=30+nm.length+d.length}
+ const csz=cen.reduce((t,x)=>t+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'})}
+function readZip(buf){const v=new DataView(buf),out={},dec=new TextDecoder();let p=0;
+ while(p+30<=buf.byteLength&&v.getUint32(p,true)===0x04034b50){const meth=v.getUint16(p+8,true),size=v.getUint32(p+18,true),nl=v.getUint16(p+26,true),xl=v.getUint16(p+28,true);
+  const name=dec.decode(new Uint8Array(buf,p+30,nl)),st=p+30+nl+xl;if(meth===0)out[name]=new Uint8Array(buf,st,size);p=st+size}return out}
+async function exportBackup(){const msg=document.getElementById('bkmsg');if(msg)msg.textContent='백업 만드는 중…';
+ const enc=new TextEncoder(),files=[],pdfs=[];
+ try{const keys=await pdbReq('readonly',st=>st.getAllKeys()),vals=await pdbReq('readonly',st=>st.getAll());
+  for(let i=0;i<keys.length;i++){const r=vals[i];if(!r||!r.blob)continue;const fn='pdf/'+String(i+1).padStart(4,'0')+'.pdf';
+   files.push({name:fn,data:new Uint8Array(await r.blob.arrayBuffer())});pdfs.push({id:keys[i],file:fn,name:r.name||'',title:r.title||'',t:r.t||0})}}catch(e){console.log(e)}
+ const meta={app:'spine-daily',version:4,exported:new Date().toISOString(),favs:favs(),folders:folders(),pdfs,topics:lsj('sd-topics',[]),mine:mineRecs()};
+ files.unshift({name:'backup.json',data:enc.encode(JSON.stringify(meta))});
+ const zip=makeZip(files),name='spine-daily-backup-'+new Date().toISOString().slice(0,10)+'.zip';
+ if(window.SDApp&&SDApp.saveDownload){SDApp.shareBegin(name);b64chunks(new Uint8Array(await zip.arrayBuffer()),c=>SDApp.shareChunk(c));SDApp.saveDownload('application/zip')}
+ else{const u=URL.createObjectURL(zip),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ if(msg)msg.textContent=`백업: 즐겨찾기 ${Object.keys(meta.favs).length}편 · PDF ${pdfs.length}개`}
+async function importBackup(fl){const msg=document.getElementById('bkmsg');let n=null,zip=null;
+ try{if(/\.zip$/i.test(fl.name)||fl.type==='application/zip'){zip=readZip(await fl.arrayBuffer());n=JSON.parse(new TextDecoder().decode(zip['backup.json']))}
+  else n=JSON.parse(await fl.text())}catch(e){if(msg)msg.textContent='백업 파일을 읽지 못했어요';return}
+ if(!n||typeof n!=='object')return;const f=favs();
+ if(n.favs||n.version){Object.assign(f,n.favs||{});setFolders(folders().concat(n.folders||[]))}else Object.assign(f,n);setFavs(f);
+ try{if(Array.isArray(n.topics)&&n.topics.length)localStorage.setItem('sd-topics',JSON.stringify(n.topics.slice(0,3)));if(n.mine&&typeof n.mine==='object')setMineRecs(Object.assign(mineRecs(),n.mine))}catch(e){}
+ let np=0;
+ if(zip)for(const p of n.pdfs||[]){const d=zip[p.file];if(!d)continue;const blob=new Blob([d],{type:'application/pdf'});
+  try{await pdfPut(p.id,{blob,name:p.name||'paper.pdf',size:blob.size,t:p.t||Date.now(),title:p.title||''});np++}catch(e){console.log(e)}}
+ await refreshPdfKeys();if(msg)msg.textContent=`불러옴: 즐겨찾기 ${Object.keys(n.favs||n).length}편 · PDF ${np}개`;
+ if(typeof renderManage==='function')try{renderManage()}catch(e){}load()}
+/* ===== 날짜 즐겨찾기 ===== */
+const DFK='sd-favdays';
+function favDays(){try{const v=JSON.parse(localStorage.getItem(DFK)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function setFavDays(a){try{localStorage.setItem(DFK,JSON.stringify([...new Set(a)].sort().reverse()))}catch(e){}}
+document.querySelectorAll('.dayfav').forEach(b=>{const d=b.dataset.day;
+ const paintB=()=>{const on=favDays().includes(d);b.classList.toggle('on',on);b.textContent=on?'★ 이 날':'☆ 이 날';b.title=on?'날짜 즐겨찾기 해제':'이 날짜를 즐겨찾기'};
+ b.onclick=()=>{const f=favDays();setFavDays(f.includes(d)?f.filter(x=>x!==d):f.concat(d));paintB()};paintB()});
+/* ===== Archive: 연도 → 월 → 달력, 기기 저장 관리 ===== */
+(function(){const box=document.getElementById('arch');if(!box)return;
+ const DAYS=JSON.parse(document.getElementById('days').textContent),HAS=new Set(DAYS);
+ const sub=document.getElementById('arsub'),back=document.getElementById('arback'),edit=document.getElementById('aredit'),foot=document.getElementById('arfoot');
+ const CN='spine-daily-v7',url=d=>new URL('days/'+d+'.html',location.href).href;
+ let st={v:'years',y:0,m:0,edit:false,fp:0},saved=new Set();
+ async function scan(){saved=new Set();try{const c=await caches.open(CN);for(const d of DAYS)if(await c.match(url(d)))saved.add(d)}catch(e){}}
+ const MB=b=>(b/1048576).toFixed(b<1048576?2:1)+'MB';
+ // 무엇이 공간을 쓰는지 나눠서 보여 줌 (PDF 저장소 · 화면 저장 · 기타)
+ async function usage(){let tot=0,det={};try{const e=await navigator.storage.estimate();tot=e.usage||0;det=e.usageDetails||{}}catch(e){}
+  let pdfN=0,pdfB=0;try{const v=await pdbReq('readonly',st=>st.getAll());for(const r of v||[])if(r&&r.blob){pdfN++;pdfB+=r.blob.size}}catch(e){}
+  let orN=0,orB=0;try{const fv=favs();await pdbReq('readonly',st=>new Promise(res=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res();if(!fv[c.key]&&c.value&&c.value.blob){orN++;orB+=c.value.blob.size}c.continue()}}))}catch(e){}ORPH=orN;
+  let cN=0,cB=0;try{const c=await caches.open(CN);for(const k of await c.keys()){cN++;try{const r=await c.match(k);if(r&&r.type!=='opaque')cB+=(await r.clone().blob()).size}catch(x){}}}catch(e){}
+  const idb=det.indexedDB||0,cache=det.caches||0,other=Math.max(0,tot-idb-cache);
+  return `전체 ${MB(tot)} = PDF ${pdfN}개 ${MB(pdfB)}`+(orN?` (그중 즐겨찾기 밖 ${orN}개 ${MB(orB)})`:'')+` · 화면 저장 ${cN}개 ${MB(cB)}`+(idb||cache?` · (브라우저 집계: 데이터 ${MB(idb)}, 캐시 ${MB(cache)}${other>1048576?', 기타 '+MB(other):''})`:'')}
+ let ORPH=0;
+ async function delOrphans(){try{const fv=favs(),ks=await pdbReq('readonly',st=>st.getAllKeys());for(const k of ks||[])if(!fv[k]){await pdfDel(k);try{PDFKEYS.delete(k)}catch(x){}}}catch(e){}}
+ async function cleanup(){try{const c=await caches.open(CN);for(const k of await c.keys()){const u=new URL(k.url);const m=u.pathname.match(/days\/(\d{4}-\d{2}-\d{2})\.html$/);
+   if(!(m&&saved.has(m[1])))await c.delete(k)}}catch(e){}
+  try{for(const k of await caches.keys())if(k!==CN)await caches.delete(k)}catch(e){}}
+ async function getDay(d){const c=await caches.open(CN),r=await fetch(url(d),{cache:'no-cache'});if(r.ok){await c.put(url(d),r.clone());saved.add(d)}}
+ async function delDay(d){const c=await caches.open(CN);await c.delete(url(d));saved.delete(d)}
+ const pad=n=>String(n).padStart(2,'0'),KDOW=['일','월','화','수','목','금','토'];
+ function years(){const ys=[...new Set(DAYS.map(d=>+d.slice(0,4)))].sort((a,b)=>b-a),fd=favDays().filter(d=>HAS.has(d));
+  return `<div class="argrid ys">${ys.map(y=>`<button class="artile" data-y="${y}"><b>${y}</b><span>${DAYS.filter(d=>+d.slice(0,4)===y).length}일</span></button>`).join('')}
+   <button class="artile favt" data-fav="1"${fd.length?'':' disabled'}><b>★</b><span>즐겨찾기 날짜 ${fd.length}</span></button></div>`}
+ function months(y){return `<div class="argrid ms">${Array.from({length:12},(_,k)=>{const m=k+1,n=DAYS.filter(d=>d.startsWith(y+'-'+pad(m))).length;
+  return `<button class="artile" data-m="${m}"${n?'':' disabled'}><b>${m}월</b><span>${n?n+'일':'–'}</span></button>`}).join('')}</div>`}
+ function cal(y,m){const first=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate(),fd=new Set(favDays()),today=DAYS[DAYS.length-1];let h=KDOW.map((w,i)=>`<i class="dow${i===0?' sun':i===6?' sat':''}">${w}</i>`).join('');
+  for(let k=0;k<first;k++)h+='<span></span>';
+  for(let d=1;d<=last;d++){const ds=`${y}-${pad(m)}-${pad(d)}`,has=HAS.has(ds);
+   h+=has?`<button class="cday${fd.has(ds)?' fav':''}${saved.has(ds)?' sv':''}${ds===today?' today':''}${st.edit?' ed':''}" data-d="${ds}"><b>${d}</b>${fd.has(ds)?'<em>★</em>':''}${saved.has(ds)?'<u></u>':''}</button>`:`<span class="cday off">${d}</span>`}
+  return `<div class="cal">${h}</div>`}
+ function favList(){const fd=favDays().filter(d=>HAS.has(d)),P=12,pages=Math.max(1,Math.ceil(fd.length/P));st.fp=Math.max(0,Math.min(pages-1,st.fp));
+  return `<div class="argrid fl">${fd.slice(st.fp*P,st.fp*P+P).map(d=>`<a class="artile" href="days/${d}.html"><b>★ ${+d.slice(5,7)}/${+d.slice(8)}</b><span>${d.slice(0,4)}</span></a>`).join('')}</div>`
+   +(pages>1?`<div class="fpg"><button class="pill" data-fp="-1">◀</button><span>${st.fp+1} / ${pages}</span><button class="pill" data-fp="1">▶</button></div>`:'')}
+ async function paint(){back.hidden=st.v==='years';edit.hidden=st.v!=='cal';edit.classList.toggle('on',st.edit);edit.textContent=st.edit?'✓ 관리 끝내기':'📥 기기 저장 관리';
+  if(st.v==='years'){sub.textContent='연도를 고르세요';box.innerHTML=years();foot.textContent=''}
+  else if(st.v==='months'){sub.textContent=st.y+'년 · 월을 고르세요';box.innerHTML=months(st.y);foot.textContent=''}
+  else if(st.v==='fav'){sub.textContent='★ 즐겨찾기한 날짜';box.innerHTML=favList();foot.textContent=''}
+  else{sub.textContent=st.edit?`${st.y}년 ${st.m}월 · 날짜를 누르면 기기에 저장 ↔ 삭제`:`${st.y}년 ${st.m}월 · 날짜를 고르세요`;box.innerHTML=cal(st.y,st.m);
+   const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));
+   foot.innerHTML=st.edit?`<button class="pill" data-all="get">📥 이 달 모두 저장</button><button class="pill" data-all="del">🗑 이 달 모두 지우기</button><button class="pill" data-all="clean">🧹 임시 파일 정리</button><span class="use">● 기기에 저장됨 ${ms.filter(d=>saved.has(d)).length}/${ms.length} · ${await usage()}</span>`+(ORPH?`<button class="pill" data-all="orph">🗑 즐겨찾기 밖 PDF ${ORPH}개 지우기</button>`:'')
+    :`<span class="use">★ 즐겨찾기한 날 · ● 기기에 저장된 날 (인터넷 없이도 열림)</span>`}}
+ box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+  if(t.dataset.y){st={...st,v:'months',y:+t.dataset.y}}else if(t.dataset.fav){st={...st,v:'fav',fp:0}}
+  else if(t.dataset.m){st={...st,v:'cal',m:+t.dataset.m,edit:false}}else if(t.dataset.fp){st.fp+=+t.dataset.fp}
+  else if(t.dataset.d){const d=t.dataset.d;if(!st.edit){location.href='days/'+d+'.html';return}
+   t.classList.add('busy');try{saved.has(d)?await delDay(d):await getDay(d)}catch(err){console.log(err)}}
+  paint()});
+ foot.addEventListener('click',async e=>{const t=e.target.closest('[data-all]');if(!t)return;t.disabled=true;
+  if(t.dataset.all==='orph'){if(!t.dataset.sure){t.dataset.sure=1;t.disabled=false;t.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent=`🗑 즐겨찾기 밖 PDF ${ORPH}개 지우기`}},3000);return}
+   t.textContent='지우는 중…';await delOrphans();paint();return}
+  if(t.dataset.all==='clean'){t.textContent='정리 중…';await cleanup();await scan();paint();return}
+  const ms=DAYS.filter(d=>d.startsWith(st.y+'-'+pad(st.m)));for(const d of ms){try{t.dataset.all==='get'?(saved.has(d)||await getDay(d)):await delDay(d)}catch(err){}}paint()});
+ back.onclick=()=>{if(st.v==='cal')st={...st,v:'months',edit:false};else st={...st,v:'years'};paint()};
+ edit.onclick=()=>{st.edit=!st.edit;paint()};
+ // 처음엔 연도가 하나뿐이면 바로 그 해의 월로
+ const ys=[...new Set(DAYS.map(d=>+d.slice(0,4)))];if(ys.length===1)st={...st,v:'months',y:ys[0]};
+ scan().then(paint);paint()})();
+/* ===== 즐겨찾기 여러 개 선택: 옮기기 · PDF만 지우기 · 삭제 ===== */
+window.SELMODE=false;const SEL=new Set();
+function markSel(){document.querySelectorAll('#grid .card').forEach(c=>{const a=D[+c.dataset.i];c.classList.toggle('sel',!!(a&&SEL.has(a.id)))});
+ const n=document.getElementById('seln');if(n)n.textContent=SEL.size+'개 선택';
+ ['selpdf','seldel','selmove'].forEach(k=>{const b=document.getElementById(k);if(b){b.disabled=!SEL.size;delete b.dataset.sure;b.textContent=b.dataset.label||b.textContent}})}
+(function(){const btn=document.getElementById('fselect'),bar=document.getElementById('selbar');if(!btn||!bar)return;
+ ['selpdf','seldel','selmove'].forEach(k=>{const b=document.getElementById(k);b.dataset.label=b.textContent});
+ const setMode=on=>{window.SELMODE=on;SEL.clear();bar.hidden=!on;btn.classList.toggle('on',on);btn.textContent=on?'✓ 선택 끝':'☑ 선택';
+  document.body.classList.toggle('selecting',on);try{calcPS();render()}catch(e){}markSel()};
+ btn.onclick=()=>setMode(!window.SELMODE);
+ new MutationObserver(()=>{if(window.SELMODE)markSel()}).observe(document.getElementById('grid'),{childList:true});
+ document.getElementById('selall').onclick=()=>{D.forEach(a=>SEL.add(a.id));markSel()};
+ document.getElementById('selnone').onclick=()=>{SEL.clear();markSel()};
+ const sure=(b,txt)=>{if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent=txt;setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.label}},4000);return false};
+ document.getElementById('selpdf').onclick=async e=>{const b=e.currentTarget,ids=[...SEL].filter(i=>PDFKEYS.has(i));
+  if(!ids.length){b.textContent='PDF 없음';setTimeout(()=>b.textContent=b.dataset.label,1500);return}
+  if(!sure(b,`PDF ${ids.length}개 지울까요? 한 번 더`))return;
+  for(const id of ids){try{await pdfDel(id)}catch(x){}PDFKEYS.delete(id)}SEL.clear();load();markSel()};
+ document.getElementById('seldel').onclick=async e=>{const b=e.currentTarget,ids=[...SEL];if(!ids.length)return;
+  if(!sure(b,`${ids.length}편 삭제할까요? 한 번 더`))return;
+  const f=favs();for(const id of ids){delete f[id];if(PDFKEYS.has(id)){try{await pdfDel(id)}catch(x){}PDFKEYS.delete(id)}}
+  setFavs(f);SEL.clear();load();markSel()};
+ document.getElementById('selmove').onclick=()=>{if(!SEL.size)return;openMove({id:'__multi__',title:SEL.size+'편 한꺼번에 옮기기'})};
+})();
+function load(){
+ if(MODE==='day'){D=JSON.parse(document.getElementById('data').textContent);render();mineInit()}
+ else if(MODE==='fav'){const all=favs(),w=words();fillFolderSel(all);
+  const cf=$f('fsel').value||'__all',so=$f('fsort').value||'saved_desc';
+  const yr=a=>parseInt(a.year)||0,txt2=s=>String(s||'').toLowerCase();
+  const cmp={saved_desc:(a,b)=>(b.saved||0)-(a.saved||0),saved_asc:(a,b)=>(a.saved||0)-(b.saved||0),
+   year_desc:(a,b)=>yr(b)-yr(a)||(b.saved||0)-(a.saved||0),year_asc:(a,b)=>yr(a)-yr(b)||(a.saved||0)-(b.saved||0),
+   journal:(a,b)=>txt2(a.journal).localeCompare(txt2(b.journal))||yr(b)-yr(a),title:(a,b)=>txt2(a.title).localeCompare(txt2(b.title))}[so];
+  D=Object.values(all).filter(a=>cf==='__all'||(cf==='__pdf'?PDFKEYS.has(a.id):cf==='__none'?!a.folder:a.folder===cf)).filter(a=>match(a,w)).sort(cmp);
+  pdfUsage().then(u=>{const el=document.getElementById('pdfuse');if(el)el.textContent=u.n?`PDF ${u.n}개 · ${u.mb.toFixed(1)}MB (이 기기)`:''});
+  empty.textContent=Object.keys(all).length?'검색 결과가 없어요.':'아직 즐겨찾기한 논문이 없어요. 카드의 ☆를 누르면 여기에 모여요.';
+  document.getElementById('n').textContent=Object.keys(all).length+'편 저장됨';render()}
+ else if(MODE==='search'){search(false)}
+ else counts()}
+
+/* 검색: 여러 곳을 골라 한꺼번에 + Advanced 조건 */
+const ENAME={archive:'보관함',pubmed:'PubMed',openalex:'OpenAlex'};
+let ON=(()=>{try{const v=(JSON.parse(localStorage.getItem('sd-engines'))||[]).filter(x=>ENAME[x]);if(v.length)return new Set(v)}catch(e){}return new Set(['archive','pubmed','openalex'])})();
+let tok=0,busy=false,ALL=null,pm={ids:[],total:0,shown:0},oa={page:0,total:0},stat={};
+const cnt=document.getElementById('cnt'),moreBtn=document.getElementById('more');
+const $=id=>document.getElementById(id);
+function adv(){const v=id=>($(id)?$(id).value:'').trim();
+ const a={from:v('a-from'),to:v('a-to'),au:v('a-au'),jr:v('a-jr'),doi:v('a-doi').replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase(),ti:v('a-ti')};
+ a.n=['au','jr','doi','ti'].filter(k=>a[k]).length+((a.from||a.to)?1:0);return a}
+function hasQuery(){return words().length>0||adv().n>0}
+function ym(v){const m=/^(\d{4})\D*(\d{1,2})?/.exec(String(v||'').trim());if(!m)return null;
+ const mo=m[2]?Math.min(12,Math.max(1,+m[2])):null;return{y:+m[1],m:mo}}
+const pad=n=>String(n).padStart(2,'0');
+function range(a){let f=ym(a.from),t=ym(a.to);
+ if(f&&t&&(f.y*12+(f.m||1))>(t.y*12+(t.m||12))){const x=f;f=t;t=x}
+ return{f:f?{y:f.y,m:f.m||1}:null,t:t?{y:t.y,m:t.m||12,d:new Date(t.y,t.m||12,0).getDate()}:null}}
+async function getAll(){if(!ALL){const r=await fetch('all.json',{cache:'no-cache'});ALL=await r.json()}return ALL}
+async function eutils(ep,params){
+ const u='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'+ep+'?'+new URLSearchParams(Object.assign({tool:'spine_daily_web'},params));
+ for(let t=0;t<4;t++){const r=await fetch(u);if(r.status===429){await new Promise(z=>setTimeout(z,1200*(t+1)));continue}
+  if(!r.ok)throw new Error('PubMed '+r.status);return r}
+ throw new Error('PubMed가 잠시 바빠요')}
+function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+function parsePM(xml){const doc=new DOMParser().parseFromString(xml,'text/xml');
+ return [...doc.querySelectorAll('PubmedArticle')].map(pa=>{
+  const pmid=txt(pa.querySelector('MedlineCitation>PMID')),art=pa.querySelector('Article');
+  const pd=art.querySelector('JournalIssue PubDate');const year=(txt(pd&&pd.querySelector('Year'))||txt(pd&&pd.querySelector('MedlineDate'))).slice(0,4);
+  const au=[...art.querySelectorAll('AuthorList>Author')].map(x=>{const l=txt(x.querySelector('LastName'));return l?(l+' '+txt(x.querySelector('Initials'))).trim():txt(x.querySelector('CollectiveName'))}).filter(Boolean);
+  const doi=txt(pa.querySelector('PubmedData ArticleId[IdType="doi"]')).toLowerCase();
+  return{id:'pmid:'+pmid,doi,title:txt(art.querySelector('ArticleTitle')),
+   journal:txt(art.querySelector('Journal>ISOAbbreviation'))||txt(art.querySelector('Journal>Title')),year,
+   authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),
+   abstract:[...art.querySelectorAll('Abstract>AbstractText')].map(x=>[x.getAttribute('Label')||'',txt(x)]).filter(x=>x[1]),
+   url:'https://pubmed.ncbi.nlm.nih.gov/'+pmid+'/',src:['PubMed']}})}
+function oaAbs(inv){if(!inv)return'';const pos=[];for(const [w,ps] of Object.entries(inv))for(const p of ps)pos[p]=w;return pos.filter(x=>x!=null).join(' ')}
+function parseOA(r){return (r.results||[]).map(w=>{const doi=(w.doi||'').replace('https://doi.org/','').toLowerCase();
+ const loc=w.primary_location||{},src=loc.source||{},au=(w.authorships||[]).map(a=>a.author&&a.author.display_name).filter(Boolean);
+ return{id:doi?'doi:'+doi:w.id,doi,title:w.display_name||'',journal:src.display_name||'',year:String(w.publication_year||''),
+  authors:au.slice(0,3).join(', ')+(au.length>3?' et al.':''),abstract:w.abstract_inverted_index?[['',oaAbs(w.abstract_inverted_index)]]:[],
+  url:doi?'https://doi.org/'+doi:(loc.landing_page_url||w.id),src:['OpenAlex']}})}
+const SPINE_WORDS='(spine OR spinal OR vertebral OR lumbar OR cervical OR thoracolumbar OR scoliosis OR disc OR myelopathy)';
+function opt(id){return $(id)&&$(id).checked}
+async function fetchPM(first,my){
+ if(first){const a=adv(),parts=[];const kw=q.value.trim();if(kw)parts.push('('+kw+')');
+  if(a.au)parts.push(a.au.split(/[;,]/).map(x=>'"'+x.trim()+'"[au]').filter(x=>x!=='""[au]').join(' AND '));
+  if(a.jr)parts.push('"'+a.jr+'"[journal]');if(a.ti)parts.push('('+a.ti+')[ti]');if(a.doi)parts.push('"'+a.doi+'"[aid]');
+  if(opt('spineOnly')&&!a.jr&&!a.doi)parts.push('('+SPINE_J.map(j=>'"'+j+'"[ta]').join(' OR ')+')');
+  if(opt('absOnly')&&!a.doi)parts.push('hasabstract');
+  const prm={db:'pubmed',retmode:'json',retmax:200,sort:$('sort').value,term:parts.join(' AND ')};
+  if(a.from||a.to){const r=range(a);prm.datetype='pdat';
+   prm.mindate=r.f?`${r.f.y}/${pad(r.f.m)}/01`:'1800/01/01';prm.maxdate=r.t?`${r.t.y}/${pad(r.t.m)}/${pad(r.t.d)}`:'3000/12/31'}
+  const r=await(await eutils('esearch.fcgi',prm)).json();if(my!==tok)return[];
+  pm={ids:r.esearchresult.idlist||[],total:+r.esearchresult.count||0,shown:0}}
+ const next=pm.ids.slice(pm.shown,pm.shown+20);if(!next.length)return[];
+ const xml=await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:next.join(',')})).text();
+ if(my!==tok)return[];pm.shown+=next.length;const by=Object.fromEntries(parsePM(xml).map(a=>[a.id,a]));
+ return next.map(i=>by['pmid:'+i]).filter(Boolean)}
+const srcCache={};
+async function oaSource(name){if(name in srcCache)return srcCache[name];
+ const r=await fetch('https://api.openalex.org/sources?'+new URLSearchParams({search:name,'per-page':1,select:'id,display_name'}));
+ const j=r.ok?await r.json():{};const id=((j.results||[])[0]||{}).id||'';return srcCache[name]=id.split('/').pop()}
+async function fetchOA(first,my){
+ const page=first?1:oa.page+1;const a=adv(),kw=q.value.trim(),f=[];
+ const clean=s=>s.replace(/[,|:]/g,' ').trim();
+ if(opt('absOnly')&&!a.doi)f.push('has_abstract:true');
+ {const r=range(a);if(r.f)f.push(`from_publication_date:${r.f.y}-${pad(r.f.m)}-01`);if(r.t)f.push(`to_publication_date:${r.t.y}-${pad(r.t.m)}-${pad(r.t.d)}`)}
+ if(a.au)a.au.split(/[;,]/).map(clean).filter(Boolean).forEach(x=>f.push('raw_author_name.search:'+x));
+ if(a.ti)f.push('title.search:'+clean(a.ti));if(a.doi)f.push('doi:https://doi.org/'+a.doi);
+ if(a.jr){const sid=await oaSource(a.jr);if(sid)f.push('primary_location.source.id:'+sid)}
+ const prm={'per-page':25,page,select:'id,doi,display_name,publication_year,primary_location,authorships,abstract_inverted_index'};
+ let search=kw;if(opt('spineOnly')&&!a.jr&&!a.doi)search=kw?'('+kw+') AND '+SPINE_WORDS:SPINE_WORDS;
+ if(search)prm.search=search;if(f.length)prm.filter=f.join(',');
+ if($('sort').value==='pub_date'||!search)prm.sort='publication_date:desc';
+ const r=await fetch('https://api.openalex.org/works?'+new URLSearchParams(prm));if(!r.ok)throw new Error('OpenAlex '+r.status);
+ const j=await r.json();if(my!==tok)return[];oa={page,total:(j.meta&&j.meta.count)||0};return parseOA(j)}
+function key(a){const d=String(a.doi||'').toLowerCase().trim();return d?'doi:'+d:a.id}
+function merge(list){const seen=new Map(D.map((a,i)=>[key(a),i]));
+ for(const a of list){const k=key(a);
+  if(seen.has(k)){const b=D[seen.get(k)];b.src=[...new Set([...(b.src||[]),...(a.src||[])])];
+   if(!(b.abstract||[]).length&&(a.abstract||[]).length)b.abstract=a.abstract}
+  else{seen.set(k,D.length);D.push(a)}}}
+function interleave(...ls){const r=[],n=Math.max(0,...ls.map(l=>l.length));for(let i=0;i<n;i++)for(const l of ls)if(l[i])r.push(l[i]);return r}
+function remoteOn(){return ON.has('pubmed')||ON.has('openalex')}
+function archMatch(a,w,ad){if(!match(a,w))return false;const low=s=>String(s||'').toLowerCase();
+ const y=parseInt(a.year)||0,r=range(ad);if(r.f&&y&&y<r.f.y)return false;if(r.t&&y&&y>r.t.y)return false;
+ if(ad.au&&!ad.au.split(/[;,]/).every(x=>low(a.authors).replace(/\./g,'').includes(low(x).replace(/\./g,'').trim())))return false;
+ if(ad.jr&&!low(a.journal).includes(low(ad.jr)))return false;if(ad.ti&&!ad.ti.toLowerCase().split(/\s+/).every(x=>low(a.title).includes(x)))return false;
+ if(ad.doi&&low(a.doi)!==ad.doi)return false;return true}
+function paintChips(){document.querySelectorAll('[data-eng]').forEach(b=>b.classList.toggle('on',ON.has(b.dataset.eng)));
+ $('pmopts').style.display=remoteOn()?'flex':'none';
+ q.placeholder=remoteOn()?'검색어 (예: ACDF subsidence)':'제목 · 저널 · 저자 · 초록 · 요약에서 검색';
+ const n=adv().n;$('advbtn').textContent='Advanced'+(n?' ('+n+')':'')+($('advp').classList.contains('open')?' ▴':' ▾');$('advbtn').classList.toggle('on',n>0)}
+async function search(more){
+ if(MODE!=='search'||(more&&busy))return;const w=words(),ad=adv(),my=++tok;
+ if(!more){D=[];stat={};PG=0;CANMORE=false;pm={ids:[],total:0,shown:0};oa={page:0,total:0}}
+ if(!hasQuery()){moreBtn.style.display='none';
+  if(ON.has('archive')){const all=await getAll();if(my!==tok)return;
+   D=all.slice().reverse().map(a=>Object.assign({},a,{src:['보관함']}));render();
+   cnt.textContent=`보관함 전체 ${all.length}편 · 최근 순`+(remoteOn()?' — 검색어나 Advanced 조건을 넣고 검색을 누르면 고른 곳에서 함께 찾아요':'');return}
+  render();empty.style.display='none';cnt.textContent='검색어나 Advanced 조건을 넣고 검색을 누르세요.';return}
+ busy=true;cnt.textContent='검색 중… '+[...ON].map(e=>ENAME[e]).join(' · ');
+ try{
+  if(!more&&ON.has('archive')){const all=await getAll();
+   const hit=all.filter(a=>archMatch(a,w,ad)).map(a=>Object.assign({},a,{src:['보관함']}));stat.archive=hit.length;merge(hit)}
+  stat.err='';
+  const err=n=>e=>{console.log(e);stat.err=(stat.err||'')+' · '+n+' 연결 오류';return[]};
+  const P=ON.has('pubmed')?fetchPM(!more,my).catch(err('PubMed')):Promise.resolve([]);
+  const O=ON.has('openalex')?fetchOA(!more,my).catch(err('OpenAlex')):Promise.resolve([]);
+  const [pl,ol]=await Promise.all([P,O]);if(my!==tok){busy=false;return}
+  merge(interleave(pl,ol));
+  const parts=[];if(ON.has('archive'))parts.push('보관함 '+(stat.archive||0));
+  if(ON.has('pubmed'))parts.push('PubMed '+pm.total.toLocaleString());
+  if(ON.has('openalex'))parts.push('OpenAlex '+oa.total.toLocaleString());
+  cnt.textContent=parts.join(' · ')+`건 중 ${D.length}건 표시 (같은 논문은 하나로)`+(stat.err||'');
+  empty.textContent='검색 결과가 없어요.';render();
+  CANMORE=(ON.has('pubmed')&&pm.shown<pm.ids.length)||(ON.has('openalex')&&oa.page*25<Math.min(oa.total,500));
+  moreBtn.style.display=CANMORE?'block':'none';pager()
+ }catch(e){cnt.textContent=String(e.message||e)}
+ busy=false}
+if(MODE==='search'){
+ const p=new URLSearchParams(location.search);
+ if(p.get('eng')){const v=p.get('eng').split(',').filter(x=>ENAME[x]);if(v.length)ON=new Set(v)}
+ if(p.get('q'))q.value=p.get('q');
+ document.querySelectorAll('[data-eng]').forEach(b=>b.onclick=()=>{const e=b.dataset.eng;
+  if(ON.has(e)){if(ON.size>1)ON.delete(e)}else ON.add(e);
+  try{localStorage.setItem('sd-engines',JSON.stringify([...ON]))}catch(x){}
+  paintChips();if(!remoteOn()||!hasQuery())search(false);
+  else cnt.textContent='검색할 곳을 바꿨어요. 검색을 누르면 반영돼요.'});
+ const advClose=()=>{$('advp').classList.remove('open');$('advbg').classList.remove('on');paintChips()};
+ $('advbtn').onclick=()=>{const o=$('advp').classList.toggle('open');$('advbg').classList.toggle('on',o);paintChips()};
+ $('advbg').onclick=advClose;
+ document.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{const n=+b.dataset.yr,y=new Date().getFullYear();
+  const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+  $('a-from').value=n?`${cy-n}-${pad(cm===12?1:cm+1)}`.replace(/^(\d+)-01$/,'$1-01'):'';
+  if(n&&cm===12)$('a-from').value=`${cy-n+1}-01`;
+  $('a-to').value=n?`${cy}-${pad(cm)}`:'';paintChips();if(!remoteOn())search(false)});
+ $('advclear').onclick=()=>{['a-from','a-to','a-au','a-jr','a-doi','a-ti'].forEach(i=>$(i).value='');paintChips();
+  if(!remoteOn())search(false);else{tok++;busy=false;cnt.textContent='조건을 지웠어요. 검색을 누르면 반영돼요.'}};
+ $('advp').addEventListener('input',()=>{paintChips();if(!remoteOn())search(false)});
+ $('advp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search(false)}});
+ $('sform').onsubmit=e=>{e.preventDefault();if(paged())advClose();search(false);q.blur()};
+ q.addEventListener('input',()=>{if(!remoteOn())search(false)});
+ moreBtn.onclick=()=>search(true);
+ paintChips();if(p.get('q')&&remoteOn()){search(false)}}
+
+function $f(id){return document.getElementById(id)}
+const FKEY='sd-folders',VKEY='sd-favview';
+function folders(){try{const v=JSON.parse(localStorage.getItem(FKEY));return Array.isArray(v)?v:[]}catch(e){return[]}}
+function setFolders(a){try{localStorage.setItem(FKEY,JSON.stringify([...new Set(a.filter(Boolean))]))}catch(e){}}
+function fillFolderSel(all){const sel=$f('fsel');if(!sel)return;const cur=sel.value||(()=>{try{return JSON.parse(localStorage.getItem(VKEY)).f}catch(e){return'__all'}})()||'__all';
+ const list=Object.values(all),cnt=f=>list.filter(a=>f==='__all'||(f==='__none'?!a.folder:a.folder===f)).length;
+ const fs=folders();list.forEach(a=>{if(a.folder&&!fs.includes(a.folder))fs.push(a.folder)});
+ const pc=list.filter(a=>PDFKEYS.has(a.id)).length;
+ sel.innerHTML=[['__all','📁 전체',cnt('__all')],['__none','📁 미분류',cnt('__none')],['__pdf','📄 PDF 저장됨',pc],...fs.map(f=>['','📁 '+f,cnt(f),f])].map(([v,t,n,f])=>
+  `<option value="${esc(f||v)}">${esc(t)} (${n})</option>`).join('');
+ sel.value=[...sel.options].some(o=>o.value===cur)?cur:'__all'}
+function saveView(){try{localStorage.setItem(VKEY,JSON.stringify({f:$f('fsel').value,s:$f('fsort').value}))}catch(e){}}
+let MV=null;
+function openSheet(id){$f('sheetbg').classList.add('on');$f(id).classList.add('on')}
+function closeSheets(){$f('sheetbg').classList.remove('on');document.querySelectorAll('.sheet').forEach(x=>x.classList.remove('on'))}
+function moveTo(name){const f=favs();if(MV&&MV.id==='__multi__'){SEL.forEach(id=>{if(f[id])f[id].folder=name||''});setFavs(f);SEL.clear()}else if(MV&&f[MV.id]){f[MV.id].folder=name||'';setFavs(f)}
+ if(name){setFolders(folders().concat(name))}closeSheets();load()}
+function openMove(a){if(!a)return;MV=a;$f('mvtitle').textContent=a.title;
+ const cur=(favs()[a.id]||{}).folder||'';
+ $f('mvlist').innerHTML=[['','미분류'],...folders().map(f=>[f,f])].map(([v,t])=>
+  `<button type="button" class="fbtn${v===cur?' on':''}" data-to="${esc(v)}">📁 ${esc(t)}${v===cur?' ✓':''}</button>`).join('');
+ $f('mvnew').value='';openSheet('mvsheet')}
+function renderManage(){const all=Object.values(favs());
+ $f('mglist').innerHTML=folders().map(f=>`<div class="frow" data-f="${esc(f)}"><span>📁 ${esc(f)} <em>${all.filter(a=>a.folder===f).length}편</em></span>
+  <button type="button" class="btn" data-ren>이름 바꾸기</button><button type="button" class="btn" data-del>삭제</button></div>`).join('')||'<div class="sub2">아직 폴더가 없어요. 아래에서 만들어보세요.</div>'}
+if(MODE==='fav'){q.addEventListener('input',()=>{PG=0;load()});
+ try{const v=JSON.parse(localStorage.getItem(VKEY))||{};if(v.s)$f('fsort').value=v.s}catch(e){}
+ $f('fsel').onchange=()=>{PG=0;saveView();load()};$f('fsort').onchange=()=>{PG=0;saveView();load()};
+ $f('sheetbg').onclick=closeSheets;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheets);
+ $f('mvlist').onclick=e=>{const b=e.target.closest('[data-to]');if(b)moveTo(b.dataset.to)};
+ $f('mvadd').onclick=()=>{const n=$f('mvnew').value.trim();if(n)moveTo(n)};
+ $f('mvnew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$f('mvadd').click()}};
+ $f('fmanage').onclick=()=>{renderManage();$f('mgnew').value='';openSheet('mgsheet')};
+ $f('mgadd').onclick=()=>{const n=$f('mgnew').value.trim();if(!n)return;setFolders(folders().concat(n));$f('mgnew').value='';renderManage();load()};
+ $f('mgnew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$f('mgadd').click()}};
+ $f('mglist').onclick=e=>{const row=e.target.closest('.frow');if(!row)return;const name=row.dataset.f;
+  if(e.target.closest('[data-ren]')){const span=row.querySelector('span');
+   span.innerHTML=`<input class="rn" value="${esc(name)}" maxlength="30">`;const inp=span.querySelector('input');inp.focus();inp.select();
+   const done=()=>{const nn=inp.value.trim();if(nn&&nn!==name){const f=favs();Object.values(f).forEach(a=>{if(a.folder===name)a.folder=nn});setFavs(f);
+     setFolders(folders().map(x=>x===name?nn:x));if($f('fsel').value===name){$f('fsel').value='__all'}}renderManage();load()};
+   inp.onkeydown=ev=>{if(ev.key==='Enter')done()};inp.onblur=done;return}
+  const db=e.target.closest('[data-del]');if(db){if(!db.dataset.sure){db.dataset.sure='1';db.textContent='정말 삭제?';db.classList.add('warn');return}
+   const f=favs();Object.values(f).forEach(a=>{if(a.folder===name)a.folder=''});setFavs(f);setFolders(folders().filter(x=>x!==name));
+   renderManage();load()}};
+ const dirb=document.getElementById('pdfdir');if(dirb)dirb.onclick=()=>{pickDir().catch(e=>console.log(e))};paintDir();
+ const pfold=document.createElement('button');pfold.className='btn pfold';pfold.type='button';pfold.textContent='📁 폴더';
+ pn.querySelector('.fav').before(pfold);pfold.onclick=()=>{if(D[cur]&&favs()[D[cur].id])openMove(D[cur])};
+ const ex=document.getElementById('ex'),im=document.getElementById('im');
+ ex.onclick=()=>{exportBackup().catch(e=>{console.log(e);const m=document.getElementById('bkmsg');if(m)m.textContent='백업을 만들지 못했어요'})};
+ im.onchange=()=>{const fl=im.files[0];if(!fl)return;importBackup(fl).catch(e=>console.log(e));im.value=''}}
+/* 좌우로 밀어 이전/다음 (즐겨찾기·검색·사용법·포함 저널 등 ◀ ▶ 버튼이 있는 곳 공통). 돌린 화면이면 방향을 맞춰 계산 */
+function sdSwipe(el,prev,next){if(!el)return;const de=document.documentElement;let S=null;
+ const local=(dx,dy)=>de.classList.contains('r90')?[dy,-dx]:de.classList.contains('rm90')?[-dy,dx]:[dx,dy];
+ const get=f=>typeof f==='function'?f():f,ok=b=>b&&!b.disabled&&!b.classList.contains('off');
+ const reset=()=>{el.style.transition='transform .18s ease,opacity .18s ease';el.style.transform='';el.style.opacity=''};
+ el.style.touchAction='pan-y';
+ el.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||e.target.closest('input,textarea,select'))return;const t=e.touches[0];S={x:t.clientX,y:t.clientY,t:performance.now(),h:null,lx:0}},{passive:true});
+ el.addEventListener('touchmove',e=>{if(!S)return;if(e.touches.length!==1){S=null;reset();return}const t=e.touches[0];const [lx,ly]=local(t.clientX-S.x,t.clientY-S.y);
+  if(S.h===null&&Math.hypot(lx,ly)>10)S.h=Math.abs(lx)>Math.abs(ly)*1.4;
+  if(S.h){S.lx=lx;el.style.transition='none';el.style.transform=`translateX(${lx*(ok(get(lx<0?next:prev))?.45:.12)}px)`;el.style.opacity=String(Math.max(.55,1-Math.abs(lx)/600))}},{passive:true});
+ el.addEventListener('touchend',()=>{if(!S)return;const {h,lx}=S,fast=Math.abs(lx)/Math.max(1,performance.now()-S.t)>.45;S=null;if(!h)return;
+  const b=get(lx<0?next:prev);if(ok(b)&&(Math.abs(lx)>70||(fast&&Math.abs(lx)>35))){b.click();const d=lx<0?1:-1;
+   el.style.transition='none';el.style.transform=`translateX(${d*60}px)`;el.style.opacity='.35';requestAnimationFrame(()=>requestAnimationFrame(reset))}else reset()});
+ el.addEventListener('touchcancel',()=>{S=null;reset()})}
+window.sdSwipe=sdSwipe;
+const pp=document.getElementById('pprev'),pn2=document.getElementById('pnext');
+if(pp&&pn2&&grid&&(MODE==='fav'||MODE==='search'))sdSwipe(grid,pp,pn2);
+if(pp)pp.onclick=()=>{if(PG>0){PG--;render()}};
+if(pn2)pn2.onclick=async()=>{if((PG+1)*PS<D.length){PG++;render();return}
+ if(CANMORE&&MODE==='search'){const before=D.length;await search(true);if(D.length>before){PG++;render()}}};
+function paintOrient(){const b=document.getElementById('orient');if(!b)return;
+ b.textContent={auto:'⟳ 자동',port:'▯ 세로',land:'▭ 가로'}[de.dataset.orient||'auto']||'⟳ 자동'}
+const ob=document.getElementById('orient');
+if(ob)ob.onclick=()=>{const o=['auto','port','land'],m=de.dataset.orient||'auto',n=o[(o.indexOf(m)+1)%3];
+ try{localStorage.setItem('sd-orient',n)}catch(e){}window.__applyOrient&&window.__applyOrient();paintOrient();
+ window.dispatchEvent(new Event('layoutchange'))};
+paintOrient();
+window.addEventListener('layoutchange',()=>{paintOrient();if(MODE==='search'||MODE==='fav'){calcPS();render()}});
+document.querySelectorAll('.libbtn').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(LKEY,String(Date.now()))}catch(e){}setTimeout(paintLib,400)}));
+document.querySelectorAll('.libx').forEach(x=>x.onclick=()=>{try{localStorage.removeItem(LKEY)}catch(e){}paintLib()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintLib()});setInterval(paintLib,60000);paintLib();
+document.querySelectorAll('.libbtn').forEach(b=>b.addEventListener('click',()=>{const ask=()=>window.postMessage({sdLibAsk:1},location.origin);setTimeout(ask,20000);setTimeout(ask,60000)}));
+calcPS();
+
+/* ===== 🎯 내 주제 (최대 3개) : 주제 논문 위주 10편, 모자라면 공통 10편으로 채움. 기록은 이 기기에만 ===== */
+const TOPICS=["Degenerative cervical myelopathy & cervical decompression", "Adolescent idiopathic scoliosis", "Spinal cord injury & rehabilitation", "Health policy, costs & disparities", "Minimally invasive & lateral/oblique lumbar interbody fusion", "Craniovertebral junction (odontoid, atlantoaxial, Chiari)", "Endoscopic lumbar discectomy", "Robotics, navigation & pedicle screw accuracy", "Sagittal alignment & spinopelvic parameters", "Chronic low back & neck pain (nonoperative)", "Osteoporotic vertebral fractures & vertebral augmentation", "Patient-reported outcomes, MCID & recovery", "Spondylolisthesis", "Intradural spinal cord tumors", "Education, bibliometrics & AI chatbots", "Endoscopic & minimally invasive lumbar decompression", "Spinal metastases", "Spinal cord stimulation & neuromodulation", "Thoracolumbar fractures", "Bone density & osteoporosis assessment", "Surgical site infection", "Proximal junctional kyphosis & failure", "Sacroiliac joint & pelvic fixation", "Epidural injections & radiofrequency procedures", "Opioid use & prescribing", "Interbody cages & implant materials", "Spondylodiscitis & DISH", "Disc degeneration on imaging", "Disc degeneration biology & genetics", "Paraspinal muscles", "Machine learning prediction models", "Regional anesthesia & perioperative analgesia", "Blood loss, tranexamic acid & venous thromboembolism", "Cauda equina syndrome & spinal epidural hematoma", "Deep learning & image analysis", "Primary spinal bone tumors (chordoma, sarcoma)", "Cervical pedicle & posterior cervical screws", "Intraoperative neuromonitoring", "Spinal cysts (Tarlov, synovial, arachnoid)", "Frailty", "Coronal alignment in adult spinal deformity", "Vertebral body tethering", "CSF leaks & intracranial hypotension", "Spinal vascular malformations", "Bone grafts & osteobiologics", "Early-onset scoliosis & growing rods", "Spinal tuberculosis", "Obesity", "Depression, anxiety & mental health", "Hip–spine relationship"];
+const REL=(()=>{try{return new URL('./',document.querySelector('link[rel=manifest]').href).href}catch(e){return ''}})();   // 사이트 맨 위 주소
+function lsj(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function myTopics(){return lsj('sd-topics',[]).map(Number).filter(n=>n>=1&&n<=TOPICS.length).slice(0,3)}
+function tshort(n){return String(TOPICS[n-1]||'').split(/\s*[(&,]\s*/)[0]}
+function mineRecs(){const v=lsj('sd-mine',{});return v&&typeof v==='object'?v:{}}
+function setMineRecs(v){try{localStorage.setItem('sd-mine',JSON.stringify(v))}catch(e){}}
+function pbucket(id){let h=2166136261>>>0;for(const ch of new TextEncoder().encode(id)){h=Math.imul(h^ch,16777619)>>>0}return (h&255).toString(16).padStart(2,'0')}
+const PB={};async function paperOf(id){const b=pbucket(id);
+ if(!PB[b])PB[b]=fetch(REL+'papers/'+b+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));const e=(await PB[b])[id];return e&&!e.noabs?e:null}
+async function livePM(ids){const out={};const pm=ids.filter(i=>i.startsWith('pmid:')).map(i=>i.slice(5));
+ if(pm.length)try{for(const a of parsePM(await(await eutils('efetch.fcgi',{db:'pubmed',retmode:'xml',id:pm.join(',')})).text()))out[a.id]=a}catch(e){}return out}
+async function buildMine(day,common,topics){let C;
+ try{const r=await fetch(REL+'candidates.json',{cache:'no-cache'});if(!r.ok)return null;C=await r.json()}catch(e){return null}
+ const used=new Set(common.map(a=>a.id));for(const [d,r] of Object.entries(mineRecs()))if(d!==day)(r.ids||[]).forEach(i=>used.add(i));
+ // 주제마다 후보를 따로 모아(요약 있는 것 먼저, 그다음 무작위) 1→2→3 순서로 번갈아 뽑음 → 한 주제로 쏠리지 않게
+ const per=topics.map(()=>[]),hitOf={};
+ for(const x of C.items||[]){if(x[4]>0||used.has(x[0]))continue;const tp=(x[6]||[]).map(Number),hit=topics.filter(t=>tp.includes(t));
+  if(!hit.length)continue;hitOf[x[0]]=hit;per[topics.indexOf(hit[0])].push({x,k:(x[7]?0:1)+Math.random()*.9})}
+ per.forEach(l=>l.sort((a,b)=>a.k-b.k));
+ const top=[],seen=new Set();for(let r=0;top.length<10&&per.some(l=>l.length);r++)for(const l of per){const o=l.shift();if(o&&!seen.has(o.x[0])&&top.length<10){seen.add(o.x[0]);o.hit=hitOf[o.x[0]];top.push(o)}}
+ return {sig:topics.join(','),ids:top.map(o=>o.x[0]),why:Object.fromEntries(top.map(o=>[o.x[0],o.hit])),
+  meta:Object.fromEntries(top.map(o=>[o.x[0],[o.x[1],o.x[2],o.x[3]]]))}}
+async function mineArticles(rec,day){const ids=rec.ids||[],got={};
+ await Promise.all(ids.map(async i=>{const e=await paperOf(i);if(e)got[i]=e}));
+ const miss=ids.filter(i=>!got[i]);if(miss.length)Object.assign(got,await livePM(miss));
+ return ids.map(i=>{const m=(rec.meta||{})[i]||[],a=got[i]||{id:i,title:m[0]||'',journal:m[1]||'',year:String(m[2]||'').slice(0,4),abstract:[],url:i.startsWith('pmid:')?'https://pubmed.ncbi.nlm.nih.gov/'+i.slice(5)+'/':'https://doi.org/'+i.slice(4)};
+  return Object.assign({},a,{date:day,mine:((rec.why||{})[i]||[]).map(tshort).join(', ')||'내 주제'})})}
+let COMMON=null,VIEW=null;
+async function mineInit(){if(MODE!=='day'||!grid)return;COMMON=D.slice();const day=(COMMON[0]||{}).date;if(!day)return;
+ const t=myTopics(),recs=mineRecs(),isLatest=!document.querySelector('.dnext');let rec=recs[day];
+ if(isLatest&&t.length&&(!rec||rec.sig!==t.join(','))){const r=await buildMine(day,COMMON,t);if(r){rec=r;recs[day]=r;setMineRecs(recs)}}
+ if(rec&&t.length)applyView(rec,day)}      // 주제를 고른 사람: 내 주제 위주 10편 / 안 고른 사람: 공통 10편 그대로
+async function applyView(rec,day){const sub=document.querySelector('.head .sub');
+ const mine=await mineArticles(rec,day),need=10-mine.length;
+ const fill=COMMON.filter(a=>a.slot!=='R').concat(COMMON.filter(a=>a.slot==='R')).slice(0,Math.max(0,need));   // 모자라면 공통 10편으로
+ D=mine.concat(fill);PG=0;render();
+ if(sub)sub.textContent=mine.length?`🎯 내 주제 ${mine.length}편`+(fill.length?` + 공통 ${fill.length}편`:''):'🎯 내 주제에 맞는 새 논문이 없어 공통 10편입니다'}
+(function(){const b=document.getElementById('kwbox');if(!b)return;let sel=[],pg=0;
+ let fit=8;const per=()=>fit;addEventListener('resize',()=>{fit=8;if(!b.hidden)paint()});
+ const paint=()=>{const P=per(),pages=Math.ceil(TOPICS.length/P);pg=Math.max(0,Math.min(pages-1,pg));
+  b.querySelector('.tsel').innerHTML=sel.length?sel.map((n,i)=>`<button type="button" class="tchip" data-n="${n}"><i>${i+1}</i>${esc(tshort(n))} ✕</button>`).join('')
+   :'<span class="tnone">아래에서 관심 주제를 고르세요 (최대 3개)</span>';
+  b.querySelector('.tlist').innerHTML=TOPICS.slice(pg*P,pg*P+P).map((t,k)=>{const n=pg*P+k+1,i=sel.indexOf(n);
+   return `<button type="button" class="titem${i>=0?' on':''}" data-n="${n}"><b>${i>=0?i+1:n}</b><span>${esc(t)}</span></button>`}).join('');
+  b.querySelector('.tpg').textContent=(pg+1)+' / '+pages;
+  const l=b.querySelector('.tlist');if(l.scrollHeight>l.clientHeight+2&&P>3){fit=P-1;paint()}};
+ const open=()=>{sel=myTopics();pg=0;fit=8;b.hidden=false;paint()},close=()=>{b.hidden=true};
+ b.addEventListener('click',e=>{if(e.target===b){close();return}const x=e.target.closest('[data-n]');if(!x)return;
+  const n=+x.dataset.n,i=sel.indexOf(n);if(i>=0)sel.splice(i,1);else if(sel.length<3)sel.push(n);
+  else{const c=b.querySelector('.tsel');c.classList.remove('full');void c.offsetWidth;c.classList.add('full')}paint()});
+ b.querySelector('.hx').onclick=close;b.querySelector('.tprev').onclick=()=>{pg--;paint()};b.querySelector('.tnext').onclick=()=>{pg++;paint()};
+ b.querySelector('.kwclear').onclick=()=>{sel=[];paint()};
+ b.querySelector('.kwsave').onclick=()=>{try{localStorage.setItem('sd-topics',JSON.stringify(sel))}catch(e){}close();
+  const k=document.querySelector('.kwbtn');if(k)k.textContent=sel.length?`🎯 내 주제 ${sel.length}`:'🎯 내 주제'};
+ sdSwipe(b.querySelector('.helpbox'),b.querySelector('.tprev'),b.querySelector('.tnext'));
+ const k=document.querySelector('.kwbtn');if(k){const t=myTopics();if(t.length){k.textContent=`🎯 내 주제 ${t.length}`;k.title=t.map(tshort).join(' · ')}}
+ document.querySelectorAll('.kwbtn').forEach(x=>x.onclick=open)})();
+refreshPdfKeys().then(load);
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(()=>{})}</script>
+</body></html>
