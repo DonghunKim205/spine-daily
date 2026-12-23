@@ -1,0 +1,343 @@
+{
+ "date": "2026-12-24",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:42901598",
+   "title": "Multidimensional fidelity of the EPIC-Neck exercise programme for chronic non-specific neck pain: a UK feasibility trial process evaluation.",
+   "journal": "BMJ Open",
+   "year": "2026",
+   "authors": "Price J, Rushton A, Ives N et al.",
+   "abstract": [
+    [
+     "OBJECTIVES",
+     "To evaluate multidimensional fidelity of the EPIC-Neck programme (Exercise Prescription Improved through Co-design)."
+    ],
+    [
+     "DESIGN",
+     "Mixed-methods fidelity evaluation embedded within a randomised controlled feasibility study."
+    ],
+    [
+     "SETTING",
+     "UK National Health Service (NHS) musculoskeletal outpatient services."
+    ],
+    [
+     "PARTICIPANTS",
+     "Physiotherapists delivering and adults with chronic non-specific neck pain receiving the EPIC-Neck programme."
+    ],
+    [
+     "INTERVENTION",
+     "EPIC-Neck is an individualised, evidence- and theory-informed exercise programme combining optimised exercise prescription and behaviour change techniques to support four performance objectives (POs): perform prescribed exercise (PO1), progress/regress exercise (PO2), use exercise to manage flare-ups (PO3) and engage in general exercise (PO4)."
+    ],
+    [
+     "FIDELITY EVALUATION",
+     "Fidelity was evaluated in four domains: training, delivery, receipt and enactment. Quantitative data were questionnaires on physiotherapist confidence pretraining/post-training (1–5 Likert scale) and training satisfaction (training), a 17-item delivery fidelity checklist applied to audio-recorded appointments (0–5; 3=acceptable) (delivery) and patient-reported confidence for undertaking POs 1–3 (receipt). Quantitative data were analysed descriptively. Qualitative data were physiotherapists’ interviews on training and delivery and patient interviews on PO understanding, confidence and completion (receipt, enactment). Interviews underwent inductive-deductive thematic analysis. Quantitative and qualitative data were integrated through narrative weaving for training/receipt and connected sequentially for delivery."
+    ],
+    [
+     "RESULTS",
+     "24 participants were randomised to EPIC-Neck; 22 contributed quantitative delivery data, 18 contributed quantitative receipt data, and 12 were interviewed. Seven physiotherapists delivered EPIC-Neck, and five were interviewed. Physiotherapist confidence improved after training (median 3/5 to 4/5), but qualitative data indicated they remained underprepared. Mean delivery fidelity was below the acceptable threshold (2.4/5, SD 1.3), with the poorest delivery for social support, problem-solving and PO2–PO4 (<2/5). Participants generally understood and enacted prescribed neck exercises, but receipt and enactment were weaker for complex/resisted exercises and longer-term self-management behaviours (PO2–PO4)."
+    ],
+    [
+     "CONCLUSION",
+     "Although training improved confidence, it did not fully prepare physiotherapists for the delivery of more complex components. Overall delivery fidelity was below the acceptable threshold, indicating that EPIC-Neck was not consistently delivered as intended. Receipt and enactment were stronger for performing neck exercises than for longer-term self-care behaviours. Intervention and training refinement are required before a definitive trial."
+    ],
+    [
+     "TRIAL REGISTRATION NUMBER",
+     "ISRCTN81746901."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42901598/",
+   "doi": "10.1136/bmjopen-2026-121944",
+   "slot": "R",
+   "ko": "배경: 만성 비특이적 목 통증(chronic non-specific neck pain) 환자를 위한 EPIC-Neck 운동 프로그램의 다차원적 충실도(multidimensional fidelity)를 평가하고자 했다.\n방법: 무작위 통제 타당성 연구(randomized controlled feasibility study)에 내장된 혼합 연구 방법(mixed-methods)을 사용했으며, 물리치료사 7명과 환자 24명을 대상으로 정량·정성적 평가를 진행했다.\n결과: 물리치료사의 자신감은 교육 전 중앙값 3/5에서 후 4/5로 향상되었으나 평균 전달 충실도(delivery fidelity)는 수용 기준치에 미치지 못하는 2.4/5를 기록했다.\n결론: EPIC-Neck 프로그램은 의도된 대로 일관되게 전달되지 않아 확정적 임상시험 전에 중재 및 교육 과정의 개선이 필요하다."
+  },
+  {
+   "id": "pmid:42209147",
+   "title": "Spinal Compliance as a Candidate Physiologic Marker of Response to Empiric Epidural Blood Patching in Patients with Suspected CSF Leak and Nonlocalizing Myelography.",
+   "journal": "AJNR Am J Neuroradiol",
+   "year": "2026",
+   "authors": "Callen AL, Jenkins K, Bhaumik D et al.",
+   "abstract": [
+    [
+     "BACKGROUND AND PURPOSE",
+     "Patients with clinically suspected spontaneous intracranial hypotension (SIH) but nonlocalizing myelography frequently undergo empiric epidural blood patching, yet objective physiologic markers to help guide treatment remain limited. Spinal compliance, measured during myelographic pressure-volume augmentation, reflects dynamic pressure-volume behavior of the thecal sac and may capture clinically relevant physiology not evident on static imaging or opening pressure alone. We evaluated whether spinal compliance is associated with clinical response to empiric epidural blood patching in this diagnostically challenging subgroup."
+    ],
+    [
+     "MATERIALS AND METHODS",
+     "We performed a retrospective analysis of prospectively collected data from a single-center CSF leak program. Patients were included if they had calculable spinal compliance from a nonlocalizing myelogram, underwent empiric epidural blood patching, and had documented clinical follow-up. Patients with confirmed CSF leaks were excluded. Treatment response was dichotomized as any sustained clinical benefit vs no sustained benefit. Logistic regression was used to assess associations with response, including a clinically informed model incorporating sex as a covariate based on prior literature."
+    ],
+    [
+     "RESULTS",
+     "Forty-four patients met inclusion criteria. Fourteen (32%) reported sustained clinical benefit from empiric blood patching and 30 (68%) did not. Responders demonstrated higher spinal compliance than nonresponders (1.48 ± 1.23 vs 1.00 ± 0.44 mL/cmH2O; Cohen d = 0.52), with a stepwise increase in response rate across compliance tertiles (19%, 38%, 42%). Although compliance alone did not reach significance on univariable analysis (Mann-Whitney U test P = .17; likelihood ratio P = .06), a multivariable model incorporating compliance and sex was associated with treatment response (area under the receiver operating characteristic curve [AUROC] = 0.71; 95% CI, 0.56-0.86; likelihood ratio P = .02). Opening pressure also showed complementary signal (AUROC = 0.67; 95% CI, 0.52-0.82; likelihood ratio P = .06)."
+    ],
+    [
+     "CONCLUSIONS",
+     "In patients with suspected spinal CSF leak and nonlocalizing myelography, higher spinal compliance was associated with greater likelihood of sustained benefit after empiric epidural blood patching. The strongest signal emerged when compliance was interpreted within a clinically informed multivariable framework, with opening pressure contributing additional complementary information. These findings support spinal compliance as a promising candidate physiologic marker for prospective study in a subgroup where objective treatment guidance remains limited."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42209147/",
+   "doi": "10.3174/ajnr.A9432",
+   "slot": "R",
+   "ko": "배경: 척수 뇌척수액 누출이 의심되나 척수조영술(myelography)에서 병소가 확인되지 않는 환자에서 경험적 경막외 혈액 패치(empiric epidural blood patching) 치료 반응을 예측할 수 있는 객관적 생리학적 지표를 평가하고자 했다.\n방법: 단일 기관의 척수조영술 중 압력-용량 증가(pressure-volume augmentation) 과정에서 척수 순응도(spinal compliance)를 측정하고 경험적 경막외 혈액 패치를 시행받은 환자 44명을 대상으로 후향적 분석을 수행했다.\n결과: 치료에 지속적인 효과를 보인 환자군은 그렇지 않은 군에 비해 더 높은 척수 순응도를 보였다(1.48 ± 1.23 vs 1.00 ± 0.44 mL/cmH2O). 순응도 단독으로는 통계적 유의성에 이르지 못했으나(P = .17), 성별을 포함한 다변량 모델에서는 치료 반응과 유의한 연관성을 보였다(AUROC = 0.71).\n결론: 척수조영술에서 병소가 확인되지 않는 척수 뇌척수액 누출 의심 환자에서 높은 척수 순응도는 경험적 경막외 혈액 패치 후 지속적인 임상적 이득의 가능성 증가와 연관되었으며, 이는 유망한 생리적 지표로서 가능성을 시사한다."
+  },
+  {
+   "id": "pmid:42921192",
+   "title": "Core Cognition Walking: Recalling the Moment of Automatic Postural Control During Everyday Walking - A Hypothesis for Chronic Low Back Pain.",
+   "journal": "J Pain Res",
+   "year": "2026",
+   "authors": "Lee DY, Park SY",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "In chronic low back pain (CLBP), the anticipatory postural adjustment (APA) of transversus abdominis that precedes limb movement is delayed, and this impairment tends to persist after pain relief and after surgical decompression. Cognitive Functional Therapy addresses beliefs, motor control exercise trains voluntary deep-muscle activation, and the Alexander technique re-educates habitual postural responses in everyday activity. None specifies a procedure by which a patient recognizes the moment in which trunk control occurs and subsequently recalls it against a single defined target."
+    ],
+    [
+     "OBJECTIVE",
+     "We describe a maneuver observed in clinical practice and state a testable hypothesis."
+    ],
+    [
+     "OBSERVATION",
+     "When a patient flexes and extends the arm slowly while walking, keeping speed and effort uniform, the lower abdomen activates without any instruction to brace, and foot landing softens. When uniformity breaks, the response is not observed. The observation arose during clinical practice between March and June 2026; no structured data were collected, and neither response rates nor effect sizes are reported."
+    ],
+    [
+     "HYPOTHESIS",
+     "We interpret the maneuver not as teaching gait anew but as making momentarily accessible a control that a diminished APA had concealed, and as allowing the patient to recall that moment. This interpretation is a hypothesis and not an established mechanism. The object of recognition is the quiet stability of the lower abdomen; the arm movement is the procedure that elicits it."
+    ],
+    [
+     "TESTING",
+     "We propose a 12-week randomized trial with the Oswestry Disability Index and pain as primary outcomes, using a 2×2 control structure that separates uniform arm movement from sensory attention. Immediate response is measured before allocation and pre-specified as a treatment-effect moderator rather than used as an eligibility criterion. Foot-landing loading rate, APA timing, and lumbar proprioceptive accuracy are exploratory measures."
+    ],
+    [
+     "CONCLUSION",
+     "Core Cognition Walking is offered as a falsifiable hypothesis that warrants testing."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42921192/",
+   "doi": "10.2147/JPR.S639070",
+   "slot": "R",
+   "ko": "배경: 만성 요통(CLBP) 환자는 사지 움직임 전 복횡근(transversus abdominis)의 예상 자세 조절(APA)이 지연되는데, 기존 치료들은 체간 조절 순간을 인지하고 기억하는 구체적인 절차가 부족하다.\n방법: 일상 보행 중 팔을 천천히 굴곡 및 신전하는 동작에서 관찰된 임상적 현상을 바탕으로 가설을 설정하고, 12주 무작위 대조 연구를 제안했다.\n결과: 임상 관찰 내용에 기반한 가설 제시 논문으로, 구조화된 데이터, 반응률 및 효과 크기는 초록에 기재 없음.\n결론: 저자들은 '코어 인지 보행(Core Cognition Walking)'이 지연된 APA를 회복시키는 기전인지 검증할 가치가 있는 반증 가능한 가설이라고 결론지었다."
+  },
+  {
+   "id": "pmid:43208778",
+   "title": "Short-term pain and clinical outcomes after balloon kyphoplasty for osteoporotic thoracolumbar vertebral compression fractures in Vietnam.",
+   "journal": "Orthop Rev (Pavia)",
+   "year": "2026",
+   "authors": "Vuong Thanh H, Hoang Minh N, Phan Van C et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Osteoporotic vertebral compression fractures cause substantial pain and disability. Short-term outcome data after balloon kyphoplasty remain limited in Vietnam."
+    ],
+    [
+     "OBJECTIVE",
+     "To describe three-month pain trajectories and modified MacNab outcomes after balloon kyphoplasty in a Vietnamese hospital cohort."
+    ],
+    [
+     "METHODS",
+     "This retrospective single-center cohort included 115 patients treated from January 2024 through March 2026. NRS pain scores were recorded before kyphoplasty, on postoperative day 3, and at month 3. Physician-assigned modified MacNab categories were recorded independently of NRS. Repeated NRS measurements were analyzed with the Friedman test and pairwise Wilcoxon signed-rank tests with Holm adjustment."
+    ],
+    [
+     "RESULTS",
+     "The cohort comprised 115 patients and 125 treated vertebrae; mean age was 71.4 years, 68.7% were women, and 95 patients (82.6%) presented within 14 days of symptom onset. Mean NRS decreased from 8.23 at baseline to 3.41 on day 3 and 0.99 at month 3. Mean within-patient reductions were 4.83 and 7.24 points, respectively (all Holm-adjusted p < 0.001; Friedman chi-square = 215.1; Kendall W = 0.94). At month 3, 107 patients (93.0%) were classified as excellent and eight (7.0%) as fair; the favorable proportion was 93.0% (exact 95% CI, 86.8%-96.9%)."
+    ],
+    [
+     "CONCLUSION",
+     "Recorded pain scores declined and favorable clinical outcomes were common during three months of follow-up. Complete-case selection, mixed follow-up modes, absence of a comparator, and unavailable systematic safety data preclude causal effectiveness or safety conclusions."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43208778/",
+   "doi": "10.52965/001c.175229",
+   "slot": "OE",
+   "ko": "배경: 골다공증성 흉요추 척추압박골절(osteoporotic thoracolumbar vertebral compression fractures) 환자에서 풍선척추체형성술(balloon kyphoplasty) 후 단기 통증 및 임상 결과에 대한 데이터가 부족하여 이를 확인하고자 했다.\n방법: 2024년 1월부터 2026년 3월까지 단일 기관에서 치료받은 115명의 환자를 대상으로 한 후향적 코호트 연구를 진행했으며, 수술 전, 수술 후 3일, 3개월째에 수치통증척도(NRS)와 수정된 맥납(modified MacNab) 범주를 측정했다.\n결과: 평균 NRS는 기저치 8.23점에서 수술 후 3일째 3.41점, 3개월째 0.99점으로 유의하게 감소했으며(모두 p < 0.001), 3개월째 93.0%의 환자가 우수(excellent)한 임상 결과를 보였다.\n결론: 3개월의 추적 관찰 기간 동안 통증 점수가 감소하고 양호한 임상 결과가 흔하게 나타났으나, 연구의 제한점으로 인해 인과적 효과나 안전성에 대한 확정적 결론을 내릴 수는 없다."
+  },
+  {
+   "id": "pmid:43135270",
+   "title": "Anatomical and surgical study of the distal third of the spinal accessory nerve and its subtrapezoidal branches: Potential implications for nerve transfer in brachial plexus injuries.",
+   "journal": "Brain Spine",
+   "year": "2026",
+   "authors": "Magalhães G, Llorian E, Torrão FL et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Comprehensive knowledge of the spinal accessory nerve (SAN) is essential for posterior cervical and subtrapezoidal approaches. This study describes its anatomy, branching pattern, morphometry, and relationships with cervical roots to provide an anatomical framework for surgical planning."
+    ],
+    [
+     "RESEARCH QUESTION",
+     "To characterize the SAN along its cervical and subtrapezoidal course and explore its anatomical relevance for dissection and distal branch identification."
+    ],
+    [
+     "MATERIAL AND METHODS",
+     "A descriptive anatomical study was conducted through dissection of ten SANs from six formalin-fixed adult cadavers. The SAN was approached through the posterior triangle and followed into the subtrapezoidal space. Morphometric parameters, branching patterns, and anatomical relationships were recorded."
+    ],
+    [
+     "RESULTS",
+     "The SAN originated an average of 10.1 mm from the auricular point, crossed the posterior cervical triangle and gave rise to 2.1 cervical branches over a 49 mm course without trapezius perforation. Four branching patterns were identified: type 1 (50%), type 2 (30%), type 3 (10%), and type 0 (10%). Cervical anastomoses were present in 90% of specimens. Mean diameters measured 1.94 mm at the posterior sternocleidomastoid border, 1.84 mm at trapezius entry, and 1.44 mm distally. Within the subtrapezoidal space, the SAN displayed 7.3 terminal branches along a 173.7 mm intramuscular course, consistently accompanied by cervical vessels."
+    ],
+    [
+     "DISCUSSION AND CONCLUSION",
+     "The SAN exhibited a predominant type 1 configuration, progressive distal tapering, and a consistent segmental distribution. These findings may assist anatomical orientation and surgical planning by identifying distal branches with potential relevance as donor candidates for SSN neurotization. However, surgical feasibility, nerve reach, and functional outcomes were not directly evaluated."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135270/",
+   "doi": "10.1016/j.bas.2026.107730",
+   "slot": "NE",
+   "ko": "배경: 부신경(spinal accessory nerve) 원위부와 승모근하 가지의 해부학적 구조와 분지 양상을 파악하여 상완신경총 손상 시 신경 이전술(nerve transfer)을 위한 해부학적 근거를 제공하고자 했다.\n방법: 포르말린 고정 성인 카데바 6구의 부신경 10개를 대상으로 후삼각(posterior triangle)을 통해 승모근하 공간까지 해부하며 형태 측정 파라미터, 분지 양상, 해부학적 관계를 기록했다.\n결과: 부신경은 이개점(auricular point)에서 평균 10.1 mm 지점에서 기원하였고, 4가지 분지 유형(제1형 50% 등)이 관찰되었으며, 직경은 흉쇄유돌근 후방 경계에서 1.94 mm, 승모근 진입부에서 1.84 mm, 원위부에서 1.44 mm였다.\n결론: 부신경은 일정한 분지 분포와 점진적인 원위부 두께 감소를 보여 견갑상신경 신경화술(suprascapular nerve neurotization)의 공여 신경으로서 유용한 해부학적 기준을 제시한다."
+  },
+  {
+   "id": "pmid:42260251",
+   "title": "Additional vertebrae are imaged in 44% of pediatric patients when limited CTs are ordered: a pilot study.",
+   "journal": "Spine Deform",
+   "year": "2026",
+   "authors": "Watkins RG, Chan V, Watterson C et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "To determine how often physician-ordered limited CTs in pediatric spine patients are not followed, and if this leads to excess radiation."
+    ],
+    [
+     "METHODS",
+     "Single-center retrospective review of a tertiary pediatric spine practice."
+    ],
+    [
+     "INCLUSION",
+     "CT scans ordered for specific vertebrae (e.g., L4-5) Exclusion: generalized regions (cervical, thoracic, lumbar). Demographics, CT orders and scans, and radiation data were obtained from electronic records. A vertebra was considered imaged only if the entire vertebral body was imaged. Analyses used descriptive statistics, chi-square tests, and one-way ANOVA with Tukey-adjusted post-hoc pairwise comparison."
+    ],
+    [
+     "RESULTS",
+     "93 patients (mean age 16.1 ± 3.4) with 121 CT scans met criteria. In 53 (44%) CTs, more vertebrae were imaged than ordered, yielding a mean of 2.1 times more radiation. Scans occurred at 30 sites. A tertiary medical center with a new limited CT protocol performed 61 (50.4%) scans, with 49.2% scanning additional vertebrae. A private network of 3 outpatient imaging centers with established imaging protocols performed 26 scans, with 3.8% scanning additional vertebrae. The remaining 34 scans were performed at 23 external sites, with 64.7% scanning additional. The imaging center was significantly associated with additional vertebrae imaging frequency (X2 = 23.6, P = 0.0002)."
+    ],
+    [
+     "CONCLUSION",
+     "44% of patients with limited CT scans of the spine had additional vertebrae scanned compared to what was ordered. This corresponded to an estimated mean of twice the intended radiation dose. Limited CTs at centers with established imaging protocols do not image additional vertebrae in > 96% of patients. Pediatric spine centers should look to develop specific limited CT protocols to help decrease radiation exposure."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42260251/",
+   "doi": "10.1007/s43390-026-01464-1",
+   "slot": "SE",
+   "ko": "배경: 소아 척추 환자의 제한적 CT(limited CT) 처방 미준수 빈도와 이로 인한 과도한 방사선 노출 여부를 확인하고자 했다.\n방법: 3차 소아 척추 클리닉에서 특정 척추체를 대상으로 한 CT를 시행받은 93명의 환자, 총 121건의 CT 스캔을 대상으로 후향적 분석을 진행했다.\n결과: 전체 CT의 44%(53건)에서 처방보다 더 많은 척추가 촬영되었고, 이로 인해 평균 2.1배 더 많은 방사선에 노출되었으며 촬영 기관에 따라 유의한 차이를 보였다($P = 0.0002$).\n결론: 소아 척추 제한적 CT의 44%에서 추가 척추가 촬영되어 불필요한 방사선 노출을 유발하므로, 방사선 저감을 위해 명확한 프로토콜 개발이 필요하다."
+  },
+  {
+   "id": "pmid:41747211",
+   "title": "A Preliminary Report: Screening Idiopathic Scoliosis (IS) With a Smartphone Application.",
+   "journal": "J Pediatr Orthop",
+   "year": "2026",
+   "authors": "Martrenchar P, Caille A, Dina A et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Idiopathic scoliosis (IS) is a 3-dimensional spinal deformity that affects ∼3.1% of the population. Current strategies for IS screening and management remain limited resulting in delayed detection and inconsistent follow-up, which can result in missed opportunities for conservative treatment and an increased likelihood of requiring surgical intervention. Early and accessible screening tools may help address these gaps. This study aimed to evaluate the performance of a smartphone-based application that leverages 3D surface topography for IS screening, comparing its accuracy with radiographic assessment in patients with confirmed diagnoses and a cohort of control subjects, which had normal clinical examination excluding spinal pathology."
+    ],
+    [
+     "METHODS",
+     "A multicenter prospective diagnostic study was conducted involving pediatric patients from 2 reference hospitals in France and Canada. The participants included both iodiopathic scoliotic patients and healthy controls, all aged 8 to 18 years. The smartphone applications (SA) was used to capture video scans of the patients, which were then analyzed using AI to estimate the major coronal curve, blinded of the radiographic measurement. The results were compared with standard radiographic measurements to validate the accuracy of the SA."
+    ],
+    [
+     "RESULTS",
+     "A total of 236 participants were included in the study, comprising 154 (65%) childrens and adolescents diagnosed with idiopathic scoliosis (IS) and 82 (35%) control subjects. When used to screen for scoliosis, defined as a major coronal curve angle >10 degrees, the smartphone application demonstrated a sensitivity of 100% and a specificity of 89%."
+    ],
+    [
+     "DISCUSSION",
+     "This preliminary report showed that the SA is a promising tool for IS screening. By integrating this technology, the proportion of conservative treatments could increase, reducing the need for surgical interventions, minimizing X-ray exposure and it would decrease the associated socioeconomic costs. Despite the study's limitations, such as selection bias and the lack of reproducibility assessment, the SA shows significant potential for improving IS screening and management. Future studies will focus on using the SA to monitor disease progression."
+    ],
+    [
+     "LEVEL OF EVIDENCE",
+     "Level IV-diagnostic study, prospective, and multicentric."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41747211/",
+   "doi": "10.1097/BPO.0000000000003228",
+   "slot": "OS",
+   "ko": "배경: 특발성 척추측만증(Idiopathic Scoliosis, IS)의 진단 지연을 막기 위해 3차원 표면 지형학을 활용한 스마트폰 애플리케이션의 선별 검사 성능을 평가하고자 했다.\n방법: 프랑스와 캐나다의 2개 병원에서 8~18세의 특발성 척추측만증 환자 154명을 포함한 총 236명의 소아·청소년을 대상으로 다기관 전향적 진단 연구를 진행하여 스마트폰 앱의 인공지능 분석 결과와 방사선 측정값을 비교했다.\n결과: 주요 관상면 만곡 각도 >10도를 기준으로 하였을 때, 스마트폰 애플리케이션은 100%의 민감도와 89%의 특이도를 보였다.\n결론: 스마트폰 애플리케이션은 특발성 척추측만증 선별 검사를 위한 유망한 도구이며, 방사선 노출을 줄이고 조기 발견을 도울 수 있는 임상적 잠재력이 크다."
+  },
+  {
+   "id": "pmid:43000807",
+   "title": "Inside-Out Versus Outside-In Transforaminal Endoscopic Lumbar Discectomy: A Structured Debate and International Practice Patterns.",
+   "journal": "Neurospine",
+   "year": "2026",
+   "authors": "Suvithayasiri S, Ciro MCP, Kwon WK et al.",
+   "abstract": [
+    [
+     "",
+     "Transforaminal endoscopic lumbar discectomy (TELD) is performed by 2 techniques that differ in where the working corridor is first established: inside-out docks within the disc and works outward; outside-in establishes the corridor in the foramen, typically by foraminoplasty, and enters the disc last. This review tested each technique's arguments against the literature and described current expert opinion. The literature component was a narrative, nonsystematic structured debate across 7 domains, with one author arguing each position and a joint reconciliation assigning verdicts from a predefined taxonomy. A single-round structured international expert-opinion survey of 78 endoscopic spine surgeons from 23 countries was analyzed against a prespecified 70% agreement threshold. Seven domains yielded 8 verdicts because clinical outcomes were judged separately at short and long term: 2 resolved as mixed, 2 as context-dependent, 1 conditional on patient phenotype, and 3 unresolved for lack of comparative studies. The panel was imbalanced: 57.1% practiced predominantly outside-in and 6.5% predominantly inside-out. Ten statements met the threshold: acceptance of outside-in (85.9%; inside-out 43.6%), its preference in all 4 case scenarios and for foraminal or bony access, migrated fragments, annulus and nucleus preservation, and exiting-nerve safety, and neutrality on cost-effectiveness. Case 1 reached 70.1% among 77 decided respondents but 69.2% of the full panel of 78. Current evidence does not support a general recommendation for either technique, and the survey describes the preferences of a predominantly outside-in panel rather than establishing superiority. Selection should follow pathology, foraminal anatomy, and surgeon expertise."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43000807/",
+   "doi": "10.14245/ns.26521602.0801",
+   "slot": "SS",
+   "ko": "배경: 경추성/요추성 추간판탈출증에 시행되는 경공로 내시경 요추 디스크 제거술(TELD)의 두 가지 주요 기법인 인사이드아웃(inside-out)과 아웃사이드인(outside-in) 기법을 문헌 고찰과 전문가 설문을 통해 비교하고자 했다.\n방법: 7개 영역에 대한 비체계적 구조화 토론과 23개국의 척추 내시경 전문의 78명을 대상으로 한 단일 라운드 국제 전문가 설문 조사를 시행하여 70% 합의 임계값에 따라 분석했다.\n결과: 임상적 결과는 단·장기로 나뉘어 혼재되거나 맥락 의존적 등으로 평가되었으며, 비교 연구 부족으로 3개 영역은 미해결로 남았다. 설문에서는 응답자의 57.1%가 아웃사이드인을 주로 시행했고 10개 문항이 합의 기준을 충족했으며, 아웃사이드인 기법이 선호되는 경향을 보였다.\n결론: 현재의 근거는 두 기법 중 어느 한쪽의 우월성을 지지하지 않으며, 기법 선택은 병리 소견, 추간공 해부학, 그리고 집도의의 숙련도에 따라 이루어져야 한다."
+  },
+  {
+   "id": "pmid:43204489",
+   "title": "Elevated Red Cell Distribution Width Is Associated With Adverse Outcomes Following Anterior Cervical Discectomy and Fusion: A Multi-Institutional Propensity-Matched Study.",
+   "journal": "Clin Spine Surg",
+   "year": "2026",
+   "authors": "Semelsberger SD, Goheer HE, Menon TP et al.",
+   "abstract": [
+    [
+     "STUDY DESIGN",
+     "Retrospective cohort study using the TriNetX database."
+    ],
+    [
+     "OBJECTIVE",
+     "To evaluate the influence of preoperative red cell distribution width (RDW) on perioperative outcomes within 90 days following anterior cervical discectomy and fusion (ACDF)."
+    ],
+    [
+     "SUMMARY OF BACKGROUND DATA",
+     "RDW is a routine component of the preoperative complete blood count, reflecting erythrocyte size variability and physiological stress. Elevated RDW may impair oxygen delivery and delay healing by promoting the retention of abnormally sized red blood cells through inflammatory cytokines. However, there is a paucity of literature assessing its predictive value for adverse outcomes following ACDF."
+    ],
+    [
+     "METHODS",
+     "The TriNetX Research Network database was retrospectively queried using Current Procedural Terminology Codes and the 10th revision of the International Classification of Diseases to identify patients aged 18-89 undergoing ACDF between 2011 and 2023. Patients were stratified based on preoperative RDW laboratory value into 2 cohorts: normal RDW (11.0%-15.9%) and elevated RDW (≥16.0%). One-to-one propensity score matching was performed to balance key demographics and comorbidities in the analyzed cohorts. Odds ratios (ORs) and 95% confidence intervals (CIs) were calculated to assess the association between elevated preoperative RDW values and 90-day postoperative complications following ACDF."
+    ],
+    [
+     "RESULTS",
+     "Between 2011 and 2023, 40,246 ACDF patients were identified, including 1722 patients with elevated RDW and 38,524 with normal RDW. After propensity score matching, 1720 matched pairs were analyzed. Elevated RDW was associated with increased odds of acute respiratory failure (OR: 2.194, 95% CI [1.132-4.251], P=0.017), pulmonary collapse (OR: 1.809, 95% CI [1.068-3.065], P=0.025), sepsis (OR: 2.475, 95% CI [1.180-5.192], P=0.013), and blood transfusion (OR: 3.156, 95% CI [1.538-6.477], P=0.001)."
+    ],
+    [
+     "CONCLUSIONS",
+     "Elevated preoperative RDW is associated with an increased risk of perioperative complications following ACDF. Given the routine access to RDW preoperatively, it may serve as a valuable biomarker for preoperative risk stratification."
+    ],
+    [
+     "LEVEL OF EVIDENCE",
+     "Level III."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43204489/",
+   "doi": "10.1097/BSD.0000000000002223",
+   "slot": "SS",
+   "ko": "배경: 전경부 유합술(ACDF) 후 수술 전 적혈구 분포 폭(RDW)이 90일 이내의 주위 수술 예후에 미치는 영향을 평가하고자 했다.\n방법: TriNetX 데이터베이스를 이용한 후향적 코호트 연구로, 2011년부터 2023년까지 ACDF를 받은 18~89세 환자 40,246명을 정상 RDW군과 상승된 RDW군(≥16.0%)으로 나누어 1:1 성향점수 매칭을 시행했다.\n결과: 성향점수 매칭 후 분석 결과, RDW 상승은 급성 호흡부전(OR 2.194), 폐허탈(OR 1.809), 패혈증(OR 2.475), 수혈(OR 3.156) 발생 위험 유의하게 증가시켰다.\n결론: 수술 전 RDW 상승은 ACDF 후 주위 수술 합병증 위험 증가와 연관이 있으며, 이는 수술 전 위험도 계층화를 위한 유용한 생체지표로 활용될 수 있다."
+  },
+  {
+   "id": "pmid:43001882",
+   "title": "Continuous and Segmental Cervical Ossification of the Posterior Longitudinal Ligament Have Distinct Genomic Architectures: Inflammatory Versus Bone Metabolic Phenotypes on Whole-Exome Sequencing.",
+   "journal": "Neurosurgery",
+   "year": "2026",
+   "authors": "Sim J, Yoo JK, Kim W et al.",
+   "abstract": [
+    [
+     "BACKGROUND AND OBJECTIVES",
+     "Cervical ossification of the posterior longitudinal ligament (OPLL) may represent 2 convergent entities-a genetically driven continuous phenotype and an idiopathic segmental phenotype-with a wide clinical prognosis ranging from asymptomatic to life-threatening quadriplegia. However, previous studies evaluated OPLL as a single homogeneous entity, leaving subtype-specific mechanisms unresolved. We sought to delineate the genomic, biomarker, and clinical determinants distinguishing continuous from segmental OPLL."
+    ],
+    [
+     "METHODS",
+     "Patients diagnosed with cervical OPLL and healthy controls were consecutively enrolled between March 2021 and February 2024. All participants underwent whole-exome sequencing, radiological examinations, and blood biomarker measurements (C-reactive protein [CRP], white blood cell, erythrocyte sedimentation rate, alkaline phosphatase, and osteocalcin). To maximize phenotypic homogeneity, subgroups were defined by K-means clustering (occupying ratio and progression rate). Single-variant and gene-wise variant burden analyses were performed."
+    ],
+    [
+     "RESULTS",
+     "In total, 176 participants were enrolled: 52 with continuous/mixed OPLL (Group C), 58 with segmental/localized OPLL (Group S), and 66 OPLL-free controls (Group N). Clustering identified a severe continuous subgroup (n = 31) and a mild segmental subgroup (n = 45). Group C was significantly younger and exhibited greater ossification depth, length, and occupying ratio; faster progression; and higher white blood cell count and CRP level than Group S; the annual progression rate correlated positively with CRP (r = 0.208, P = .035). Gene-wise analysis associated the severe subgroup C with immune- and oxidative stress-related genes (KIR2DL3, OGG1), OR2T6, and ZAR1 relative to controls, whereas CCDC154, a bone metabolism gene, uniquely distinguished the segmental phenotype and displayed a graded burden that increased sequentially from the severe continuous to the milder segmental subgroups."
+    ],
+    [
+     "CONCLUSION",
+     "Continuous and segmental OPLL exhibit distinct genomic architectures-an inflammatory phenotype (KIR2DL3, OGG1) vs a bone metabolic phenotype (CCDC154). This multimodal subtyping may support a mechanism-based reclassification of OPLL and guide patient-specific prognostication."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43001882/",
+   "doi": "10.1227/neu.0000000000004276",
+   "slot": "NS",
+   "ko": "배경: 경추 후골연골화증(cervical OPLL)의 연속형과 분절형 아형 간의 유전적·기전적 차이를 규명하고자 했다.\n방법: 2021년 3월부터 2024년 2월까지 연속 등록된 연속형/혼합형 OPLL 환자(52명), 분절형/국소형 환자(58명), 대조군(66명) 총 176명을 대상으로 전엑솜 시퀀싱(WES), 방사선 검사, 혈액 바이오마커를 분석했다.\n결과: 연속형(Group C)은 분절형(Group S)보다 백혈구 수와 C-반응성 단백(CRP)이 유의하게 높았으며, 중증 연속형은 면역 및 산화 스트레스 유전자(KIR2DL3, OGG1)와 연관된 반면, 분절형은 골대사 유전자(CCDC154)로 구분되었다.\n결론: 연속형과 분절형 OPLL은 각각 염증성 표현형과 골대사성 표현형이라는 뚜렷한 유전적 구조를 보여 향후 기전 기반의 재분류와 맞춤형 예후 예측에 기여할 것이다."
+  }
+ ]
+}
