@@ -116,6 +116,12 @@ OTHER_JOURNALS = [
     "Biomedicines", "PeerJ", "Life (Basel)", "Med Sci Monit",
     # 외상·응급, 척추 감염 (척추 관련 논문만)
     "J Trauma Acute Care Surg", "Eur J Trauma Emerg Surg", "Am J Emerg Med",
+    # 말초신경 포착·손상·수술 (척추·말초신경 논문만)
+    "Muscle Nerve", "J Hand Surg Am", "J Hand Surg Eur Vol", "J Peripher Nerv Syst", "J Reconstr Microsurg",
+    "Microsurgery", "Clin Neurophysiol", "Hand (N Y)", "J Brachial Plex Peripher Nerve Inj",
+    # 종양·방사선종양 (척추·말초신경 논문만)
+    "J Neurooncol", "Neuro Oncol", "Neurooncol Adv", "Int J Radiat Oncol Biol Phys", "Pract Radiat Oncol",
+    "Radiother Oncol", "J Bone Oncol",
 ]
 
 # (C) PubMed에 없는 저널 — Crossref에서 가져오고, 초록이 없으면 OpenAlex에서 보충
@@ -176,7 +182,7 @@ JOURNAL_GROUPS = {
         "Traumatology and Orthopedics of Russia"]),
 }
 GROUP_QUOTA = [("SS", 2), ("SE", 1), ("NS", 1), ("OS", 1), ("NE", 1), ("OE", 1)]   # 나머지 3편은 전체 무작위
-OTHER_GROUP = "기타 (종합·신경과·재활·통증 등)"
+OTHER_GROUP = "기타 (종합·신경과·재활·통증·말초신경·종양 등)"
 
 
 def _jkey(t):
@@ -203,7 +209,27 @@ SPINE_TITLE_TERMS = [
 ]
 SPINE_MESH = ["Spine", "Spinal Diseases", "Spinal Injuries", "Spinal Cord Diseases",
               "Spinal Fusion", "Back Pain", "Neck Pain"]
-NOT_SPINE_TITLE = ["spinal anesthesia", "spinal anaesthesia", "spinal muscular atrophy",
+# 말초신경 질환·손상·수술 (MeSH 주제어)
+PN_MESH = ["Nerve Compression Syndromes", "Peripheral Nerve Injuries", "Mononeuropathies",
+              "Brachial Plexus Neuropathies", "Nerve Transfer", "Peripheral Nervous System Neoplasms",
+              "Nerve Sheath Neoplasms", "Peripheral Nervous System Diseases/surgery", "Peripheral Nerves/surgery"]
+# 말초신경 제목 용어
+PN_NOT_TITLE = ["laryngeal", "facial nerve", "optic nerve", "trigeminal", "lingual nerve", "alveolar nerve",
+                "phrenic", "vagus", "vagal", "cavernous nerve", "hypoglossal", "accessory nerve", "cochlear",
+                "vestibular", "auditory", "olfactory", "retina*", "corneal", "dental", "mandibular", "thyroid*",
+                "parotid*", "cardiac", "prostatectomy", "hysterectomy", "optic", "ocular", "cranial nerve",
+                "microvascular decompression", "nerve block*", "plexus block*", "interscalene", "supraclavicular block"]
+PN_TITLE_TERMS = [
+    "peripheral nerve injur*", "peripheral nerve surg*", "peripheral nerve repair", "peripheral nerve regenerat*",
+    "peripheral nerve tumo*", "peripheral nerve sheath", "nerve injur*", "nerve repair", "nerve transfer*",
+    "nerve graft*", "nerve conduit*", "nerve entrapment", "entrapment neuropath*", "compression neuropath*",
+    "carpal tunnel", "cubital tunnel", "tarsal tunnel", "radial tunnel", "Guyon", "thoracic outlet",
+    "meralgia paresthetica", "pronator syndrome", "piriformis syndrome", "neurolysis", "brachial plexus",
+    "lumbosacral plexus", "ulnar neuropath*", "median neuropath*", "peroneal neuropath*", "fibular neuropath*",
+    "ulnar nerve", "median nerve", "radial nerve", "peroneal nerve", "common fibular nerve", "sciatic nerve",
+    "schwannoma*", "neurofibroma*", "nerve sheath tumo*", "neuroma*",
+]
+NOT_SPINE_TITLE = ["vestibular schwannoma", "acoustic neuroma", "spinal anesthesia", "spinal anaesthesia", "spinal muscular atrophy",
                    "lumbar puncture", "lumbar plexus", "lumbar drain", "cervical cancer",
                    "uterine cervical"]
 EXCLUDE_TYPES = ["Comment", "Editorial", "Letter", "Published Erratum",
@@ -243,7 +269,7 @@ def with_contact(params):
 # ============================================================
 # HTTP
 # ============================================================
-def http(url, data=None, retries=4, pause=0.4):
+def http(url, data=None, retries=6, pause=0.4):
     ua = "spine-daily/1.0" + (f" (mailto:{cfg('CONTACT_EMAIL')})" if cfg("CONTACT_EMAIL") else "")
     for i in range(retries):
         try:
@@ -254,6 +280,8 @@ def http(url, data=None, retries=4, pause=0.4):
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404) or i == retries - 1:
                 raise
+            if e.code == 429:            # 요청이 많다고 거절하면 더 오래 쉬었다가 다시
+                time.sleep(15 * (i + 1))
         except Exception:
             if i == retries - 1:
                 raise
@@ -321,6 +349,15 @@ SPINE_SURG_KEEP = ('("spine surgery"[tiab] OR "spinal surgery"[tiab] OR "lumbar 
                    ' OR "spinal cord stimulation"[tiab] OR "Neurosurgical Procedures"[mh]'
                    ' OR "back pain"[tiab] OR "lumbar spine"[tiab])')
 EXCLUDE_RULES_B.append(f"({ANES_TERMS} NOT {SPINE_SURG_KEEP})")
+# 내과적 말초신경병(다발신경병증·아밀로이드·길랭-바레·CIDP·당뇨병성 등)은 수술·포착·손상을 다룰 때만 받음
+NEUROPATHY_MED = ('(polyneuropath*[tiab] OR amyloid*[tiab] OR "Guillain-Barre"[tiab] OR CIDP[tiab] OR "chronic inflammatory demyelinating"[tiab]'
+                  ' OR "diabetic neuropathy"[tiab] OR "diabetic peripheral neuropathy"[tiab] OR "chemotherapy-induced"[tiab]'
+                  ' OR "Charcot-Marie-Tooth"[tiab] OR "small fiber"[tiab] OR "small fibre"[tiab] OR vasculitic[tiab]'
+                  ' OR "neuralgic amyotrophy"[tiab] OR "Polyneuropathies"[mh] OR "Guillain-Barre Syndrome"[mh])')
+NERVE_SURG_KEEP = ('(surgery[ti] OR surgical[ti] OR release[ti] OR decompression[ti] OR "nerve transfer"[tiab] OR "nerve graft"[tiab]'
+                   ' OR entrapment[tiab] OR "carpal tunnel"[tiab] OR "cubital tunnel"[tiab] OR "nerve injury"[ti] OR spine[ti] OR spinal[ti]'
+                   ' OR "tarsal tunnel"[tiab] OR "cauda equina"[tiab] OR myelopathy[tiab] OR "spinal stenosis"[tiab] OR fusion[tiab])')
+EXCLUDE_RULES_B.append(f"({NEUROPATHY_MED} NOT {NERVE_SURG_KEEP})")
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
@@ -338,14 +375,23 @@ def build_queries(chunk=25):
     """PubMed는 너무 긴 검색어를 거부하므로 저널을 묶음으로 나눠 검색어 여러 개를 만듦"""
     def ta(js):
         return "(" + " OR ".join(f'"{j}"[ta]' for j in js) + ")"
+    def ti(t):
+        return f'"{t}"[ti]' if (" " in t or "*" not in t) else f'{t}[ti]'
+    notpart = (" NOT (" + " OR ".join(f'"{t}"[ti]' for t in NOT_SPINE_TITLE)
+               + ' OR "Anesthesia, Spinal"[majr] OR "Neuroma, Acoustic"[majr] OR "Cranial Nerve Neoplasms"[majr]'
+               ' OR "vestibular schwannoma*"[ti] OR "acoustic neuroma*"[ti])')
+    # 척추 / 말초신경을 따로 검색해 합침 (한 검색어에 다 넣으면 PubMed 길이 제한을 넘음)
     spine = ("(" + " OR ".join(f'"{m}"[majr]' for m in SPINE_MESH) + " OR "
-             + " OR ".join(f'{t}[ti]' if "*" in t else f'"{t}"[ti]' for t in SPINE_TITLE_TERMS)
-             + ") NOT (" + " OR ".join(f'"{t}"[ti]' for t in NOT_SPINE_TITLE)
-             + ' OR "Anesthesia, Spinal"[majr])')
+             + " OR ".join(ti(t) for t in SPINE_TITLE_TERMS) + ")" + notpart)
+    nerve = ("(" + " OR ".join(f'"{m}"[majr]' for m in PN_MESH) + " OR "
+             + " OR ".join(ti(t) for t in PN_TITLE_TERMS) + ") NOT ("
+             + " OR ".join(ti(t) for t in PN_NOT_TITLE)
+             + ' OR "Cranial Nerve Diseases"[majr] OR "Nerve Block"[majr] OR "Optic Nerve Diseases"[majr])' + notpart)
     tail = " AND hasabstract NOT (" + " OR ".join(f'"{t}"[pt]' for t in EXCLUDE_TYPES) + ")"
     queries = [ta(SPINE_JOURNALS) + tail]
     for i in range(0, len(OTHER_JOURNALS), chunk):
-        queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({spine}){tail}")
+        for f in (spine, nerve):
+            queries.append(f"{ta(OTHER_JOURNALS[i:i + chunk])} AND ({f}){tail}")
     if FRACTURE_ONLY_JOURNALS:
         queries.append(f"{ta(FRACTURE_ONLY_JOURNALS)} AND ({spine}) AND {FRACTURE_TERMS}{tail}")
     if INFECTION_ONLY_JOURNALS:
@@ -457,8 +503,10 @@ def spine_title_check():
     def pat(t):
         return r"\b" + re.escape(t).replace(r"\*", r"\w*") + ("" if t.endswith("*") else r"\b")
     yes = re.compile("|".join(pat(t) for t in SPINE_TITLE_TERMS), re.I)
+    pn = re.compile("|".join(pat(t) for t in PN_TITLE_TERMS), re.I)
+    pn_no = re.compile("|".join(pat(t) for t in PN_NOT_TITLE), re.I)
     no = re.compile("|".join(re.escape(t) for t in NOT_SPINE_TITLE), re.I)
-    return lambda title: bool(yes.search(title)) and not no.search(title)
+    return lambda title: bool(yes.search(title) or (pn.search(title) and not pn_no.search(title))) and not no.search(title)
 
 
 def crossref_issn(title, cache):
@@ -674,7 +722,7 @@ def add_summaries(arts):
 
 
 # ============================================================
-# 주제 50개 (사용자가 최대 3개 고르면, 하루 10편 중 무작위 3편을 그 주제 논문으로 바꿔 보여 줌)
+# 주제 52개 (사용자가 최대 3개 고르면, 하루 10편 중 무작위 3편을 그 주제 논문으로 바꿔 보여 줌)
 # ============================================================
 TOPICS = [
     ("Degenerative cervical myelopathy & cervical decompression", r"myelopath|cervical (spondylotic|decompression|laminoplasty|laminectomy|corpectomy)|\bACDF\b|anterior cervical discectomy|OPLL|ossification of the posterior longitudinal|cervical disc arthroplasty"),
@@ -727,6 +775,8 @@ TOPICS = [
     ("Obesity", r"obes|body mass index|\bBMI\b|bariatric"),
     ("Depression, anxiety & mental health", r"depress|anxiety|mental health|psychiatric|psycholog|catastrophi"),
     ("Hip–spine relationship", r"hip[- ]spine|spine[- ]hip|total hip arthroplasty|\bTHA\b|hip osteoarthritis"),
+    ("Peripheral nerve entrapment (carpal/cubital tunnel etc.)", r"carpal tunnel|cubital tunnel|tarsal tunnel|radial tunnel|entrapment|compression neuropath|thoracic outlet|meralgia|ulnar neuropath|median neuropath|peroneal neuropath|piriformis"),
+    ("Peripheral nerve injury, repair & brachial plexus", r"nerve injur|nerve repair|nerve transfer|nerve graft|nerve conduit|nerve regenerat|brachial plexus|neurolysis|neuroma|schwannoma|neurofibroma|nerve sheath"),
 ]
 _TOPIC_RE = [re.compile(p, re.I) for _, p in TOPICS]
 
@@ -2449,7 +2499,7 @@ def home_page(d, arts, total, ndays):
 <div class="hcards">
 <section><h3>📰 오늘의 10편</h3><ul>
 <li>매일 새벽(보통 5~7시 사이)에 척추 논문 10편이 새로 올라옵니다. 한 번 나온 논문은 다시 나오지 않습니다.</li>
-<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 등 219개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추 논문 중에서 고릅니다.</li>
+<li>척추 전문지와 정형외과·신경외과·통증·영상·종합의학지 ·말초신경·종양 저널 등 235개 저널에서, 지난 두 달 1일부터 이번 달 말까지 출판되었거나 최근 30일 안에 등록된 척추·말초신경 논문 중에서 고릅니다.</li>
 <li>10편 = 척추 전문지 SCIE 2 · ESCI 1, 신경외과 SCIE 1 · ESCI 1, 정형외과 SCIE 1 · ESCI 1 + 나머지 3편은 전체에서 무작위.</li>
 <li>카드를 누르면 한글 4줄 요약(배경·방법·결과·결론)과 영문 초록이 나옵니다.</li>
 <li>첫 화면 <b>🎯 내 주제</b>에서 주제를 3개까지 고르면 Today 10편이 그 주제 논문 위주로 바뀝니다(🎯 표시). 모자라면 공통 10편으로 채웁니다.</li>
@@ -2475,7 +2525,7 @@ def home_page(d, arts, total, ndays):
 <li><b>고급</b>에서 기간(년·월 ~ 년·월), 저자, 저널, 제목, DOI로 좁힙니다.</li>
 <li><b>Archive</b>에서 연도 › 월 › 달력으로 지난 날짜의 10편을 다시 보고, <b>☆ 이 날</b>로 날짜를 즐겨찾기합니다.</li>
 <li>달력의 <b>📥 기기 저장 관리</b>에서 날짜별로 기기에 저장하거나 지우고, 사용량을 항목별로 확인합니다. <b>🧹 임시 파일 정리</b>로 불필요한 파일을 지웁니다(PDF는 지우지 않습니다). 즐겨찾기 밖 PDF가 있으면 지우는 버튼이 따로 나옵니다.</li>
-<li>Archive의 <b>📋 포함 저널</b>에서 논문을 고르는 219개 저널과 저널별 현재 후보 논문 수를 봅니다. 저널을 누르면 그 저널의 후보 논문이 나옵니다.</li></ul></section>
+<li>Archive의 <b>📋 포함 저널</b>에서 논문을 고르는 235개 저널과 저널별 현재 후보 논문 수를 봅니다. 저널을 누르면 그 저널의 후보 논문이 나옵니다.</li></ul></section>
 <section><h3>📱 설치 · 화면</h3><ul>
 <li class="only-ios">사파리 아래 <b>공유</b> 버튼 › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있습니다.</li>
 <li class="not-app not-ios">안드로이드 폰은 첫 화면의 <b>📱 앱</b>으로 앱을 설치할 수 있습니다.</li>
