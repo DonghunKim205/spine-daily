@@ -264,21 +264,33 @@
    "ko": "배경: 척수 이형성증이 없는 소아 골수내 척수 지방종(nondysraphic intramedullary spinal cord lipomas)은 드물지만 심각한 신경학적 결손을 유발하며 치료법에 대한 합의가 부족하여 본원의 치료 경험을 검토했다.\n방법: 2012년부터 2025년까지 대형 암센터 및 어린이 병원에서 수술받은 칠(7) 명의 소아 환자를 대상으로 인구통계학적, 수술적, 결과 데이터를 후향적으로 분석했다.\n결과: 중앙 연령 9세인 7명의 환자 모두 경수(cervical cord)에 종양이 위치했고, 5명의 환자가 기기 부실, 종양 재감축, 뇌척수액 누출 등으로 재수술을 받았으며 2명은 장기적인 종양 진행을 보였다.\n결론: 소아 골수내 지방종의 수술적 치료는 최대 안전 절제술과 의도치 않은 결손 위험 사이의 균형이 필요하며, 빈번한 재수술 위험으로 인해 평생 모니터링과 쇠약 증상 전 조기 개입이 중요하다."
   },
   {
-   "id": "pmid:42936230",
-   "title": "Predicting spinal hypotension during cesarean delivery: what is being predicted, and when.",
-   "journal": "Front Med (Lausanne)",
+   "id": "pmid:42948141",
+   "title": "Clinical efficacy of Delta large-channel endoscopy versus percutaneous endoscopic lumbar discectomy in treating far lateral lumbar disc herniation: a retrospective study.",
+   "journal": "Front Surg",
    "year": "2026",
-   "authors": "Zhang Y, Guo S, Zeng Q et al.",
+   "authors": "Xu Y, Zhao Y, Jiang Q et al.",
    "abstract": [
     [
-     "",
-     "Spinal hypotension during cesarean delivery has generated a large prediction literature, but the term \"prediction\" is applied to signals obtained at very different points in the peri-spinal course. Most reviews group predictors by physiology or device. Here we organize them by when the signal becomes available and which clinical decision remains open. This changes how reported performance should be interpreted. A preoperative low-frequency/high-frequency heart rate variability threshold of 2.5, for example, showed only 35% sensitivity and discrimination around 0.60 in an independent cohort, whereas small development studies of other preoperative tools have reported areas under the receiver operating characteristic curve approaching 0.9. Pre-spinal provocation may improve discrimination while preserving time to adjust prophylaxis. Measurements obtained after intrathecal injection, and real-time algorithms operating minutes before hypotension, answer a different question because sympathetic blockade is already evolving and the decision window is narrower. Variation in hypotension definitions, treatment background, case mix, and small development samples further limits direct comparison. Routine vasopressor prophylaxis also changes what a useful predictor should do: rather than decide who receives prevention, it should help identify who needs earlier, stronger, or differently titrated treatment. Two randomized cesarean trials now support Hypotension Prediction Index-guided management, while treatment-impact evidence for true preoperative prediction remains limited."
+     "BACKGROUND",
+     "Far lateral lumbar disc herniation (FLLDH) accounts for 7%-12% of lumbar disc herniations, causing significant radicular pain, hypoesthesia, and muscle weakness. Due to its lateral location, traditional open surgery has limitations, including extensive tissue disruption and long recovery times. Minimally invasive techniques, such as The Delta large-channel endoscopy and percutaneous endoscopic lumbar discectomy (PELD), have emerged as alternatives, but there is limited comparative evidence on their efficacy for FLLDH."
+    ],
+    [
+     "METHODS",
+     "This retrospective study included 78 patients with FLLDH, divided into two groups: 39 patients underwent the Delta large-channel endoscopy and 39 underwent PELD. The study compared both procedures in terms of operation time, blood loss, postoperative recovery, pain relief, functional improvement, and complications. All patients had failed conservative treatment and were diagnosed with FLLDH based on MRI and CT scans."
+    ],
+    [
+     "RESULTS",
+     "Both surgical methods significantly improved pain and function. The Delta large-channel endoscopy group had longer operation times and more blood loss, but fewer fluoroscopies. Postoperative pain and functional recovery, assessed using VAS and ODI scores, were similar across both groups. The excellent/good rate based on the MacNab criteria was 92.31% for the Delta large-channel endoscopy and 84.62% for PELD, with no significant differences."
+    ],
+    [
+     "CONCLUSIONS",
+     "Both Delta large-channel endoscopy and PELD effectively relieved pain and improved function in FLLDH patients. The Delta large-channel endoscopy, though requiring longer operation times, showed advantages in early recovery and more thorough decompression for complex cases. The choice of technique should depend on lesion characteristics and surgeon expertise."
     ]
    ],
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42936230/",
-   "doi": "10.3389/fmed.2026.1989191",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42948141/",
+   "doi": "10.3389/fsurg.2026.1902290",
    "slot": "R",
-   "ko": "배경: 제왕절개 중 척추마취 저혈압(spinal hypotension) 예측 연구들은 다양한 시점에서 얻어지는 신호들을 혼재하여 사용하고 있어, 이에 대한 임상적 의미와 시점을 재정리하고자 했다.\n방법: 초록에 기재 없음\n결과: 술전 저주파/고주파 심박변이도(low-frequency/high-frequency heart rate variability) 임계값 2.5는 독립 코호트에서 35%의 민감도와 약 0.60의 판별력을 보였고, 소규모 연구의 ROC 곡선 아래 면적(AUC)은 0.9에 달했다.\n결론: 예측 지표는 단순한 예방 여부 결정이 아니라 환자별 맞춤형 치료에 도움을 주어야 하며, 척추마취 저혈압 예측 지수(Hypotension Prediction Index) 기반 관리가 임상에서 점차 지지받고 있다."
+   "ko": "배경: 외측 요추 추간판 탈출증(FLLDH) 치료에 있어 델타 대구경 내시경과 경피적 요추경유 내시경 수핵제조술(PELD)의 임상적 효능을 비교하고자 했다.\n방법: FLLDH 환자 78명을 대상으로 델타 내시경군(39명)과 PELD군(39명)으로 나누어 수술 시간, 출혈량, 통증 완화, 기능 회복 및 합병증을 후향적으로 비교했다.\n결과: 두 수술법 모두 통증과 기능이 유의하게 개선되었으며, 델타 내시경군은 수술 시간이 길고 출혈이 많았으나 투시 횟수가 적고 조기 회복에 장점이 있었다.\n결론: 두 내시경법 모두 FLLDH 치료에 효과적이며, 병변의 특성과 집도의의 숙련도에 따라 기법을 선택해야 한다."
   }
  ]
 }
