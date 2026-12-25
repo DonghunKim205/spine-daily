@@ -311,6 +311,16 @@ SURGICAL_KEEP = ('(surgery[tiab] OR surgical[tiab] OR operative[tiab] OR fractur
                  ' OR "degenerative cervical myelopathy"[tiab] OR "cervical spondylotic"[tiab] OR compressive[tiab] OR stenosis[tiab]'
                  ' OR "Orthopedic Procedures"[mh] OR "Neurosurgical Procedures"[mh])')
 EXCLUDE_RULES_B = [f"(({DEMYEL_TERMS} OR {SPA_TERMS}) NOT {SURGICAL_KEEP})"]
+# 척수마취·산과 마취(제왕절개 저혈압 등)는 척추 수술 마취를 다룰 때만 받음
+ANES_TERMS = ('("spinal hypotension"[tiab] OR cesarean[tiab] OR caesarean[tiab]'
+              ' OR "Cesarean Section"[mh] OR "Anesthesia, Spinal"[mh] OR "Anesthesia, Obstetrical"[mh] OR "Analgesia, Obstetrical"[mh]'
+              ' OR "Anesthesia, Epidural"[mh] OR "subarachnoid block"[tiab] OR "labor analgesia"[tiab])')
+SPINE_SURG_KEEP = ('("spine surgery"[tiab] OR "spinal surgery"[tiab] OR "lumbar surgery"[tiab] OR laminectomy[tiab]'
+                   ' OR discectomy[tiab] OR "spinal fusion"[tiab] OR "Spinal Fusion"[mh] OR "Laminectomy"[mh] OR "Diskectomy"[mh]'
+                   ' OR instrumentation[tiab] OR deformity[tiab] OR myelopathy[tiab] OR "spinal cord injury"[tiab]'
+                   ' OR "spinal cord stimulation"[tiab] OR "Neurosurgical Procedures"[mh]'
+                   ' OR "back pain"[tiab] OR "lumbar spine"[tiab])')
+EXCLUDE_RULES_B.append(f"({ANES_TERMS} NOT {SPINE_SURG_KEEP})")
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
