@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-27",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:43078322",
+   "title": "Pseudogout of the spine: novel chemical imaging defines a \"crystal arthropathy phenotype\" in symptomatic human intervertebral discs.",
+   "journal": "Spine J",
+   "year": "2026",
+   "authors": "Liu S, Mell SP, Hall DJ et al.",
+   "abstract": [
+    [
+     "BACKGROUND CONTEXT",
+     "Calcium pyrophosphate dihydrate (CPPD; \"pseudogout\") is an inflammatory crystal arthropathy that typically affects peripheral joints and can be associated with pain. Intervertebral disc calcification has been previously reported in sporadic studies that have noted the presence of CPPD in the disc. However, diagnostic methods of CPPD of the disc to date have been questionable and nonstandardized. The presence of crystal deposition within the disc may represent a distinct crystal arthropathy phenotype, potentially contributing to inflammatory and pain-related processes. Fourier-transform infrared (FTIR) spectroscopy provides a quantitative assessment of the biochemical composition of tissues."
+    ],
+    [
+     "PURPOSE",
+     "Our objective was to identify CPPD within human disc tissue using a multimodal imaging and spectroscopic approach and to evaluate whether FTIR spectroscopy can provide an objective method for chemical identification of CPPD in the disc."
+    ],
+    [
+     "STUDY DESIGN/SETTING",
+     "Proof-of-concept, observational laboratory study using surgical disc specimens from a prospectively collected repository."
+    ],
+    [
+     "PATIENT SAMPLE",
+     "From a repository of surgical disc specimens, annulus fibrosus (AF) samples (n=14, age range 37-72 years) were analyzed from patients who underwent an interbody spinal fusion procedure that represented the cervical (n=2) and lumbar (n=12) regions."
+    ],
+    [
+     "OUTCOME MEASURES",
+     "Evidence of CPPD deposition within AF tissue based on concordant findings across modalities, including birefringence on polarized light microscopy, CPPD-consistent spectral signatures on FTIR spectroscopy, and crystal morphology/compositional assessment by scanning electron microscopy (SEM) and Raman spectroscopy."
+    ],
+    [
+     "METHODS",
+     "Sections were examined by polarized light microscopy, FTIR spectroscopy to map chemical composition, and SEM and Raman spectroscopy to assess crystal morphology."
+    ],
+    [
+     "RESULTS",
+     "Five specimens were identified to have calcified regions by positive Von Kossa staining. Further analysis using FTIR spectroscopy confirmed that CPPD was noted in 3 out of 5 discs with calcification. Polarized light microscopy revealed birefringent calcified regions within the specimens. SEM showed densely packed, cuboidal microcrystals embedded among collagen fibers. FTIR spectra from calcified areas demonstrated multiple peaks between ∼1485 and 850 cm⁻¹ that matched reference spectra for calcium pyrophosphate (form II) and aligned with published infrared signatures of CPPD in peripheral joints. Collagen signals remained detectable, indicating deposition within native AF matrix. Multivariate analysis using K-means clustering allowed for automated detection of CPPD depositions, and was verified against univariate results."
+    ],
+    [
+     "CONCLUSION",
+     "This early-stage investigation identified CPPD crystal deposition within human AF tissue from degenerative disc specimens. For the first time to our knowledge, FTIR spectroscopy provided an objective approach for identifying CPPD within human disc tissue, with CPPD signatures supported by concordant findings across polarized light microscopy, SEM, and Raman spectroscopy. These findings support a crystal arthropathy phenotype of the disc, in which crystal deposition may represent a biologically distinct pathway of degeneration and pain generation. Importantly, this multimodal ex vivo framework provides a foundation for future development of noninvasive in vivo assessments and complementary biomarker strategies to enable rapid phenotyping, improved patient stratification, and more precision-targeted management."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43078322/",
+   "doi": "10.1016/j.spinee.2026.11.027",
+   "slot": "SS",
+   "ko": "배경: 추간판 내 칼슘 피로인산 이수화물(CPPD; 가통풍) 침착이 염증 및 통증에 기여하는지 확인하고, 이를 객관적으로 진단할 화학적 영상 기법을 평가하고자 했다.\n방법: 전향적으로 수집된 경추(2명) 및 요추(12명) 유합술 환자의 섬유륜(annulus fibrosus) 조직 14개를 대상으로 편광 현미경, 푸리에 변환 적외선(FTIR) 분광법, 주사전자현미경(SEM), 라만 분광법을 이용한 개념 증명 관찰 연구를 수행했다.\n결과: 총 5개 검체에서 석회화가 확인되었고, 이 중 3개 검체에서 CPPD가 검출되었으며, FTIR 분광법과 SEM 등을 통해 척추 디스크 내 CPPD 결정 침착이 객관적으로 확인되었다.\n결론: 이번 연구는 인간 추간판 내 CPPD 침착을 규명하여 '결정 관절병증 표현형(crystal arthropathy phenotype)'의 가능성을 제시했으며, 향후 비침습적 진단과 정밀 치료를 위한 기반을 제공한다."
+  },
+  {
+   "id": "pmid:43080881",
+   "title": "Impact of Intradiscal nucleus pulposus allograft on quality of life in patients with lumbar discogenic pain: Results of a randomized sham-controlled clinical trial.",
+   "journal": "Orthop Rev (Pavia)",
+   "year": "2026",
+   "authors": "Verrills P, Mohabbati V, Yu J et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Chronic lumbar discogenic pain associated with degenerative disc disease leads to diminished health related quality of life (QOL). A previous pilot study suggested that minimally invasive intradiscal nucleus pulposus allograft improves QOL."
+    ],
+    [
+     "METHODS",
+     "This was a randomized, double blind, sham-controlled trial undertaken at five pain management centers in Australia of participants with lumbar discogenic pain assigned on a 1:1 basis to intradiscal nucleus pulposus allograft (100 mg) or a sham procedure. Eligibility required chronic axial low back pain with severity of ≥ 40 to ≤ 90 mm by visual analog scale (VAS), modified Pfirrmann grade (3-7) at 1 or 2 lumbar level(s) by magnetic resonance imaging, back functional impairment score of ≥ 40 to ≤ 80 on the Oswestry Disability Index (ODI), intolerance to sitting, and positive pain provocation with sustained hip flexion. Follow-up was at 1, 3, 6, 12 and 24 months, with a 6-month primary efficacy endpoint comparing back pain improvement. Sham participants who did not achieve a 30% reduction in back pain at 3 months were offered crossover to allograft; in the prespecified intention-to-treat analysis their 3-month values were carried forward to 6 months. This was an analysis of a secondary outcome, health related QOL, as assessed using the EQ-5D-5L. Between group comparisons were conducted for all 5 QOL dimensions as well as for utility scores and VAS values for perceived health at 3 months, the final blinded assessment prior to sham crossover, and at the 6-month primary endpoint."
+    ],
+    [
+     "RESULTS",
+     "The trial enrolled and randomly assigned 121 participants to allograft (n=60) or sham (n=61). At 3 months, before any crossover, mean utility scores improved by 0.129 in the allograft group and declined by 0.004 in the sham group [between group difference in change from baseline, 0.132 (95% CI, 0.038 - 0.227; P=0.003; effect size, 0.5)], and perceived health VAS improved by 9.90 versus a decline of 4.20 [difference, 14.10 (95% CI, 5.51 - 22.68; P<0.001; effect size, 0.6)]; differences in the individual dimensions at 3 months favored allograft and were significant for mobility, self-care and anxiety/depression but not for usual activities or pain/discomfort. Fifty-five of 61 sham participants (90%) then crossed over to allograft and their 3-month values were carried forward to 6 months. At the 6-month primary endpoint, participants assigned to allograft demonstrated significantly better QOL outcomes than sham controls across all 5 EQ-5D dimensions as well as for the between group difference in change from baseline in overall utility scores [difference 0.215 (95% CI, 0.119 - 0.311), P<0.001; effect size, 0.8] and VAS values [difference 13.56 (95% CI, 5.49 - 21.64), P<0.001; effect size, 0.6]."
+    ],
+    [
+     "CONCLUSIONS",
+     "Study participants had substantially diminished QOL at baseline compared to Australian population norms. Intradiscal nucleus pulposus allograft provided significantly improved QOL compared to a sham procedure, with significant between group differences in the utility index and VAS already evident at the 3-month blinded assessment prior to sham crossover and 6-month allograft values approaching normative levels."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43080881/",
+   "doi": "10.52965/001c.175223",
+   "slot": "OE",
+   "ko": "배경: 퇴행성 디스크 질환에 동반된 만성 요추부 디스크성 통증(lumbar discogenic pain)은 환자의 삶의 질을 저하시키며, 본 연구는 최소침습적 추간판 내 수핵 동종이식(intradiscal nucleus pulposus allograft)이 삶의 질에 미치는 영향을 평가하고자 했다.\n방법: 호주 내 5개 통증 센터에서 요추부 디스크성 통증 환자 121명을 대상(이식군 60명, 위약 대조군 61명)으로 무작위 배정, 이중맹검, 위약 대조 임상시험을 진행하여 EQ-5D-5L을 통해 건강 관련 삶의 질(QOL)을 측정했다.\n결과: 3개월 시점에서 이식군은 위약 대조군에 비해 평균 유용성 점수(utility score)가 0.132만큼 유의하게 개선되었고(P=0.003), 6개월 시점에서도 이식군이 모든 5가지 EQ-5D 차원 및 전체 유용성 점수에서 위약 대조군보다 유의하게 우수한 삶의 질 결과를 보였다(P<0.001).\n결론: 추간판 내 수핵 동종이식은 위약 시술에 비해 삶의 질을 유의하게 향상시켰으며, 3개월 시점부터 집단 간 유의미한 차이가 나타나고 6개월에는 정상 수준에 근접했다."
+  },
+  {
+   "id": "pmid:42891726",
+   "title": "Symptom duration and postoperative outcomes in degenerative cervical myelopathy: a systematic review and meta-analysis.",
+   "journal": "Neurosurg Rev",
+   "year": "2026",
+   "authors": "Szymoniuk M, Czyżewski W, Kochański M et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Surgical decompression is regarded as standard treatment for degenerative cervical myelopathy (DCM). However, the timing of surgery remains a critical yet unresolved issue in clinical practice. Therefore, this meta-analysis aimed to evaluate the impact of symptom duration on surgical outcomes and determine the optimal timing for surgery."
+    ],
+    [
+     "METHODS",
+     "A systematic search was conducted on 16th November 2025 using PubMed, Ovid, Scopus, and Web of Science databases to identify eligible articles. Studies comprising patients with DCM undergoing surgery, assessing outcome by mJOA score at a minimum of 12 months of follow-up, were included. A risk of bias in the included studies was assessed using the Quality in Prognostic Studies (QUIPS) tool."
+    ],
+    [
+     "RESULTS",
+     "From 1522 records, 14 studies encompassing a total of 3162 patients were included in the current meta-analysis. Symptom duration was significantly associated with postoperative mJOA score according to univariate (OR: 2.15; 95% CI: 1.64-2.81) and multivariate data (OR: 1.78; 95% CI: 1.23-2.57). Meta-regression showed that neither baseline mJOA score nor age affected the association. Moreover, early surgery resulted in reduced neck pain and disability measured by the NDI score (OR: 1.56; 95% CI: 1.24-1.95), but not quality of life according to EQ-5D (OR: 1.47; 95% CI: 0.74-2.89). At the 6-month and 12-month cut-off points, patients with longer symptom duration had significantly worse outcomes in terms of mJOA score, and after exclusion of high-risk-of-bias studies, only at the 12-month cut-off point. However, the test for subgroup differences was insignificant (p = 0.89)."
+    ],
+    [
+     "CONCLUSION",
+     "Longer symptom duration is associated with poor surgical outcomes. Therefore, the duration of symptoms should be regarded as a clinically meaningful factor when counseling patients with DCM and planning surgical intervention. An optimal threshold for symptom duration, indicating when the surgery should be performed to prevent poor outcomes, cannot be recommended due to limitations of published data and needs to be established by further well-designed prospective studies. Future research should also aim to define optimal time cut-offs across different degrees of DCM severity and varied disease trajectories."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42891726/",
+   "doi": "10.1007/s10143-026-04543-z",
+   "slot": "NS",
+   "ko": "배경: 퇴행성 경추 척수증(DCM) 환자에서 수술 시기는 임상적으로 중요한 미해결 과제이므로, 증상 지속 기간이 수술 결과에 미치는 영향과 최적의 수술 시기를 평가하고자 했다.\n방법: PubMed 등 4개 데이터베이스를 체계적으로 검색하여 수술을 받고 최소 12개월 추시된 DCM 환자 3,162명이 포함된 14개 연구를 메타분석했다.\n결과: 단변량(OR 2.15) 및 다변량(OR 1.78) 분석 모두에서 증상 지속 기간은 술 후 수정 일본정형외과학회(mJOA) 점수와 유의한 연관성이 있었으며, 조기 수술은 경부 통증과 장애(NDI)를 개선했다(OR 1.56).\n결론: 증상 지속 기간이 길수록 수술 결과가 불량하므로 임상 상담 및 수술 계획 시 중요하게 고려해야 하며, 명확한 최적의 수술 시기 기준점은 추가적인 전향적 연구를 통해 정립해야 한다."
+  },
+  {
+   "id": "pmid:42938131",
+   "title": "Quadrilateral Segmental Analysis (QSA): A Calibration-Free Geometric Method for Detecting Lumbar Spondylolisthesis.",
+   "journal": "Diagnostics (Basel)",
+   "year": "2026",
+   "authors": "Szczepański T, Jasiński M, Koźba-Gosztyła M et al.",
+   "abstract": [
+    [
+     "",
+     "Background/Objectives: On standing lateral radiographs, millimetre measurements of vertebral slip depend on magnification and calibration; slip percentage is scale-free but is usually reported in coarse Meyerding grades. In this exploratory derivation study, we introduce quadrilateral segmental analysis (QSA), a calibration-free geometric method for detecting anterolisthesis. Methods: In 50 patients with degenerative spondylolisthesis from the PROGRES cohort, a blinded observer drew the L1-S1 superior endplate lines on standing radiographs; an automated pipeline computed the diagonal ratio K and the posterior angles of each quadrilateral formed by adjacent lines. The annotation was performed by a single observer; its reproducibility was not assessed, and its sensitivity to annotation error was simulated. The reference standard was an adjudicated two-radiologist classification (κ = 0.916). Segments outside the anterior-translation domain (negative shear; n = 90) were not graded further; the remaining 160 were analysed with patient-cluster bootstrap and leave-one-patient-out validation. Results: Anterolisthesis was present in 54 of 160 segments (33.8%). K discriminated well (area under the curve [AUC] 0.892, 95% CI 0.841-0.937): K ≤ 0.85 supported a slip (specificity 99.1%), and K > 0.95 argued against it (sensitivity 100%; smallest reference-positive slip 9%). Rounded to one decimal, K assigned 46.9% of segments to extreme tiers without observed misclassification. With the lower posterior angle N ≤ 93° in the intermediate tier, the two-step rule reached 94.4% sensitivity and 95.3% specificity, unchanged under nested leave-one-patient-out validation. Simulated endpoint errors of 0.5-1.0 mm changed the two-step classification in 5-13% of segments (ICC 0.74-0.92 for K and 0.85-0.96 for N). Conclusions: Calibration-free QSA parameters discriminated reference-positive from reference-negative segments in patients with degenerative spondylolisthesis. K (the diagonal ratio) translates the radiologist's assessment of anterolisthesis into a single number. These exploratory findings, which do not establish performance for small or borderline slips, require replication in independent cohorts and by other observers before the thresholds can be applied clinically."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42938131/",
+   "doi": "10.3390/diagnostics16203291",
+   "slot": "R",
+   "ko": "배경: 요추 전방전위증(anterolisthesis) 진단 시 기존의 밀리미터 측정법은 확대율과 보정이 필요하고 백분율은 거친 Meyerding 등급으로 보고되는 한계가 있어, 보정이 필요 없는 사각형 분절 분석(quadrilateral segmental analysis, QSA) 기법을 소개하고자 했다.\n방법: PROGRES 코호트의 퇴행성 척추전방전위증 환자 50명의 기립 측면 방사선 사진을 바탕으로 자동화 파이프라인을 통해 대각선 비율 $K$와 후방 각도를 계산했으며, 2명의 방사선과 전문의 판정을 기준으로 총 160개 분절을 분석했다.\n결과: 대각선 비율 $K$는 우수한 판별력을 보였고(AUC 0.892), $K \\le 0.85$는 특이도 99.1%, $K > 0.95$는 민감도 100%를 기록했으며, 후방 각도를 결합한 2단계 규칙은 민감도 94.4%와 특이도 95.3%를 달성했다.\n결론: 보정이 필요 없는 QSA 매개변수는 퇴행성 척추전방전위증 환자에서 양성 분절을 잘 판별했으며, 대각선 비율 $K$는 전방전위증 평가를 수치화할 수 있으나 임상 적용을 위해서는 독립적인 코호트에서의 검증이 필요하다."
+  },
+  {
+   "id": "doi:10.21182/jmisst.2026.03398",
+   "title": "Spinal Endoscopy for Lumbar Disc Herniation Presenting With Cauda Equina Syndrome: A Systematic Review and Meta-analysis of the Literature",
+   "journal": "Journal of Minimally Invasive Spine Surgery and Technique",
+   "year": "2026",
+   "authors": "Bresolin N, Trento A, Verme Jd et al.",
+   "abstract": [
+    [
+     "",
+     "Objective: Published evidence on endoscopic treatment of lumbar disc herniation presenting with cauda equina syndrome (CES) remains limited. We therefore conducted a systematic review and meta-analysis to assess the effectiveness and safety of endoscopic techniques for CES secondary to lumbar disc herniation.Methods: Multiple databases were comprehensively searched for studies of patients with CES who underwent endoscopic lumbar discectomy. Eligible procedures were unilateral biportal endoscopy and uniportal full-endoscopic surgery. The primary outcomes were postoperative clinical improvement and the incidence of adverse events: nerve injury, dural tears, postoperative tethering, incomplete decompression, and revision surgery. Pooled analyses estimated the overall patient improvement rate and the overall and complication-specific incidence rates.Results: The search strategy and eligibility criteria yielded 17 studies comprising 153 patients for this systematic review and meta-analysis. After endoscopic surgery, the clinical improvement rate was 90.1% (95% confidence interval [CI], 83.0%–95.7%). The pooled complication rate was 3.1% (95% CI, 0.1%–8.2%), and the reoperation rate was 3.7% (95% CI, 0.2%–9.6%). For individual adverse events, the pooled recurrence rate was 4.5% (95% CI, 0.7%–10.1%), and nerve injury was reported in 2.6% of patients.Conclusion: Endoscopic lumbar discectomy for disc herniation causing CES was associated with high clinical improvement rates and low reported complication rates. However, these findings are based on observational evidence and warrant caution: the limited quantity and quality of the available data preclude definitive claims of equivalence to open surgery."
+    ]
+   ],
+   "url": "https://doi.org/10.21182/jmisst.2026.03398",
+   "doi": "10.21182/jmisst.2026.03398",
+   "src": "Journal of Minimally Invasive Spine Surgery and Technique",
+   "slot": "SE",
+   "ko": "배경: 요추 추간판 탈출증(Lumbar Disc Herniation)으로 인한 마비증후군(Cauda Equina Syndrome) 환자에서 척추 내시경 치료에 대한 근거가 제한적이므로, 그 유효성과 안전성을 평가하고자 했다.\n방법: 요추 마비증후군으로 단일 측방 양공 내시경술(Unilateral Biportal Endoscopy) 또는 단일공 완전 내시경 수술(Uniportal Full-Endoscopic Surgery)을 받은 환자들을 대상으로 여러 데이터베이스를 검색하여 체계적 문헌 고찰과 메타분석을 시행했고, 총 17개 연구의 환자 153명을 포함했다.\n결과: 내시경 수술 후 임상적 개선율은 90.1%였고, 통합 합병증 발생률은 3.1%, 재수술률은 3.7%, 재발률은 4.5%, 신경 손상 발생률은 2.6%로 나타났다.\n결론: 마비증후군을 동반한 요추 추간판 탈출증에 대한 척추 내시경 수술은 높은 임상적 개선율과 낮은 합병증 발생률을 보였다. 그러나 가용한 데이터의 양과 질적 한계가 있어 개복 수술과의 동등성을 단정하기 위해서는 주의가 필요하다."
+  },
+  {
+   "id": "pmid:43115789",
+   "title": "Persistent use of prescription opioids following surgery for degenerative cervical myelopathy: a national clinical registry study with 2 years of follow-up.",
+   "journal": "Brain Spine",
+   "year": "2026",
+   "authors": "Wood L, Berg B, Grotle M et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "People with degenerative cervical myelopathy (DCM) have protracted journeys to diagnosis, increasing their risk for persistent pain."
+    ],
+    [
+     "RESEARCH QUESTION",
+     "What are the patterns of prescription opioid use in the year before and two years post-surgery, and which patient factors are associated with persistent opioid use at two years?"
+    ],
+    [
+     "MATERIAL AND METHODS",
+     "Patients operated on for DCM in the Norwegian Registry for Spine Surgery (NORspine) between 2012 and 2017 were linked to the Norwegian Prescription Database. Persistent opioid use was defined as >180 Defined Daily Doses or >4500 mg oral morphine equivalents over 365 days, with dispensing in at least three of four quarters. Multivariable logistic regression examined factors associated with persistent use at two years; linear mixed models compared patient-reported outcome measures at baseline, 3 and 12 months."
+    ],
+    [
+     "RESULTS",
+     "Of 942 eligible patients, 831 (88%) had two-year medication data. Persistent opioid use rose from 64 (8%) before surgery to 90 (11%) at 2-years, 38 (5%) became new persistent users after surgery. Preoperative persistent use (adjusted odds ratio (AOR) 108.7; 95% CI 37.69 to 313.45) and smoking (AOR 2.2; 95% CI 1.07 to 4.62) were associated with higher odds, and intramedullary signal change with lower odds (AOR 0.1; 95% CI 0.03 to 0.57). Persistent opioid users reported worse neck and head pain at 12 months."
+    ],
+    [
+     "DISCUSSION AND CONCLUSIONS",
+     "One in nine patients was a persistent opioid user two years after DCM surgery, and preoperative use was the strongest predictor. Identifying persistent users before surgery may support deprescribing and perioperative pain management."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115789/",
+   "doi": "10.1016/j.bas.2026.107729",
+   "slot": "NE",
+   "ko": "배경: 퇴행성 경추 척수증(Degenerative cervical myelopathy, DCM) 환자의 수술 전후 처방 마약류 진통제(Opioid) 사용 양상을 파악하고 수술 후 2년 시점의 지속 사용과 연관된 환자 요인을 규명하고자 했다.\n방법: 노르웨이 척추수술 등록레지스트리(NORspine)에서 DCM 수술을 받은 환자 중 2년 추적 관찰 데이터가 있는 831명을 대상으로 처방 데이터베이스를 연계 분석했으며, 다변수 로지스틱 회귀분석과 선형 혼합모형을 사용했다.\n결과: 수술 2년 후 지속적 마약류 진통제 사용자는 90명(11%)으로 수술 전 64명(8%)보다 증가했고, 수술 전 지속 사용(조정 오즈비 108.7)과 흡연(조정 오즈비 2.2)이 위험 요인이었으며, 수술 후 지속 사용자는 12개월째 더 심한 목과 머리 통증을 보고했다.\n결론: DCM 수술 환자 9명 중 1명은 수술 후 2년째 마약류 진통제를 지속 사용하고 있었으며 수술 전 사용이 가장 강력한 예측 인자이므로, 수술 전 지속 사용자를 식별하여 약물 중단 및 주수술기 통증 관리를 지원해야 한다."
+  },
+  {
+   "id": "pmid:43118361",
+   "title": "Short-course neoadjuvant denosumab followed by sagittal vertebral resection for spinal aneurysmal bone cysts: Outcomes of a standardized treatment strategy in 18 patients.",
+   "journal": "J Orthop Surg (Hong Kong)",
+   "year": "2026",
+   "authors": "Xie D, Yan H, Qin X et al.",
+   "abstract": [
+    [
+     "",
+     "PurposeTo evaluate the clinical, radiological, histopathological, and surgical outcomes of short-course neoadjuvant denosumab followed by sagittal en bloc vertebral resection for primary spinal aneurysmal bone cysts (ABCs).MethodsThis single-center retrospective case series included 18 patients with USP6 rearrangement-positive primary spinal ABCs. Patients received denosumab (120 mg subcutaneously on days 1, 8, and 15) before sagittal en bloc vertebral resection. Clinical and radiological changes were assessed before surgery, and surgical outcomes, complications, and recurrence were evaluated during follow-up.ResultsFollowing denosumab treatment, mean visual analogue scale (VAS) pain scores decreased from 4.7 ± 2.2 to 1.5 ± 0.8 (P < 0.001), and 13 patients improved by at least one American Spinal Injury Association (ASIA) grade before surgery. Mean CT attenuation increased from 47.7 ± 8.2 to 112.7 ± 31.5 HU (P < 0.001), without a significant reduction in maximum tumor diameter. The Ki-67 labeling index was lower in surgical specimens than in pretreatment biopsies (5.0 ± 0.6% vs. 22.6 ± 2.4%). All 18 patients underwent sagittal en bloc resection with gross-total resection achieved in every case. Mean operative time was 184 ± 32 minutes, and mean blood loss was 720 ± 105 mL. Transient hypocalcemia occurred in five patients (27.8%), and one patient developed a postoperative cerebrospinal fluid leak. During a mean follow-up of 28 months (range, 12-43 months), no local recurrence was observed; all patients achieved spinal fusion and ASIA grade E.ConclusionThis study showed favorable clinical and surgical outcomes following short-course neoadjuvant denosumab and sagittal en bloc vertebral resection. Comparative studies with longer follow-up are needed to establish the contribution of denosumab and long-term local control."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118361/",
+   "doi": "10.1177/10225536261513399",
+   "slot": "OS",
+   "ko": "배경: 1차성 척추 동맥골동맥류성 골낭종(spinal ABC) 환자를 대상으로 단기 수술 전 보조요법인 데노수맙(denosumab) 투여 후 시상면 척추 일괴 절제술(sagittal en bloc vertebral resection)을 시행한 치료 전략의 임상·방사선학적·조직병리학적·수술적 결과를 평가하고자 했다.\n방법: USP6 유전자 재배열이 확인된 1차성 척추 동맥골동맥류성 골낭종 환자 18명을 대상으로 한 단일 기관 후향적 증례 시리즈 연구이며, 수술 전 데노수맙 투여 후 시상면 척추 일괴 절제술을 시행하여 임상적 변화, 수술 결과, 합병증, 재발 여부를 평가했다.\n결과: 데노수맙 치료 후 평균 시각유사척도(VAS) 통증 점수는 4.7점에서 1.5점으로 유의하게 감소했고(P < 0.001), 18명 모두 육안적 전절제(gross-total resection)를 달성했으며 평균 28개월의 추시 기간 동안 국소 재발은 관찰되지 않았다.\n결론: 단기 수술 전 보조요법으로서의 데노수맙 투여와 시상면 척추 일괴 절제술의 병행은 유리한 임상 및 수술적 결과를 보였으나, 데노수맙의 기여도와 장기적인 국소 조절 효과를 확립하기 위해서는 장기 추시를 포함한 비교 연구가 필요하다."
+  },
+  {
+   "id": "pmid:43149825",
+   "title": "Multi-backbone ensemble with dual-view fusion discriminates fresh from old vertebral compression fractures on radiographs.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Li D, Liu F, Hua X et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "To develop and validate a multi-backbone deep learning ensemble for discriminating fresh from old vertebral compression fractures (VCF) on plain radiographs."
+    ],
+    [
+     "METHODS",
+     "This retrospective study enrolled patients with thoracolumbar VCF from three campuses of a tertiary hospital (2017-2026). Bone marrow edema on MRI served as the reference standard. Paired anteroposterior (AP) and lateral (LAT) radiographs were split 70/15/15% by patient identifier. Four backbone networks (EfficientNet-B4, DenseNet-121, ResNet-50, and Swin-Tiny) were independently trained per view; per-view ensemble outputs were fused (AP weight w = 0.4). All 730 test-set vertebrae were reviewed by three readers; accuracy was compared using a patient-level bootstrap."
+    ],
+    [
+     "RESULTS",
+     "Overall, 3117 patients (mean age, 63.2 ± 5.7 years; 1340 men) with 4856 paired vertebrae were enrolled. The lateral ensemble achieved the highest area under the receiver operating characteristic curve (AUC = 0.807, 95% CI: 0.768-0.843). Decision-level fusion improved AUC to 0.825 (95% CI: 0.786-0.861; p = 0.012 versus LAT ensemble). Fusion model accuracy (0.760) was higher than that of an intern (0.611) and a junior spine surgeon (0.673) (both p < 0.001), and numerically higher than that of a senior spine surgeon (0.711; p = 0.047, borderline; Holm-adjusted). An external cohort from an independent centre (147 vertebrae) yielded AUC = 0.810."
+    ],
+    [
+     "CONCLUSION",
+     "Multi-backbone ensemble learning with LAT-AP decision-level fusion discriminated fresh from old VCFs on radiographs and achieved higher accuracy than less-experienced readers. The framework shows promise as a decision-support tool to help clinicians prioritise patients for MRI."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43149825/",
+   "doi": "10.1007/s00586-026-10558-3",
+   "slot": "SS",
+   "ko": "배경: 단순 방사선 사진(radiograph)에서 급성 척추 압박골절(fresh vertebral compression fracture)과 만성 척추 압박골절(old VCF)을 감별하기 위한 다중 백본 딥러닝 앙상블(multi-backbone deep learning ensemble) 모델을 개발하고 검증하고자 했다.\n방법: 3개 병원의 흉요추 척추 압박골절 환자 3,117명(총 4,856개 척추체)을 대상으로 한 후향적 연구로, 자기공명영상(MRI)의 골수 부종(bone marrow edema)을 기준 표준(reference standard)으로 삼아 정면(AP) 및 측면(LAT) 방사선 사진을 분석했다.\n결과: 결정 수준 융합(decision-level fusion) 모델은 수신자 작업 특성 곡선 아래 면적(AUC) 0.825를 기록하여 측면 단독 앙상블(0.807)보다 유의하게 향상되었고, 인턴(0.611) 및 주니어 척추 외과 의사(0.673)보다 유의하게 높은 정확도(0.760)를 보였다.\n결론: 측면-정면 융합을 적용한 다중 백본 앙상블 모델은 방사선 사진에서 급성과 만성 척추 압박골절을 효과적으로 감별하며, 임상의가 MRI 우선순위를 정하는 데 도움을 주는 의사결정 지원 도구로서 가능성을 보여주었다."
+  },
+  {
+   "id": "pmid:42984660",
+   "title": "A hepatic abscess complicated with spinal infection and a psoas abscess: a case report and literature review.",
+   "journal": "Front Med (Lausanne)",
+   "year": "2026",
+   "authors": "Yu X, Xing H, Chang Z",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Dissemination of bacteria from a Klebsiella pneumoniae liver abscess through the bloodstream can occur, with the rare clinical occurrence of concurrent multilevel spinal epidural infection and a psoas abscess, which pose a high risk of disability. This report describes a case of complicated spinal infection secondary to a liver abscess."
+    ],
+    [
+     "CASE PRESENTATION",
+     "A 65-year-old male patient with type 2 diabetes and a history of K. pneumoniae liver abscess subsequently developed multilevel epidural infection, discitis, osteomyelitis, and psoas abscess, with the pathogen being a subspecies of K. pneumoniae. The patient underwent multiple staged surgical debridements and received combined repeated vacuum sealing drainage (negative-pressure wound therapy). In the neurological function assessments, the patient was admitted as American Spinal Injury Association (ASIA) C, the lowest grade, and discharged as ASIA E. At the latest follow-up, the patient had good infection control, could walk short distances with a thoracolumbosacral orthosis, and had no recurrence of infection."
+    ],
+    [
+     "CONCLUSION",
+     "In diabetic patients with a K. pneumoniae liver abscess, clinicians should be vigilant for hematogenous spinal infections. For critically ill patients with extensive multilevel spinal infections, staged debridement combined with negative-pressure wound therapy is a feasible treatment strategy."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42984660/",
+   "doi": "10.3389/fmed.2026.1928987",
+   "slot": "R",
+   "ko": "배경: 폐렴클레브시엘라(Klebsiella pneumoniae) 간농양에서 세균이 혈행성으로 전파되어 척추 경막외 감염과 요근농양(psoas abscess)을 동반하는 경우는 드물어 이에 대한 증례를 보고하고자 했다.\n방법: 당뇨병을 앓고 있는 65세 남성 환자를 대상으로 하였으며, 다중 병기 수술적 변연절제술(staged surgical debridements)과 음압치료(negative-pressure wound therapy)를 시행하고 신경학적 기능을 평가했다.\n결과: 입원 당시 미국척수손상협회(ASIA) 등급 C였던 환자는 퇴원 시 ASIA E로 회복되었고, 최종 추시 관찰에서 감염 조절이 잘 유지되며 재발 없이 흉요골수장기(thoracolumbosacral orthosis)를 착용하고 단거리를 보행할 수 있었다.\n결론: 당뇨병 환자의 간농양 치료 시 혈행성 척추 감염 가능성을 경계해야 하며, 광범위한 다발성 척추 감염 환자에게 단계별 변연절제술과 음압치료의 병행은 실현 가능한 치료 전략이다."
+  },
+  {
+   "id": "pmid:43050636",
+   "title": "Pearls & Oy-sters: Episodic Downbeat Nystagmus and Diplopia as the First Clues to Spinocerebellar Ataxia Type 6.",
+   "journal": "Neurology",
+   "year": "2026",
+   "authors": "Leles Vieira de Souza B, Mahler JV, White EI et al.",
+   "abstract": [
+    [
+     "",
+     "Spinocerebellar ataxia 6 (SCA6) is an autosomal dominant disorder with onset typically between ages 43 and 52 years, accompanied by gait ataxia. This is the case of a woman in her 60s who presented with episodic diplopia and vertigo that progressed to downbeat nystagmus and imbalance. Although ultimately diagnosed with SCA6, she had a prolonged diagnostic course involving multiple subspecialty evaluations and slowly progressive symptoms. This case highlights the role of the cerebellum in episodic dizziness and double vision, as well as the importance of considering genetic causes in adults with unexplained oculomotor dysfunction."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43050636/",
+   "doi": "10.1212/WNL.0000000000218830",
+   "slot": "R",
+   "ko": "배경: 척수소뇌실조증 6형(Spinocerebellar ataxia type 6, SCA6)의 초기 증상으로 발현된 발작성 하방성 안구진탕(episodic downbeat nystagmus)과 복시(diplopia)의 임상적 특징을 조명하고자 했다.\n방법: 초록에 기재 없음\n결과: 60대 여성 환자가 발작성 복시와 현晕으로 내원하여 점진적인 하방성 안구진탕 및 균형 장애로 진행되었고, 다수의 하위 전문 과목 평가를 거쳐 SCA6로 진단되었다.\n결론: 소뇌는 발작성 어지러움과 복시에 관여하며, 원인 불명의 안구운동 장애가 있는 성인 환자에서 유전적 원인을 고려하는 것이 중요하다."
+  }
+ ]
+}
