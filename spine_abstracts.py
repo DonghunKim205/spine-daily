@@ -229,7 +229,7 @@ PN_TITLE_TERMS = [
     "ulnar nerve", "median nerve", "radial nerve", "peroneal nerve", "common fibular nerve", "sciatic nerve",
     "schwannoma*", "neurofibroma*", "nerve sheath tumo*", "neuroma*",
 ]
-NOT_SPINE_TITLE = ["vestibular schwannoma", "acoustic neuroma", "spinal anesthesia", "spinal anaesthesia", "spinal muscular atrophy",
+NOT_SPINE_TITLE = ["spinocerebellar", "Friedreich", "vestibular schwannoma", "acoustic neuroma", "spinal anesthesia", "spinal anaesthesia", "spinal muscular atrophy",
                    "lumbar puncture", "lumbar plexus", "lumbar drain", "cervical cancer",
                    "uterine cervical"]
 EXCLUDE_TYPES = ["Comment", "Editorial", "Letter", "Published Erratum",
@@ -358,6 +358,10 @@ NERVE_SURG_KEEP = ('(surgery[ti] OR surgical[ti] OR release[ti] OR decompression
                    ' OR entrapment[tiab] OR "carpal tunnel"[tiab] OR "cubital tunnel"[tiab] OR "nerve injury"[ti] OR spine[ti] OR spinal[ti]'
                    ' OR "tarsal tunnel"[tiab] OR "cauda equina"[tiab] OR myelopathy[tiab] OR "spinal stenosis"[tiab] OR fusion[tiab])')
 EXCLUDE_RULES_B.append(f"({NEUROPATHY_MED} NOT {NERVE_SURG_KEEP})")
+# 척추 옆 신경차단(척추세움근 평면 차단·척추옆 차단)은 척추 수술 진통일 때만 받음
+PLANE_BLOCK = '("erector spinae"[ti] OR "paravertebral block*"[ti] OR "plane block*"[ti])'
+EXCLUDE_RULES_B.append(f"({PLANE_BLOCK} NOT (spine[ti] OR spinal[ti] OR lumbar[ti] OR thoracolumbar[ti] OR scoliosis[ti]"
+                       " OR fusion[ti] OR laminectomy[ti] OR discectomy[ti] OR spondyl*[ti] OR vertebra*[ti] OR \"back pain\"[ti]))")
 # 감염 저널: 척추 감염(척추염·추간판염·경막외 농양·척추 수술 감염, 척추 관련 수막염·요추 배액관 감염 등)만 받음
 INFECTION_ONLY_JOURNALS = ["Front Cell Infect Microbiol"]
 INFECTION_TERMS = ('(infection*[tiab] OR infectious[tiab] OR infected[tiab] OR spondylitis[tiab] OR spondylodiscitis[tiab]'
@@ -378,7 +382,7 @@ def build_queries(chunk=25):
     def ti(t):
         return f'"{t}"[ti]' if (" " in t or "*" not in t) else f'{t}[ti]'
     notpart = (" NOT (" + " OR ".join(f'"{t}"[ti]' for t in NOT_SPINE_TITLE)
-               + ' OR "Anesthesia, Spinal"[majr] OR "Neuroma, Acoustic"[majr] OR "Cranial Nerve Neoplasms"[majr]'
+               + ' OR "Anesthesia, Spinal"[majr] OR "Neuroma, Acoustic"[majr] OR "Cranial Nerve Neoplasms"[majr] OR "Spinocerebellar Degenerations"[majr]'
                ' OR "vestibular schwannoma*"[ti] OR "acoustic neuroma*"[ti])')
     # 척추 / 말초신경을 따로 검색해 합침 (한 검색어에 다 넣으면 PubMed 길이 제한을 넘음)
     spine = ("(" + " OR ".join(f'"{m}"[majr]' for m in SPINE_MESH) + " OR "
