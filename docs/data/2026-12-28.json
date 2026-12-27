@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-28",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:43084342",
+   "title": "The Relationship Between Long-Term Postoperative Activity Patterns and Radiographic Adjacent Segment Degeneration Following Short-Segment Lumbar Fusion.",
+   "journal": "Spine (Phila Pa 1976)",
+   "year": "2026",
+   "authors": "Yao R, Wang D, Cui P et al.",
+   "abstract": [
+    [
+     "STUDY DESIGN",
+     "Retrospective Cohort Study."
+    ],
+    [
+     "OBJECTIVES",
+     "This study aimed to investigate the association between activity behaviors assessed at final follow-up and radiographic adjacent segment degeneration(ASDeg) following short-segment lumbar fusion."
+    ],
+    [
+     "SUMMARY OF BACKGROUND DATA",
+     "ASDeg is a common long-term complication after lumbar fusion. However, the relationship between daily activity behaviors and ASDeg remains unclear."
+    ],
+    [
+     "METHODS",
+     "This single-center retrospective study included 437 patients undergoing one- or two-level transforaminal lumbar interbody fusion with at least 2 years of follow-up. Cranial radiographic ASDeg was assessed at final follow-up. Activity behaviors were evaluated using the Chinese version of the Community Healthy Activities Model Program for Seniors questionnaire (CHAMPS-C), prospective 7-day activity logs, and smart-device monitoring. Multivariable logistic regression models were constructed to evaluate the associations between individual activity measures and ASDeg after adjustment for relevant covariates. Restricted cubic spline (RCS) analyses and sensitivity analyses were performed to assess potential nonlinear associations and the consistency of the findings."
+    ],
+    [
+     "RESULTS",
+     "ASDeg was present in 144 patients (32.9%) at a mean follow-up of 33.4 months. Immediate postoperative pain and functional scores did not differ significantly between groups, whereas patients with ASDeg had longer sedentary time, shorter walking time, and fewer steps at final follow-up. Each additional sedentary hour/day was associated with higher ASDeg odds (adjusted OR, 1.26; 95% CI, 1.08-1.47; P=0.004); each additional 10 walking minutes/day was associated with lower odds (adjusted OR, 0.84; 95% CI, 0.73-0.97; P=0.018). Sedentary-time RCS nonlinearity (P=0.042) was not reproduced in sensitivity analyses. Sedentary associations were more consistent than walking associations."
+    ],
+    [
+     "CONCLUSION",
+     "Sedentary time at final follow-up was associated with ASDeg and may complement postoperative assessment. Temporal direction and benefits of behavioral modification require prospective evaluation."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43084342/",
+   "doi": "10.1097/BRS.0000000000005939",
+   "slot": "SS",
+   "ko": "배경: 요추 유합술(lumbar fusion) 후 흔히 발생하는 장기 합병증인 인접분절 퇴행(ASDeg)과 환자의 일상 활동 패턴 간의 관련성을 조사하고자 했다.\n방법: 1~2개 마디의 추간공적 요추체간 유합술(TLIF)을 받고 최소 2년 이상 추시된 환자 437명을 대상으로 한 단일기관 후향적 코호트 연구이다.\n결과: 평균 33.4개월 추시 시 144명(32.9%)에서 인접분절 퇴행(ASDeg)이 발생했으며, 좌식 시간이 길수록 발생 위험이 증가하고(조정 오즈비 1.26), 보행 시간이 길수록 위험이 감소했다(조정 오즈비 0.84).\n결론: 최종 추시 시의 좌식 시간은 인접분절 퇴행(ASDeg)과 연관성이 있어 수술 후 평가에 보완적으로 활용될 수 있으며, 행동 수정의 효과는 전향적 평가가 필요하다."
+  },
+  {
+   "id": "pmid:43152000",
+   "title": "Osteoporosis care gap in cervical spine fragility fractures: a prospective cohort study.",
+   "journal": "Brain Spine",
+   "year": "2026",
+   "authors": "Voelker A, Wiersbicki DW, Neumann J et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Cervical spine fragility fractures are an underrecognized manifestation of osteoporosis, yet systematic data on pre-fracture osteoporosis management in this population are lacking."
+    ],
+    [
+     "RESEARCH QUESTION",
+     "To characterize the pre-fracture osteoporosis risk profile, pharmacological treatment status, and care gap in elderly patients with cervical spine fragility fractures."
+    ],
+    [
+     "MATERIAL AND METHODS",
+     "Consecutive patients aged ≥65 years with cervical spine fragility fractures admitted to a Level-1 spine center between June 2023 and December 2024 were prospectively included. Osteoporosis-related risk factors, comorbidity burden, and pharmacological treatment at admission were assessed according to the German DVO guideline 2023. The osteoporosis care gap was defined as absence of specific osteoporosis medication despite established risk factors."
+    ],
+    [
+     "RESULTS",
+     "Fifty-nine patients met inclusion criteria. Median age was 83.7 years and median Charlson Comorbidity Index was 8.0. Upper cervical fractures predominated (71.2%). At admission, only 4 patients (6.8%) received specific osteoporosis medication, whereas 55 patients (93.2%) fulfilled criteria for a care gap. Calcium and/or vitamin D supplementation increased with comorbidity burden (p = 0.001), while specific osteoporosis medication rates remained consistently low across all comorbidity strata. The number of concurrent risk medication classes increased significantly with comorbidity burden (p = 0.002)."
+    ],
+    [
+     "DISCUSSION AND CONCLUSION",
+     "Elderly patients with cervical spine fragility fractures demonstrated a substantial pre-fracture osteoporosis care gap despite widespread risk factors and high comorbidity burden. These findings suggest that cervical spine fragility fractures may identify a population in whom structured osteoporosis assessment and guideline-based treatment should be considered."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43152000/",
+   "doi": "10.1016/j.bas.2026.107744",
+   "slot": "NE",
+   "ko": "배경: 경추부 취약성 골절(cervical spine fragility fractures) 환자에서 골다공증 관리 공백(care gap)에 대한 체계적인 데이터가 부족하여 이를 규명하고자 했다.\n방법: 2023년 6월부터 2024년 12월까지 레벨 1 척추 센터에 입원한 65세 이상의 연속된 경추부 취약성 골절 환자 59명을 대상으로 전향적 코호트 연구를 시행하여 골다공증 위험 요인과 약물 치료 현황을 분석했다.\n결과: 환자의 93.2%에 달하는 55명이 골다공증 치료를 받지 않아 심각한 관리 공백(care gap)을 보였으며, 골다공증 약물(specific osteoporosis medication)을 처방받은 환자는 단 4명(6.8%)에 불과했다.\n결론: 고령의 경추부 취약성 골절 환자는 높은 위험 요인과 동반 질환에도 불구하고 골다공증 관리 공백이 크므로, 체계적인 골다공증 평가와 지침 기반의 치료가 적극적으로 고려되어야 한다."
+  },
+  {
+   "id": "pmid:42644261",
+   "title": "Mini-Open Versus Open Transforaminal Lumbar Interbody Fusion in Patients Aged ≥ 75 Years: Perioperative Surgical Burden and Clinical Outcomes.",
+   "journal": "Orthop Surg",
+   "year": "2026",
+   "authors": "Huang Z, Shen K, Jiang F et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "Patients aged ≥ 75 years are at increased risk of perioperative stress and delayed early recovery after lumbar fusion, making the choice of surgical approach clinically relevant. However, direct comparative data on mini-open transforaminal lumbar interbody fusion (MO-TLIF) and conventional open TLIF in this population remain limited. This study compared perioperative surgical burden, postoperative pain and functional recovery trajectories, and 12-month radiographic fusion and satisfaction between MO-TLIF and conventional open TLIF in patients aged ≥ 75 years."
+    ],
+    [
+     "METHODS",
+     "This prospective cohort study included 172 patients aged ≥ 75 years with degenerative lumbar disease who underwent MO-TLIF (n = 84) or open TLIF (n = 88). Eligible patients considered suitable for both procedures were alternately assigned to the MO-TLIF or open TLIF group according to the order of enrollment. Perioperative variables included operative time, blood loss, time to first ambulation, length of stay, and complications. Laboratory markers on postoperative day (POD) 3 were assessed to reflect muscle injury and inflammatory response. Patient-reported outcomes were assessed preoperatively and at POD 5, 1 month, 3 months, and 6 months using VAS (leg and back pain), Japanese Orthopaedic Association (JOA) score, and Oswestry Disability Index (ODI). Radiographic fusion at 12 months was graded using the Bridwell classification, and satisfaction at 12 months was evaluated with the modified MacNab criteria."
+    ],
+    [
+     "RESULTS",
+     "Baseline characteristics were comparable between groups. Compared with open TLIF, MO-TLIF was associated with shorter operative time (106.49 ± 21.69 vs. 129.40 ± 26.13 min; p < 0.001), less blood loss (104.00 ± 21.97 vs. 149.97 ± 37.12 mL; p < 0.001), earlier ambulation (2.18 ± 0.39 vs. 2.82 ± 0.56 days; p < 0.001), and shorter length of stay (9.27 ± 1.88 vs. 11.40 ± 2.31 days; p < 0.001). On POD 3, CK was lower after MO-TLIF (274.83 ± 119.09 vs. 363.50 ± 104.72 U/L; p < 0.001), while CRP and white blood cell count were similar (p > 0.05). PROMs improved over time in both groups; MO-TLIF showed faster early recovery, with significantly better pain and functional scores at POD 5 or 1 month (all p < 0.05), whereas between-group differences were not significant at 3 and 6 months (p > 0.05). At 12 months, Bridwell fusion grades and modified MacNab satisfaction were comparable between groups (p > 0.05)."
+    ],
+    [
+     "CONCLUSIONS",
+     "In patients aged ≥ 75 years, both MO-TLIF and open TLIF provided sustained pain relief and functional improvement. MO-TLIF reduced perioperative burden and was associated with faster early recovery while achieving similar 12-month radiographic fusion and patient satisfaction compared with open TLIF."
+    ],
+    [
+     "TRAIL REGISTRATION",
+     "Chinese Clinical Trial Registry: ChiCTR2500103261."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42644261/",
+   "doi": "10.1111/os.70398",
+   "slot": "OS",
+   "ko": "배경: 75세 이상 고령 환자에서 요추 유합술 시 최소침습 미니오픈 경공간적 요추체간유합술(MO-TLIF)과 전통적 개방형 TLIF의 수술법 선택에 따른 임상적 유용성을 비교하고자 했다.\n방법: 퇴행성 요추 질환이 있는 75세 이상 환자 172명을 대상으로 MO-TLIF(84명)와 개방형 TLIF(88명)를 교대 배정하여 비교한 전향적 코호트 연구이다.\n결과: MO-TLIF는 개방형에 비해 수술 시간(106.49 대 129.40분, p<0.001)과 출혈량(104.00 대 149.97 mL, p<0.001)이 적고, 조기 보행(2.18 대 2.82일, p<0.001) 및 재원 기간이 짧았으며 초기 회복이 빨랐으나, 12개월 시점의 유합률과 만족도는 두 군 간 차이가 없었다.\n결론: 75세 이상 환자에서 MO-TLIF는 개방형 TLIF와 유사한 장기 유합 및 만족도를 유지하면서도, 수술적 부담을 줄이고 빠른 초기 회복을 제공했다."
+  },
+  {
+   "id": "pmid:42664888",
+   "title": "Neuroplasticity in the spinal cord associated with transcranial direct current stimulation in health and disease: a perspective.",
+   "journal": "Clin Neurophysiol",
+   "year": "2026",
+   "authors": "Grosprêtre S, Gruber M, Amiri E",
+   "abstract": [
+    [
+     "",
+     "Transcranial direct current stimulation (tDCS) is a non-invasive neuromodulation technique widely used to modulate cortical excitability, yet its influence on spinal mechanisms remains less understood. This review synthesizes current evidence on the effects of tDCS on human spinal circuitry in both health and disease. Immediate and transient modulations of the H-reflex, a scientific analog of the stretch reflex, have been observed, suggesting short-lived alterations in spinal excitability. However, an important body of the literature also did not find any modulation of this marker. Complementary approaches, based on H-reflex conditioning paradigms, investigated in more detail specific spinal circuits that might be especially sensitive to tDCS. Such studies indicated that anodal tDCS targeted specific spinal circuits, including reciprocal inhibition, recurrent inhibition, and propriospinal pathways, with polarity- and pathway-specific effects, but not presynaptic inhibition. The effectiveness of tDCS depends on multiple factors, including polarity, montage, stimulation site, task specificity, and individual responsiveness. While variability across studies remains a major challenge, converging evidence supports the capacity of tDCS to engage spinal networks. The literature highlights that tDCS does not result in a general arousal of all spinal circuits but rather target specific structures. Future work should refine protocols, integrate multimodal strategies, and personalize interventions to fully harness spinal neuromodulation for rehabilitation and performance enhancement."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42664888/",
+   "doi": "10.1016/j.clinph.2026.2112386",
+   "slot": "R",
+   "ko": "배경: 경두개 직류 전류 자극(tDCS)이 척수 기전에 미치는 영향은 덜 알려져 있어, 건강한 상태와 질병 상태에서 tDCS가 인간 척수 회로에 미치는 영향에 대한 현재의 증거를 종합하고자 했다.\n방법: 척수 신경 회로에 대한 tDCS의 효과를 다룬 기존 문헌들을 고찰하는 종설(review) 연구로 진행되었으며, H-반사(H-reflex) 및 관련 척수 회로 변화를 주요 측정 항목으로 분석했다.\n결과: H-반사 변조에 대한 즉각적이고 일시적인 변화가 관찰되었으나 일부 문헌에서는 변조를 찾지 못했고, 양극성 tDCS는 상호 억제(reciprocal inhibition)와 같은 특정 척수 회로를 극성 및 경로 특이적 방식으로 조절했다.\n결론: tDCS는 모든 척수 회로를 무차별적으로 활성화하는 것이 아니라 특정 구조를 선택적으로 타겟팅하므로, 향후 재활과 기능 향상을 위해 프로토콜을 정교화하고 개인화된 개입을 적용해야 한다."
+  },
+  {
+   "id": "pmid:42984742",
+   "title": "Endoscopic Spine Surgery for Adjacent Segment Disease After Lumbar Fusion: Indications, Outcomes, and a Proposed Treatment Algorithm.",
+   "journal": "Orthop Res Rev",
+   "year": "2026",
+   "authors": "Jamaleddine Y, Dib EY, Ali M et al.",
+   "abstract": [
+    [
+     "",
+     "Spinal fusion alters segmental biomechanics and redistributes mechanical load to the levels above and below the arthrodesis, which may accelerate degeneration at those levels. When such degeneration becomes symptomatic, producing new-onset back pain, radiculopathy, or neurological deficit, the condition is termed adjacent segment disease (ASD). ASD is a recognized cause of late postoperative morbidity and revision surgery after lumbar fusion, with cumulative estimates of approximately 16.5% at 5 years and 22-36% at 10 years. Conventional management has centered on neural decompression combined with extension of the existing fusion construct. Although effective, revision fusion carries greater operative complexity, increased blood loss, prolonged recovery, and higher complication rates than the index procedure, and lengthening the construct transfers stress to newly adjacent levels. Endoscopic spine surgery has emerged as a less invasive alternative that permits targeted neural decompression through small working corridors while preserving the paraspinal musculature and posterior stabilizing structures. This narrative review examines the evolving role of endoscopic techniques in ASD after lumbar fusion and compares them with conventional revision fusion in terms of indications, outcomes, and limitations. The transforaminal, interlaminar, and unilateral biportal endoscopic approaches are described, together with the technical challenges imposed by reduced disc height, epidural scarring, and distorted anatomy in previously operated segments. Reported series demonstrate significant improvements in pain and function, favorable perioperative profiles, and low complication rates, with clinical efficacy comparable to open revision surgery in controlled comparisons. A pragmatic treatment algorithm is proposed that stratifies patients by symptom pattern, imaging-defined pathology, and segmental stability. Endoscopic decompression appears most appropriate for stable segments with focal neural compression, after assessing segmental translation and angulation on flexion-extension radiographs; significant instability or deformity remains an indication for fusion-based revision. The available evidence is dominated by retrospective series, and randomized comparative trials are lacking."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42984742/",
+   "doi": "10.2147/ORR.S654805",
+   "slot": "OE",
+   "ko": "배경: 요추 유합술(lumbar fusion) 후 발생하는 인접분절병증(adjacent segment disease, ASD)에 대해, 기존의 재유합술을 대체할 최소침습적 대안으로서 내시경 척추 수술의 역할을 고찰하고자 했다.\n방법: 인접분절병증에 대한 내시경 수술 기법(경공간, 층간, 단측 양공경)과 기존 재유합술을 적응증, 결과, 한계점 측면에서 비교하는 서술적 문헌 고찰(narrative review)을 시행했다.\n결과: 내시경 수술은 통증과 기능의 유의미한 개선, 유리한 수술 주기 지표, 낮은 합병증 발생률을 보였으며 개복 재유합술과 유사한 임상적 효능을 나타냈다.\n결론: 불안정성이 없는 국소적 신경 압박에는 내시경 감압술이 적절하며, 유의미한 불안정성이나 변형이 있는 경우에는 여전히 재유합술의 적응증이 된다는 실용적 치료 알고리즘을 제안했다."
+  },
+  {
+   "id": "pmid:43147319",
+   "title": "Spinal deformity following fetal myelomeningocele repair: a narrative review.",
+   "journal": "Childs Nerv Syst",
+   "year": "2026",
+   "authors": "de Meldau Benites V, Mussalem MGVB, Baptista VS et al.",
+   "abstract": [
+    [
+     "",
+     "This narrative review critically examines spinal deformities following fetal myelomeningocele (MMC) repair, distinguishing congenital abnormalities from potentially acquired neuromuscular deformities and assessing the strength of comparative evidence. Selected clinical trials, observational cohorts, meta-analyses and spinal-deformity management literature were reviewed; no new patients were enrolled. In the authors' previously published nonrandomized EOS cohort, 47 children underwent prenatal repair and 23 postnatal repair. Overall scoliosis occurred in 23/47 (48.9%) and 16/23 (69.6%), respectively (p = 0.128); acquired scoliosis was reported in 5/47 (10.6%) and 8/23 (34.8%; original p = 0.020). Mean age at EOS assessment was 7.63 versus 9.34 years. The comparison was unpaired and unadjusted; 70 of 389 eligible children participated. In the randomized MOMS trial, early scoliosis and kyphosis frequencies did not differ significantly between repair groups. Differences in fetal eligibility, baseline severity, participation and follow-up limit causal interpretation. Tethered cord, age, residual spinal growth, function and soft-tissue status are central considerations for surveillance and management. Current evidence does not establish that fetal repair prevents spinal deformity or reduces its long-term progression. Prospective multicenter comparisons with standardized spine imaging through skeletal maturity are needed."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43147319/",
+   "doi": "10.1007/s00381-026-07547-8",
+   "slot": "NS",
+   "ko": "배경: 태아 척수수막류(fetal myelomeningocele, MMC) 수술 후 발생하는 척추 변형(spinal deformity)에 대한 문헌을 비판적으로 검토하고 선천적 및 후천적 신경근육성 변형을 감별하고자 했다.\n방법: 임상시험, 관찰 코호트, 메타분석 문헌을 검토했으며, 저자들의 이전 비작위 조절 코호트(태아 수술 47명, 출생 후 수술 23명) 데이터 등을 포함하여 비교 분석했다.\n결과: 전체 척추측만증(scoliosis)은 태아 수술군 48.9%(23/47명), 출생 후 수술군 69.6%(16/23명)에서 발생했으나(p=0.128), 후천적 척추측만증은 각각 10.6%와 34.8%로 유의한 차이를 보였다(원래 p=0.020).\n결론: 현재의 근거만으로는 태아 수술이 척추 변형을 예방하거나 장기적 진행을 줄인다고 확립할 수 없으며, 골반 성숙기까지의 표준화된 척추 영상을 이용한 전향적 다기관 비교 연구가 필요하다."
+  },
+  {
+   "id": "pmid:42567914",
+   "title": "Routine MRI for opportunistic osteoporosis screening: diagnostic accuracy of vertebral bone quality and a novel femoral bone quality score compared with DXA.",
+   "journal": "Skeletal Radiol",
+   "year": "2026",
+   "authors": "Müller ME, Ferreira JPC, Macedo LMM et al.",
+   "abstract": [
+    [
+     "OBJECTIVES",
+     "To evaluate vertebral bone quality (VBQ) and femoral bone quality (FBQ) scores as potential imaging markers of bone mineral density (BMD) for opportunistic osteoporosis screening in at‑risk patients and to assess their correlation with DXA T-scores."
+    ],
+    [
+     "METHODS",
+     "This retrospective cross-sectional study included women ≥ 40 years and men ≥ 50 years who underwent DXA and lumbar spine, hip, or pelvic MRI within 60 days. All MRI examinations were performed at 1.5 T. VBQ and FBQ were obtained using manually placed circular ROIs. FBQ was derived from coronal T1-weighted images using two approaches: femoroacetabular joint fluid (FBQfa) and cerebrospinal fluid (FBQcsf). Interobserver reproducibility was assessed using intraclass correlation coefficient (ICC). Correlations with DXA T-scores and diagnostic performance for osteoporosis were analyzed using Pearson coefficients and ROC curves."
+    ],
+    [
+     "RESULTS",
+     "Among 248 patients, VBQ demonstrated excellent reproducibility (ICC = 0.922) and a weak-to-moderate negative correlation with DXA T-scores (r = -0.307; p < 0.001). VBQ values increased across DXA bone density categories, with an optimal cutoff of 3.61 for osteoporosis (AUC = 0.71). FBQcsf showed high reproducibility (ICC = 0.874) compared with FBQfa (ICC = 0.462) but no evidence of correlation with DXA (p = 0.151). FBQcsf distinguished normal BMD from osteopenia (p = 0.002) and, after adjustment for age and sex, also differentiated patients with osteopenia from those with osteoporosis (p = 0.011)."
+    ],
+    [
+     "CONCLUSION",
+     "VBQ can serve as an opportunistic exploratory screening marker of low BMD. FBQcsf may complement VBQ by identifying early marrow-related changes, although further validation is required."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42567914/",
+   "doi": "10.1007/s00256-026-05330-z",
+   "slot": "R",
+   "ko": "배경: 척추 MRI를 활용한 기회적 골다공증 선별 검사로서 척추 뼈 품질(VBQ)과 새로운 대퇴골 뼈 품질(FBQ) 점수의 진단 정확도를 평가하고 이들의 골밀도(BMD) DXA T-점수와의 상관관계를 알아보고자 했다.\n방법: 60일 이내에 DXA와 1.5 T MRI를 모두 시행한 40세 이상 여성 및 50세 이상 남성 248명을 대상으로 한 후향적 단면 연구로, 관찰자 간 재현성(ICC)과 Pearson 상관계수 및 ROC 곡선을 분석했다.\n결과: VBQ는 우수한 재현성(ICC=0.922)과 DXA T-점수와 약한-중등도의 음의 상관관계를 보였으며(r=-0.307), 골다공증 진단을 위한 최적의 컷오프는 3.61(AUC=0.71)이었다. 뇌척수액 기준 FBQ(FBQcsf)는 높은 재현성(ICC=0.874)을 보였으나 DXA와는 상관관계가 없었고(p=0.151), 정상과 골감소증, 그리고 연령·성별 보정 후 골감소증과 골다공증을 구별할 수 있었다(p=0.011).\n결론: VBQ는 저골밀도에 대한 기회적 탐색 선별 마커로 활용될 수 있으며, FBQcsf는 초기 골수 관련 변화를 식별하여 VBQ를 보완할 수 있으나 추가적인 검증이 필요하다."
+  },
+  {
+   "id": "pmid:42060049",
+   "title": "Identification of predictors for proximal junctional kyphosis and failure following all-posterior surgery for adolescent-onset kyphotic deformities.",
+   "journal": "Spine Deform",
+   "year": "2026",
+   "authors": "Kaya S, Yılar S",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To identify independent predictors of proximal junctional kyphosis (PJK) and proximal junctional failure (PJF) in patients with adolescent-onset kyphotic deformities."
+    ],
+    [
+     "METHODS",
+     "We retrospectively reviewed consecutive patients with kyphotic deformities presenting during adolescence who underwent all-posterior corrective surgery performed by a single experienced spine surgeon between 2015 and 2023. A total of 132 patients met the inclusion criteria. Demographic, radiographic, and surgical variables were collected. Patients were classified as PJK( +) or PJK(-). To address clinical relevance, a secondary analysis further stratified PJK( +) patients into asymptomatic radiographic PJK and a PJF-surrogate group. Group comparisons were performed using Mann-Whitney U and chi-square or Fisher's exact tests. Variables associated with PJK and the PJF-surrogate outcome were entered into multivariable logistic regression models."
+    ],
+    [
+     "RESULTS",
+     "The median age was 18 years (IQR, 16-22), with 68 females (51.5%) and 64 males (48.5%) and a median follow-up of 52 months (minimum 24 months). PJK developed in 36 of 132 patients (27.2%). Age, immediate postoperative proximal junctional angle (PJA), ΔPJA, and ΔSVA values were significantly higher in the PJK( +) group (all p < 0.05). In multivariable analysis, immediate postoperative PJA and sagittal vertical axis difference (ΔSVA) were independent predictors of PJK, with excellent model discrimination (AUC 0.95). In the secondary analysis, patients meeting PJF-surrogate criteria demonstrated significantly higher immediate postoperative PJA and greater ΔPJA from postoperative to final follow-up (all p < 0.05). Immediate postoperative PJA remained an independent predictor of PJF-surrogate status in multivariable analysis (OR 1.58; p = 0.012)."
+    ],
+    [
+     "CONCLUSIONS",
+     "Higher immediate postoperative PJA and ΔSVA were independently associated with the development of PJK. Early postoperative junctional alignment may serve as an indicator of patients at risk for clinically relevant junctional deterioration."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42060049/",
+   "doi": "10.1007/s43390-026-01390-2",
+   "slot": "SE",
+   "ko": "배경: 청소년기 발병 후만증(adolescent-onset kyphotic deformities) 환자에서 전후방 수술(all-posterior surgery) 후 발생하는 근위부 후만증(PJK)과 근위부 후만증 실패(PJF)의 독립적 예측 인자를 규명하고자 했다.\n방법: 2015년부터 2023년까지 단일 척추 외과의에게 전방 교정술을 받은 132명을 대상으로 후향적 분석을 시행하여 인구통계학적, 방사선학적, 수술적 변수를 수집하고 다변수 로지스틱 회귀분석을 수행했다.\n결과: 총 132명 중 36명(27.2%)에서 PJK가 발생했으며, 다변수 분석 결과 수술 직후의 근위부 후만각(PJA)과 시상 수직 축 변화량($\\Delta$SVA)이 PJK의 독립적 예측 인자였다(AUC 0.95).\n결론: 수술 직후의 높은 PJA와 $\\Delta$SVA는 PJK 발생과 유의미한 연관이 있으며, 조기 수술 후 시상면 정렬 상태가 임상적으로 중요한 후만 악화 위험 환자를 식별하는 지표로 활용될 수 있다."
+  },
+  {
+   "id": "pmid:41975593",
+   "title": "Multi-omics analysis of changes in the microbiota-gut-spinal cord axis in spinal cord injury.",
+   "journal": "Neural Regen Res",
+   "year": "2026",
+   "authors": "Jing Y, Bai F, Li Z et al.",
+   "abstract": [
+    [
+     "",
+     "A growing body of research demonstrates the critical involvement of gut microbiota in the initiation and progression of central nervous system disorders. Notably, gut dysbiosis has been shown to impair immune responses, metabolic pathways, and behavioral phenotypes, positioning it as a key focus in contemporary central nervous system disease research. In this study, we aimed to elucidate the pathological and physiological processes by which microbiota‒gut‒brain communication mediates neural repair, particularly in the context of secondary injury after spinal cord injury. We established a traumatic spinal cord injury model at thoracic level 10 in mice. Neurological restoration in spinal cord injury mice was evaluated using behavioral testing and histopathological analysis in a time-dependent manner. The gut microbiota and short-chain fatty acids were analyzed via 16S rDNA sequencing and gas chromatography‒mass spectrometry, respectively. Gene expression profiling of the colon was conducted through transcriptome sequencing. The expression levels of short-chain fatty acid-related receptors and transporters were detected via quantitative polymerase chain reaction. Serum cytokine profiles were analyzed via a cytometric bead array. 16S rDNA sequencing showed dynamic alterations in the gut microbiota at different stages after spinal cord injury, and indicated a lack of gut microbial recovery following injury. Moreover, targeted metabolomic analysis demonstrated that the levels of major short-chain fatty acids (acetic acid, propionic acid, and butyric acid) fluctuated across different phases after spinal cord injury, exhibiting a trend consistent with observed behavioral changes. Transcriptome sequencing showed that the gut exhibited different types of immune responses at different phases following injury and that the humoral immune response, innate immune response, and adaptive immune response dominated during the acute, subacute, and chronic phases, respectively. These responses were accompanied by alterations in short-chain fatty acid receptor and transporter profiles in the colon and cytokine profiles in the serum. Integrated spearman correlation analysis showed that changes in the gut microbiota and metabolite-short-chain fatty acid interactions were significantly correlated with behavioral outcomes, which suggests that gut dysbiosis might have crucial effects on neural repair through short-chain-fatty-acid-mediated secondary injury. The findings of this study provide a comprehensive map of microbiota‒gut‒spinal cord axis alterations after spinal cord injury, and suggest novel therapeutic strategies for mediating secondary injury, including alterations in the gut microbiota and metabolites."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41975593/",
+   "doi": "10.4103/NRR.NRR-D-25-00739",
+   "slot": "R",
+   "ko": "배경: 척추 손상(spinal cord injury) 후 이차 손상 과정에서 마이크로바이옴-장-뇌 축(microbiota-gut-brain axis) 소통이 신경 회복을 매개하는 병태생리적 기전을 규명하고자 했다.\n방법: 마우스의 흉추 10번 부위에 외상성 척추 손상 모델을 구축하고, 16S rDNA 시퀀싱, 가스 크로마토그래피-질량분석법, 전사체 시퀀싱 등을 통해 장내 미생물, 단쇄지방산, 대장 유전자 발현 및 혈청 사이토카인을 분석했다.\n결과: 척추 손상 후 장내 미생물의 회복 부족과 함께 주요 단쇄지방산(아세트산, 프로피온산, 부티르산) 수치가 변동했으며, 급성·아급성·만성 단계별로 각각 체액성·선천성·적응성 면역 반응이 우세하게 나타났다.\n결론: 장내 미생물 불균형(dysbiosis)과 단쇄지방산 매개 이차 손상은 신경 회복과 유의한 상관관계를 보이며, 이는 향후 장내 미생물 및 대사체 조절을 통한 새로운 치료 전략을 제시한다."
+  },
+  {
+   "id": "pmid:42159760",
+   "title": "Correlation of spirituality with short-term outcomes after lumbar spine surgery: a prospective observational study.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Barner AJM, Medack S, Louis R et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "Spirituality and religiosity have repeatedly been discussed as potential psychosocial resources that may influence recovery in chronic or life-threatening illnesses. Evidence in surgical settings, particularly within neurosurgery, is scarce and inconsistent. This study investigated whether daily spiritual experiences - as measured by the Daily Spiritual Experience Scale (DSES) - are associated with postoperative outcomes in patients undergoing lumbar spine surgery."
+    ],
+    [
+     "METHODS",
+     "In this prospective observational study, patients scheduled for lumbar decompression or fusion surgery completed the DSES preoperatively. Clinical and patient-reported outcomes (pain intensity, Oswestry Disability Index (ODI), Short Form 36 (SF-36), Beck Depression Inventory II (BDI-II), State-Trait Anxiety Inventory (STAI) were assessed before and three months after surgery. Correlation analyses explored associations between spirituality and postoperative functional and psychological recovery. In addition, an exploratory hierarchical regression analysis was performed for postoperative back pain."
+    ],
+    [
+     "RESULTS",
+     "The 115 patients, 56 (48.7%) male and 59 (51.3%) female, showed statistically significant improvements across all postoperative measures compared to baseline. An initial unadjusted analysis revealed a weak association (p = .048) between DSES scores and postoperative back pain. However, this finding did not remain statistically significant after correction for multiple testing and was not confirmed in the hierarchical regression model. No associations emerged between DSES scores and functional or psychological outcomes at three months."
+    ],
+    [
+     "CONCLUSION",
+     "Within this exploratory study, spirituality was not associated with and did not emerge as an independent predictor of patient-reported outcomes. The findings suggest that spirituality and religiosity in this context may reflect individual coping styles rather than determinants of short-term clinical recovery."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42159760/",
+   "doi": "10.1007/s00586-026-09991-1",
+   "slot": "SS",
+   "ko": "배경: 영성(spirituality)이 만성 질환 회복에 미치는 영향은 논의되어 왔으나, 척추 수술 환자의 예후와 관련된 근거는 부족하여 이를 규명하고자 했다.\n방법: 요추 감압술 또는 유합술을 받는 환자 115명을 대상으로 수술 전 일상적 영적 경험 척도(DSES)를 측정하고, 3개월 후 통증, 기능(ODI), 삶의 질(SF-36), 심리 상태(BDI-II, STAI)를 평가했다.\n결과: 수술 후 모든 지표에서 유의미한 개선이 확인되었으나, DSES 점수와 수술 후 요통 및 기능적·심리적 회복 간의 유의미한 상관관계는 발견되지 않았다.\n결론: 본 연구에서 영성은 수술 후 단기 임상 예후의 독립적인 예측 인자가 아니었으며, 이는 영성이 임상적 회복의 결정 요인보다는 개인의 대처 방식일 가능성을 시사한다."
+  }
+ ]
+}
