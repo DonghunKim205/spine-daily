@@ -1,0 +1,288 @@
+{
+ "date": "2026-12-29",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "doi:10.1186/s41984-026-00710-y",
+   "title": "Innovations in advanced cell therapies for intervertebral disc regeneration: a systematic review",
+   "journal": "Egyptian Journal of Neurosurgery",
+   "year": "2026",
+   "authors": "Otukoya EZ, Zohrabi K, Salimi N et al.",
+   "abstract": [
+    [
+     "Background",
+     "Advanced cell therapies offer a promising strategy for restoring intervertebral disc (IVD) structure and function by targeting the biological mechanisms underlying disc degeneration. Despite encouraging preclinical results, significant barriers continue to limit successful clinical translation."
+    ],
+    [
+     "Methods",
+     "A systematic review was conducted in accordance with PRISMA guidelines. PubMed/MEDLINE, Embase, Scopus, and CINAHL were searched from database inception through June 2026 for studies evaluating advanced cell therapies for IVD regeneration. Eligible studies included preclinical and clinical investigations assessing stem cell–based therapies, biomaterial-assisted approaches, tissue-engineered constructs, gene-modified cellular products, extracellular vesicles, immunomodulatory strategies, and adjunctive biophysical stimulation. Data were extracted and synthesized qualitatively."
+    ],
+    [
+     "Results",
+     "Eighty-one studies met the inclusion criteria. Mesenchymal stromal cells (MSCs) were the most extensively investigated therapeutic platform, demonstrating regenerative, anti-inflammatory, and immunomodulatory effects in experimental models. Biomaterial scaffolds and hydrogel-based delivery systems enhanced cell retention, viability, and extracellular matrix production, while emerging approaches incorporating gene editing, extracellular vesicles, and biophysical stimulation showed potential to further improve therapeutic efficacy. However, the hostile microenvironment of the degenerated disc, characterized by hypoxia, nutrient deprivation, acidic pH, mechanical stress, and chronic inflammation, remained a major obstacle to long-term cell survival and functional integration. Clinical studies reported favorable safety profiles but demonstrated variable efficacy and were generally limited by small sample sizes and short follow-up periods."
+    ],
+    [
+     "Conclusions",
+     "Advanced cell therapies represent a promising approach for biological IVD regeneration, particularly when combined with biomaterials and emerging regenerative technologies. However, substantial challenges related to cell persistence, treatment standardization, regulatory approval, and the limited availability of high-quality clinical evidence continue to impede widespread clinical adoption. Future translational efforts should focus on optimizing therapeutic durability, improving patient selection, and generating robust long-term clinical data."
+    ],
+    [
+     "Clinical trial number",
+     "Not applicable."
+    ]
+   ],
+   "url": "https://doi.org/10.1186/s41984-026-00710-y",
+   "doi": "10.1186/s41984-026-00710-y",
+   "src": "Egyptian Journal of Neurosurgery",
+   "slot": "NE",
+   "ko": "배경: 퇴행성 추간판(intervertebral disc) 재생을 위한 첨단 세포 치료의 현황과 임상적용의 장애물을 파악하고자 했다.\n방법: PRISMA 지침에 따라 4개 데이터베이스를 검색하여 줄기세포, 생체재료, 유전자 조작 등을 평가한 전임상 및 임상 연구 81편을 체계적 문헌고찰(systematic review)했다.\n결과: 중간엽기질세포(mesenchymal stromal cells, MSCs)와 생체재료 담체 등이 재생 및 항염증 효과를 보였으나, 척추 디스크의 가혹한 미세환경으로 인해 세포 생존과 통합에 한계가 있었고 임상 연구는 변동성 큰 효능과 소규모 표본 등의 제한이 있었다.\n결론: 첨단 세포 치료는 추간판 재생에 유망하나 세포 지속성, 치료 표준화, 고품질 임상 근거 부족 등의 한계 극복이 필요하다."
+  },
+  {
+   "id": "pmid:42953557",
+   "title": "Platelet-Rich Plasma for Facet Joint Pain: A Promising Therapeutic Role.",
+   "journal": "Orthop Rev (Pavia)",
+   "year": "2026",
+   "authors": "Hasoon J, Urits I, Robinson CL",
+   "abstract": [
+    [
+     "",
+     "Platelet-rich plasma (PRP) offers a potential long term, corticosteroid-free, therapy for selected patients with facet-mediated spinal pain. This narrative review examines lumbar and cervical clinical studies and provides an expert perspective. Several comparative studies report pain and functional improvement, with some suggesting sustained lumbar benefit beyond that of corticosteroids. Cervical studies also show encouraging outcomes. However, recent randomized trials have not consistently demonstrated superiority, and preparation variability complicates interpretation. PRP merits continued clinical investigation and individualized consideration, with transparent counseling, image-guided delivery, and standardized outcome assessment. Symptomatic improvement should not be equated with proven joint regeneration."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42953557/",
+   "doi": "10.52965/001c.172707",
+   "slot": "OE",
+   "ko": "배경: 후관절 매개 척추 통증(facet-mediated spinal pain) 환자들을 위한 스테로이드 없는 장기 치료법으로서 자가혈소판 풍부혈장(PRP)의 치료적 역할을 평가하고자 했다.\n방법: 요추 및 경추 관련 임상 연구들을 검토하고 전문가적 관점을 제공하는 서술적 문헌 고찰(narrative review)을 수행했다.\n결과: 여러 비교 연구에서 통증 및 기능적 개선이 보고되었으나, 최근 무작위 임상시험에서는 일관되게 우월성이 입증되지 않았고 제제 준비의 가변성이 존재한다.\n결론: PRP는 지속적인 임상 연구와 개별적 고려가 필요하며, 증상 개선이 관절 재생을 의미하는 것으로 간주해서는 안 된다."
+  },
+  {
+   "id": "pmid:42951076",
+   "title": "Spinal Involvement in Multiple Myeloma: A Genetically High-Risk but Biochemically Indolent Disease Phenotype.",
+   "journal": "World Neurosurg",
+   "year": "2026",
+   "authors": "Baş G, Aslan V, Bozoğlu H et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "The relationship between vertebral involvement, cytogenetic abnormalities, and biochemical findings at multiple myeloma (MM) diagnosis remains incompletely understood. To examine cytogenetic and biochemical findings in patients with and without spinal involvement at MM diagnosis."
+    ],
+    [
+     "METHODS",
+     "This retrospective single-center study included 92 adults newly diagnosed with MM between January 2010 and August 2025. Spinal involvement was defined as osteolytic vertebral lesions identified on magnetic resonance imaging, computed tomography, or positron emission tomography-computed tomography. Cytogenetic abnormalities were analyzed as present or absent. Categorical comparisons used Pearson chi-square and Fisher exact tests, with a crude odds ratio and 95% confidence interval. Biochemical analysis of variance comparisons were considered exploratory."
+    ],
+    [
+     "RESULTS",
+     "Spinal involvement was present in 43 patients and absent in 49. Cytogenetic abnormalities were identified in 20/43 patients with spinal involvement and 7/49 without spinal involvement (47% versus 14%; crude odds ratio 5.22, 95% confidence interval 1.92-14.18; Fisher exact P = 0.001). The spinal involvement group had lower mean lactate dehydrogenase and creatinine concentrations but higher mean immunoglobulin and free light chain concentrations. Several measurements showed substantial dispersion. Spinal instability, cord compression, and surgical outcomes were not analyzed separately."
+    ],
+    [
+     "CONCLUSION",
+     "Spinal involvement was associated with cytogenetic abnormalities in this cohort. The mixed biochemical findings do not establish an indolent disease phenotype. These observations warrant independent validation; their value for predicting spinal deterioration or surgical need remains uncertain."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42951076/",
+   "doi": "10.1016/j.wneu.2026.125452",
+   "slot": "NS",
+   "ko": "배경: 다발골수종(Multiple Myeloma) 진단 시 척추 침범과 세포유전학적 이상 및 생화학적 소견 간의 관계를 규명하고자 했다.\n방법: 2010년 1월부터 2025년 8월까지 신규 진단된 성인 환자 92명을 대상으로 한 후향적 단일기관 연구로, 영상검사상 척추 침범 유무에 따라 분류하고 통계 분석했다.\n결과: 척추 침범은 43명에게 있었고 세포유전학적 이상은 척추 침범 군에서 47%, 비침범 군에서 14%로 유의한 차이를 보였다(교차비 5.22, P = 0.001).\n결론: 척추 침범은 세포유전학적 이상과 연관성이 있으나, 생화학적 소견은 혼재되어 있어 임상적 의미 확인을 위한 추가 검증이 필요하다."
+  },
+  {
+   "id": "pmid:42966362",
+   "title": "Total hip arthroplasty improves global sagittal and coronal spinal imbalance and spinopelvic mobility : a prospective cohort study.",
+   "journal": "Bone Joint J",
+   "year": "2026",
+   "authors": "Leung TKC, Chan PK, Cheung A et al.",
+   "abstract": [
+    [
+     "AIMS",
+     "The impact of total hip arthroplasty (THA) on global spinal alignment is under-reported. This study prospectively evaluates the effect of THA on coronal and sagittal global spinal balance and spinopelvic kinematics using dynamic whole-body EOS radiographs."
+    ],
+    [
+     "METHODS",
+     "We prospectively studied 163 patients (62 male, 101 female; mean age 68.4 years (SD 9.1)) undergoing primary unilateral THA for end-stage osteoarthritis. Full-body EOS images were acquired preoperatively and at a six-month follow-up in standing, relaxed-seated, and deep-seated postures. The primary outcome was change in sagittal vertical axis (SVA). Secondary outcomes included changes in pelvic tilt (PT), sacral slope (SS), proximal femoral angle (PFA), and coronal parameters (C7-central sacral vertical line (C7-CSVL), limb length discrepancy (LLD), and pelvic obliquity (PO)). Preoperative SVA > 50 mm defined sagittal imbalance; C7-CSVL > 20 mm defined coronal imbalance. Statistical analysis employed paired non-parametric tests and multivariate regression."
+    ],
+    [
+     "RESULTS",
+     "In the 58 patients with preoperative sagittal imbalance (SVA > 50 mm), mean SVA improved significantly from 77.9 mm (SD 24.4) to 59.9 mm (SD 36.1; p < 0.001), with 27.6% (16 out of 58) moving to the sagittal balance group postoperatively. Preoperative SVA was the sole independent predictor of SVA correction (R² 0.25; p = 0.009). In the 41 coronally imbalanced patients, LLD was corrected from 11.4 mm (SD 20.9) to 1.0 mm (SD 14.2; p < 0.001), with 31.7% (17 out of 41) becoming balanced after THA. From standing to deep-seated, there was an increase in PFA change from 48.8° (SD 18.5°) to 54.6° (SD 20.3°; p < 0.001) and reduced anterior pelvic tilt (ΔPT) from 15.8° (SD 14.0°) to 10.3° (SD 14.5°; p < 0.001)."
+    ],
+    [
+     "CONCLUSION",
+     "THA improves global sagittal and coronal spinal imbalance, restoring spinopelvic mobility by increasing hip flexion and reducing compensatory pelvic tilt. These dynamic postoperative changes challenge the static assumptions underpinning current hip-spine classifications. Preoperative and postoperative analysis of global dynamic spinopelvic balance and mobility are crucial for managing hip-spine syndrome."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42966362/",
+   "doi": "10.1302/0301-620X.108B11.BJJ-2026-0297.R1",
+   "slot": "OS",
+   "ko": "배경: 고관절 전치환술(THA)이 전신 척추 시상면 및 관상면 정렬에 미치는 영향에 대한 연구는 부족하여, 이를 평가하고자 했다.\n방법: 말기 골관절염으로 일측성 고관절 전치환술을 받은 163명을 대상으로 동적 전신 EOS 방사선 촬영을 이용한 전향적 코호트 연구를 수행했다.\n결과: 술전 시상면 불균형 환자에서 SVA가 77.9 mm에서 59.9 mm로 유의하게 호전되었고(p < 0.001), 관상면 불균형 환자에서는 하지 부동(LLD)이 11.4 mm에서 1.0 mm로 교정되었다(p < 0.001).\n결론: 고관절 전치환술은 척추-골반 가동성을 회복시키며 척추 불균형을 개선하므로, 고관절-척추 증후군(hip-spine syndrome) 관리 시 전신 동적 평가가 필수적이다."
+  },
+  {
+   "id": "pmid:43098427",
+   "title": "Perceived stress and smoking mediate the association between occupational workload patterns and chronic low back pain: a nationally representative survey of Japanese workers.",
+   "journal": "Spine J",
+   "year": "2026",
+   "authors": "Kawabata S, Kurita N, Konno SI et al.",
+   "abstract": [
+    [
+     "BACKGROUND CONTEXT",
+     "Occupational physical workload is an important contributor to chronic low back pain (CLBP). High physical workloads may also co-occur with psychosocial stress and smoking, which may contribute to CLBP. However, associations of overall workload patterns with CLBP and potential mediation by stress and smoking remain unclear."
+    ],
+    [
+     "PURPOSE",
+     "To identify occupational workload patterns, examine associations with CLBP, and evaluate potential mediation by perceived stress and smoking."
+    ],
+    [
+     "STUDY DESIGN",
+     "A cross-sectional nationwide study."
+    ],
+    [
+     "SUBJECT SAMPLE",
+     "About 1353 Japanese workers (unweighted sample size)."
+    ],
+    [
+     "OUTCOME MEASURES",
+     "Occupational workload exposures, CLBP, perceived stress, and smoking."
+    ],
+    [
+     "METHODS",
+     "Latent class analysis was performed to identify occupational workload patterns. Associations with CLBP were evaluated using survey-weighted multivariable logistic regression. Mediation was quantified using the Karlson-Holm-Breen (KHB) method."
+    ],
+    [
+     "RESULTS",
+     "Three occupational workload patterns were identified: sedentary, standing/moderate, and heavy physical workload. Compared with the sedentary workload class, the heavy physical workload class was associated with CLBP (adjusted odds ratio [aOR], 1.69; 95% confidence interval [CI], 1.12-2.57). This association was attenuated after adjustment for perceived stress and smoking (aOR, 1.50; 95% CI, 0.97-2.30). The KHB analysis revealed that perceived stress and smoking jointly explained 28.5% of the total association (19.2% and 9.3%, respectively)."
+    ],
+    [
+     "CONCLUSIONS",
+     "Heavy physical workload was associated with CLBP, and this association was partially mediated by perceived stress and smoking. These findings support the development of comprehensive prevention strategies targeting occupational physical workload, perceived stress, and smoking."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43098427/",
+   "doi": "10.1016/j.spinee.2026.11.019",
+   "slot": "SS",
+   "ko": "배경: 직업적 신체 부하와 만성 요통(CLBP)의 연관성에서 지각된 스트레스(perceived stress)와 흡연의 매개 역할을 규명하고자 했다.\n방법: 일본 근로자 1,353명을 대상으로 한 횡단면 전국 조사이며, 잠재집단분석(latent class analysis)과 KHB 매개 분석을 사용했다.\n결과: 고강도 신체 부하군은 좌업군에 비해 만성 요통 위험이 높았고(aOR 1.69), 스트레스와 흡연이 이 연관성의 28.5%를 매개했다.\n결론: 고강도 직업적 신체 부하는 만성 요통을 유발하며, 이는 스트레스와 흡연을 함께 관리하는 포괄적 예방 전략이 필요함을 시사한다."
+  },
+  {
+   "id": "pmid:42961986",
+   "title": "Variation in urobiome composition over time in asymptomatic individuals with spinal cord injury and disease using intermittent catheterization.",
+   "journal": "PLoS One",
+   "year": "2026",
+   "authors": "Tractenberg RE, Groah SL, Newcomb E et al.",
+   "abstract": [
+    [
+     "",
+     "Urinary tract infection (UTI) remains the most common infectious complication among individuals with neurogenic lower urinary tract dysfunction (NLUTD) due to spinal cord injury or disease (SCI/D). Despite widespread reliance on microbiological and symptom-based criteria for UTI diagnosis, significant ambiguity persists-especially in distinguishing clinically meaningful change from normal variability in urinary analysis results. This uncertainty contributes to overdiagnosis, inappropriate antibiotic use, and antimicrobial resistance. The present study sought to operationalize \"normal variability\" of the urinary microbiome (urobiome) among adults with NLUTD due to SCI/D. Using repeated samples collected from asymptomatic individuals over time, we analyzed inter- and intra-individual microbial composition to determine stability and fluctuation under baseline conditions. We observed wide intra- and inter-individual variability, substantial overlap between asymptomatic and pre-symptomatic states, and a consistent predominance of genera conventionally labeled as \"uropathogens\" including Escherichia/Shigella, Klebsiella, Enterococcus, Staphylococcus, and Streptococcus, even in the absence of symptoms. Bray-Curtis dissimilarities between paired samples ranged from 0 to 1, confirming substantial within-person compositional change over time. These findings suggest that assumptions drawn from cross-sectional studies-linking particular taxa or diversity values to health or disease-are not supported within individuals over time, at least in people with NLUTD due to SCI/D. Empirically characterizing normal within-person variability is a prerequisite both for interpreting urobiome results in this high-risk population and for improving the accuracy and stewardship of UTI diagnosis and treatment."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42961986/",
+   "doi": "10.1371/journal.pone.0356391",
+   "slot": "R",
+   "ko": "배경: 척추손상 또는 질환(SCI/D) 환자의 요로감염(UTI) 진단 시 정상 변이와 임상적 변화의 구분이 모호하여 항생제 오남용이 발생하므로, 무증상 환자의 요로 미생물군(urobiome)의 정상 변이를 규명하고자 했다.\n방법: 간헐적 도뇨를 사용하는 무증상 SCI/D 성인 환자들을 대상으로 시간에 따른 반복 소변 검체를 수집하여, 개인 간 및 개인 내 미생물 구성의 안정성과 변동성을 분석했다.\n결과: 무증상 환자군에서도 대장균(Escherichia/Shigella) 등 전통적인 요로병원균이 우점했으며, 짝지은 검체 간 브레이-커티스 비 유사도(Bray-Curtis dissimilarity)가 0에서 1 사이를 보여 시간 지남에 따라 개인 내 미생물 구성이 크게 변동하는 것으로 나타났다.\n결론: 단면 연구를 통해 특정 균주나 다양성을 건강과 질병으로 연관 짓는 기존의 가정은 시간에 따른 개인 내 변화에서 뒷받침되지 않으며, 정확한 요로감염 진단을 위해서는 정상적인 개인 내 변이에 대한 이해가 필수적이다."
+  },
+  {
+   "id": "pmid:42105106",
+   "title": "Platelet-rich plasma therapy for low back pain: A comprehensive systematic review and meta-analysis.",
+   "journal": "J Back Musculoskelet Rehabil",
+   "year": "2026",
+   "authors": "Pei X, Liu C, Wang J et al.",
+   "abstract": [
+    [
+     "",
+     "BackgroundLow back pain (LBP) is a major global disability, yet the promise of regenerative medicine using platelet-rich plasma (PRP) remains debated.ObjectiveTo systematically evaluate the efficacy of PRP injections in reducing pain intensity and pain-related disability in patients with LBP.MethodsA systematic search of PubMed, Embase, and the Cochrane Library identified randomized controlled trials evaluating the effects of PRP on low back pain. The primary outcomes were changes in pain intensity, measured by the Visual Analog Scale (VAS) or Numeric Rating Scale (NRS), and pain-related disability, assessed using the Oswestry Disability Index (ODI) or the Roland-Morris Disability Questionnaire (RMDQ), at follow-ups of 1 week and 1, 2, 3, 4, and 6 months. A random-effects model was applied for the meta-analysis.ResultsThis meta-analysis of 15 RCTs (740 patients) showed that PRP injections significantly reduced pain (SMD: -1.32; 95% CI: -2.06 to -0.59; P = 0.001) and reduced pain-related disability (SMD: -1.04; 95% CI: -1.66 to -0.41; P < 0.001) compared to controls. Significant benefits were observed at 1, 2, 3, and 6 months. Subgroup analysis showed significant improvement in discogenic pain at 1 month, but later effects were inconsistent, whereas non-discogenic pain improved consistently across all time points.ConclusionsPRP injections reduced LBP and reduced pain-related disability for up to 6 months. For discogenic pain, a significant benefit was detected at 1 month, whereas longer-term effects could not be reliably demonstrated due to high heterogeneity, while non-discogenic pain improved consistently at 6 months. However, these findings should be interpreted cautiously due to substantial heterogeneity across studies."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42105106/",
+   "doi": "10.1177/10538127261448983",
+   "slot": "R",
+   "ko": "배경: 요통(Low back pain) 치료를 위한 혈소판 풍부 혈장(Platelet-rich plasma, PRP) 치료의 효과에 대한 논란이 있어 이를 체계적으로 평가하고자 했다.\n방법: 무작위 대조 시험(RCT) 15편의 총 740명의 환자를 대상으로, 무작위 효과 모델을 이용한 메타분석을 시행하여 통증 강도(VAS/NRS)와 장애 지수(ODI/RMDQ) 변화를 측정했다.\n결과: PRP 주사는 대조군에 비해 통증(SMD: -1.32, P=0.001)과 장애(SMD: -1.04, P<0.001)를 유의하게 감소시켰으며, 이러한 효과는 최대 6개월 동안 관찰되었다.\n결론: PRP 주사는 요통과 통증 관련 장애를 최대 6개월까지 감소시켰으나, 연구 간 높은 이질성으로 인해 결과 해석에 주의가 필요하다."
+  },
+  {
+   "id": "pmid:41178280",
+   "title": "Body Mass Index and Surgical Outcomes in Degenerative Cervical Myelopathy: Findings From a Prospective Multicenter Cohort of 935 Patients.",
+   "journal": "Spine (Phila Pa 1976)",
+   "year": "2026",
+   "authors": "Okubo T, Nagoshi N, Yamane J et al.",
+   "abstract": [
+    [
+     "STUDY DESIGN",
+     "Prospective multicenter cohort study."
+    ],
+    [
+     "OBJECTIVES",
+     "To clarify the relationship between body mass index (BMI) and surgical outcomes in degenerative cervical myelopathy (DCM)."
+    ],
+    [
+     "SUMMARY OF BACKGROUND DATA",
+     "Obesity is a growing global health concern and has been implicated in DCM. However, evidence on whether BMI affects postoperative neurological and patient-reported outcomes remains inconsistent, with limited prospective multicenter data."
+    ],
+    [
+     "METHODS",
+     "We prospectively analyzed 935 patients with DCM who underwent surgery at 10 high-volume spine centers in Japan. Patients were categorized as underweight (<18.5), normal weight (18.5-24.9), overweight (25.0-29.9), or obesity (≥30.0) per World Health Organization criteria. Demographics, comorbidities, radiographic parameters, operative variables, and outcomes-Japanese Orthopaedic Association (JOA) score, visual analog scale (VAS) pain scores, Short Form-36 physical (PCS) and mental (MCS) component scores, and Neuropathic Pain Symptom Inventory (NPSI)-were compared across BMI groups over a two-year follow-up."
+    ],
+    [
+     "RESULTS",
+     "Obese patients were younger (mean: 60.2 y, P <0.001) and had a higher prevalence of OPLL (47.7%, P <0.001). They required longer operative time (128.3 min) and greater blood loss (91.2 mL) (both P <0.001) but did not have higher perioperative complication rates. Obesity was associated with smaller C2 to 7 lordosis and reduced cervical range of motion preoperatively and at two years (both P <0.05). Underweight patients had the largest mean MCS improvement (+6.0), but differences among BMI groups were not statistically significant ( P =0.117). Across all groups, JOA score improvement, recovery rate, PCS change, pain reduction, and NPSI improvement were comparable."
+    ],
+    [
+     "CONCLUSIONS",
+     "Higher BMI in DCM was associated with greater operative demands, higher OPLL prevalence, and persistent postoperative alignment and motion deficits. However, neurological recovery and patient-reported outcomes were comparable across BMI categories. In patients with surgical indications based on symptoms and imaging findings, surgery can be performed appropriately regardless of BMI, with favorable outcomes achievable through thorough preoperative assessment and strategic surgical planning."
+    ],
+    [
+     "LEVEL OF EVIDENCE",
+     "Level II."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41178280/",
+   "doi": "10.1097/BRS.0000000000005554",
+   "slot": "SS",
+   "ko": "배경: 퇴행성 경추 척수증(DCM) 환자에서 체질량지수(BMI)가 수술 후 신경학적 및 환자 보고 결과에 미치는 영향은 명확하지 않아 이를 규명하고자 했다.\n방법: 일본의 10개 척추 센터에서 수술받은 935명의 DCM 환자를 전향적으로 분석하여 WHO 기준에 따른 4개 BMI 군으로 분류하고 2년간 비교했다.\n결과: 비만 환자는 수술 시간이 길고 출혈량이 많았으나(모두 P<0.001), 합병증 발생률에는 차이가 없었고 신경학적 회복 및 환자 보고 결과는 모든 BMI군 간에 유사했다.\n결론: 높은 BMI는 수술적 부담을 증가시키지만 신경학적 회복과 임상 결과는 유사하므로, 철저한 평가와 전략적 계획을 통해 BMI와 관계없이 수술을 적절히 시행할 수 있다."
+  },
+  {
+   "id": "pmid:42886249",
+   "title": "VERIDAH: solving enumeration anomaly-aware vertebra labeling across imaging sequences.",
+   "journal": "Eur Radiol",
+   "year": "2026",
+   "authors": "Möller H, Schön H, Graf R et al.",
+   "abstract": [
+    [
+     "OBJECTIVES",
+     "Although the identification of enumeration anomalies has potential clinical implications for chronic back pain and operation planning, the thoracolumbar junction is poorly assessed and rarely described in clinical reports. Additionally, even though multiple deep-learning-based vertebra labeling algorithms exist, there is a lack of methods to automatically label enumeration anomalies."
+    ],
+    [
+     "MATERIALS AND METHODS",
+     "We introduce \"Vertebra Identification with Anomaly Handling\" (VERIDAH), a novel vertebra labeling algorithm based on multiple classification heads combined with a weighted vertebra sequence prediction algorithm. We use the NAKO dataset for MRI and a CT cohort to retrospectively evaluate the labeling performance by computing how often the model is correct in predicting the vertebra labels, including enumeration anomalies. Statistical significance was assessed using the Wilcoxon signed-rank test."
+    ],
+    [
+     "RESULTS",
+     "On 1000 T2w sagittal (mean age 52 ± 11, 52% female) and 365 CT (mean age 74 ± 21, 44% female) images, we show that our approach surpasses existing models on T2w TSE sagittal (98.30% vs. 94.24% of subjects with all vertebrae correctly labeled, p < 0.01) and CT imaging (99.18% vs. 77.26% of subjects with all vertebrae correctly labeled, p < 0.01) and works in arbitrary field-of-view images. VERIDAH correctly labeled the presence of thoracic enumeration anomalies in 87.80% and 96.30% of T2w and CT images, respectively, and lumbar enumeration anomalies in 94.48% and 97.22% for T2w and CT, respectively."
+    ],
+    [
+     "CONCLUSION",
+     "VERIDAH offers enumeration anomaly robust vertebra labeling in CT and T2w sagittal imaging and is publicly released along with a spine segmentation model."
+    ],
+    [
+     "KEY POINTS",
+     "QuestionAutomatically identifying enumeration anomalies in the spine is important in determining the correct vertebra labels, especially in limited field-of-view imaging. FindingsA carefully designed classifier with multiple classification heads and a sequence predictor provides superior results on large benchmarks, both in CT and MRI. Clinical relevanceThe proposed method identifies vertebra levels even in very limited field-of-view imaging, and correctly predicts enumeration anomalies, making downstream tasks such as surgery planning easier. Its public availability enables studies and applications to take these spinal anomalies into account."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42886249/",
+   "doi": "10.1007/s00330-026-12966-x",
+   "slot": "R",
+   "ko": "배경: 기존의 딥러닝 기반 척추 라벨링 알고리즘은 변이(enumeration anomaly)를 자동 인식하지 못하는 한계가 있어 이를 해결하고자 했다.\n방법: 다중 분류 헤드와 가중 척추 시퀀스 예측 알고리즘을 결합한 VERIDAH 모델을 개발하고, 1000개의 T2강조 시상면 MRI와 365개의 CT 이미지를 후향적으로 평가했다.\n결과: VERIDAH는 모든 척추를 정확히 라벨링한 환자 비율에서 T2w MRI(98.30% vs. 94.24%, p < 0.01)와 CT(99.18% vs. 77.26%, p < 0.01) 모두 기존 모델보다 우수한 성능을 보였다.\n결론: 본 알고리즘은 CT 및 MRI에서 척추 변이를 강건하게 식별하며, 제한된 시야(field-of-view)에서도 정확한 레벨링을 제공해 수술 계획 수립 등에 유용하다."
+  },
+  {
+   "id": "pmid:42816334",
+   "title": "Surgical Correction of Severe Dystrophic Cervical Kyphosis With Intraoperative Motor-Evoked Potential Changes in a Pediatric Patient With Neurofibromatosis Type 1.",
+   "journal": "Int J Spine Surg",
+   "year": "2026",
+   "authors": "Nishidono K, Higashino K, Uno K et al.",
+   "abstract": [
+    [
+     "",
+     "We report a rare case of severe dystrophic cervical kyphosis associated with neurofibromatosis type 1 (NF-1) and highlight the importance of intraoperative neuromonitoring. A 4-year-old girl with café-au-lait spots was diagnosed with NF-1. At age 5 years, she presented with posterior neck protrusion without neurological deficits. Radiographs revealed progressive cervical kyphosis measuring 87° from C2 to C6. One year later, she developed upper limb weakness and gait disturbance. Magnetic resonance imaging demonstrated severe spinal canal stenosis at the C4/C5 level. Posterior instrumentation from the occiput to T2 was performed under intraoperative motor-evoked potential (MEP) monitoring. A significant decrease in MEP signals was observed after final fixation. Removal of lateral mass screws at C3 and C4 and decompression from C2 to C5 resulted in recovery of MEP signals. Anterior spinal fusion from C3 to C7 using an autologous fibular graft was subsequently performed. Postoperatively, cervical kyphosis improved from 87° to 26°, and the patient showed complete neurological recovery at 6 months. Solid bony fusion was confirmed at 8 months. Selumetinib therapy was initiated for unresectable plexiform neurofibromas, resulting in tumor reduction. This case highlights the surgical challenges of dystrophic cervical kyphosis in NF-1 and underscores the critical role of intraoperative neuromonitoring in preventing irreversible neurological injury."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42816334/",
+   "doi": "10.14444/8958",
+   "slot": "SE",
+   "ko": "배경: 신경섬유종증 1형(Neurofibromatosis Type 1, NF-1) 환아에서 발생한 심한 이영양성 경추 후만증(dystrophic cervical kyphosis)의 수술적 치료와 수술 중 신경감시의 중요성을 보고하고자 했다.\n방법: 5세에 C2-C6 87°의 진행성 경추 후만증이 발생하고 이후 신경학적 결손을 보인 4세 여아를 대상으로 후후두-T2 후방 기기준정술, C3-C7 전방 척추 유합술 등을 시행하고 수술 중 운동유발전위(MEP)를 측정했다.\n결과: 최종 고정 후 MEP 신호가 유의하게 감소했으나 C3-C4 측괴나사 제거 및 감압을 통해 회복되었으며, 경추 후만증은 87°에서 26°로 개선되었고 6개월 후 완전한 신경학적 회복을 보였다.\n결론: NF-1 환자의 이영양성 경추 후만증 수술은 기술적 어려움이 크며, 수술 중 신경감시(intraoperative neuromonitoring)가 비가역적 신경 손상을 예방하는 데 결정적 역할을 한다."
+  }
+ ]
+}
