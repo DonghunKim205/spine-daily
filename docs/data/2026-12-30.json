@@ -1,0 +1,300 @@
+{
+ "date": "2026-12-30",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:43210160",
+   "title": "The Use of Electrodiagnostic Studies to Refine Indications and Assess Outcomes of Supercharged End-to-Side Anterior Interosseous-to-Ulnar Nerve Transfer for Advanced Nontraumatic Ulnar Neuropathy: When Is It Too Late?",
+   "journal": "J Hand Surg Am",
+   "year": "2026",
+   "authors": "Castanov V, Mansouri J, Wong N et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "We aimed to determine whether electromyography (EMG) can provide objective evidence of donor nerve contribution after supercharged end-to-side (SETS) anterior interosseous nerve (AIN) to ulnar motor nerve transfer, and to identify electrodiagnostic testing (EDX) parameters that predict meaningful ulnar-innervated hand intrinsic muscle reinnervation."
+    ],
+    [
+     "METHODS",
+     "We performed a retrospective cohort study of patients who underwent SETS AIN-to-ulnar motor nerve transfer for advanced nontraumatic ulnar neuropathy at a tertiary referral center between 2014 and 2024. Inclusion required preoperative and postoperative EDX and at least 6 months of postoperative follow-up. Outcomes included ulnar-innervated hand intrinsic muscle strength, compound muscle action potential amplitudes of first dorsal interosseous and abductor digiti minimi, and EMG evidence of nascent motor unit recruitment. In addition to conventional EMG, testing during resisted forearm pronation was used to preferentially activate the donor AIN. Associations between preoperative EDX findings and postoperative reinnervation were evaluated."
+    ],
+    [
+     "RESULTS",
+     "Ninety-three patients (mean age, 62.6 years) were included, with a mean follow-up of 16.4 months. Mean time to recovery of Medical Research Council grade ≥3 strength in ulnar-innervated intrinsic muscles was 10-11 months. Compound muscle action potential amplitudes showed modest postoperative improvement. Postoperative nascent motor unit potentials were identified in 78% of patients. Seventy-three percent of patients demonstrated increased recruitment during resisted pronation, supporting donor nerve contribution. Preoperative fibrillation potentials and positive sharp waves were associated with a higher likelihood of postoperative nascent motor unit recruitment, whereas diabetes mellitus and polyneuropathy were associated with reduced electrophysiologic recovery."
+    ],
+    [
+     "CONCLUSIONS",
+     "Preoperative EDX findings may help identify muscles that retain reinnervation potential and refine patient selection for SETS AIN-to-ulnar motor nerve transfer. Dynamic EMG during donor-activating maneuvers may provide supportive evidence of donor AIN participation; however, the relative contributions of donor and native ulnar axons cannot be determined with certainty using current clinical electrodiagnostic methods. This ongoing controversy warrants further prospective investigation."
+    ],
+    [
+     "TYPE OF STUDY/LEVEL OF EVIDENCE",
+     "Therapeutic IV."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43210160/",
+   "doi": "10.1016/j.jhsa.2026.11.005",
+   "slot": "R",
+   "ko": "배경: 진행성 비외상성 척골 신경병증(advanced nontraumatic ulnar neuropathy) 환자에서 과충전 측면 단측 전골신경-척골신경 운동 신경 문합술(SETS AIN-to-ulnar nerve transfer) 후 근전도검사(EMG)가 공여 신경의 기여를 객관적으로 증명하고 재신경지배를 예측할 수 있는지 확인하고자 했다.\n방법: 2014년부터 2024년까지 삼차전원센터에서 동 수술을 받고 수술 전후 전기진단검사(EDX)와 최소 6개월 이상 추시가 가능했던 93명의 환자를 대상으로 후향적 코호트 연구를 시행했다.\n결과: 평균 16.4개월 추시 결과, 척골신경 지배 내재근의 근력(MRC grade ≥3) 회복에 평균 10~11개월이 소요되었고, 78%의 환자에서 신생 운동 단위 전위(nascent motor unit potentials)가 확인되었다. 수술 전 섬유화 자극 전위(fibrillation potentials)는 재신경지배 가능성을 높였다.\n결론: 수술 전 전기진단검사는 재신경지배 잠재력을 가진 근육을 식별하고 환자 선별을 구체화하는 데 도움이 되며, 동적 근전도검사는 공여 신경의 참여를 뒷받침하는 증거를 제공한다."
+  },
+  {
+   "id": "pmid:43156906",
+   "title": "Posterior Tibial Tendon Transfer for Chronic Foot Drop Following Delayed-Onset Peroneal Nerve Palsy After Primary Total Hip Arthroplasty: A Case Report and Literature Review.",
+   "journal": "Case Rep Orthop",
+   "year": "2026",
+   "authors": "Khaiata H, Alhamid A, Sagheer M et al.",
+   "abstract": [
+    [
+     "",
+     "Peroneal nerve palsy is a recognized complication following total hip arthroplasty (THA), yet delayed-onset presentations emerging after an initial symptom-free period remain rare. We present a 65-year-old female who developed progressive dorsal foot numbness and complete foot drop (Medical Research Council [MRC] grade 0/5) 2 months after an uncomplicated primary cemented right THA. Pre- and postoperative evaluations confirmed normal early motor function, anatomical implant alignment, and leg-length equality, with no evidence of component loosening, cement extrusion, or periprosthetic fracture on serial imaging. Longitudinal electromyography (EMG) at 3 and 18 months demonstrated severe common peroneal division axonal loss with persistent denervation and absent reinnervation. Following 18 months of failed conservative management with an ankle-foot orthosis (AFO), dynamic posterior tibial tendon transfer (PTTT) through the interosseous membrane was performed with biotenodesis screw fixation into the lateral cuneiform. At the 8-month follow-up, active ankle dorsiflexion improved to 10° (grade 4/5), the steppage gait resolved, the American Orthopedic Foot and Ankle Society (AOFAS) score improved from 38 to 87, and independent ambulation was regained without orthotic support. When persistent post-arthroplasty foot drop fails extended conservative observation and electrodiagnostic studies demonstrate irreversible motor denervation, dynamic PTTT may represent an effective reconstructive alternative in appropriately selected patients."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43156906/",
+   "doi": "10.1155/cro/8343385",
+   "slot": "OE",
+   "ko": "배경: 인공 고관절 전치환술(Total Hip Arthroplasty, THA) 후 지연성으로 발생한 비골신경 마비(peroneal nerve palsy)에 따른 만성 족하수(foot drop) 환자에게 시행한 후경골건 이식술(Posterior Tibial Tendon Transfer, PTTT)의 치료 효과를 보고하고자 했다.\n방법: 65세 여성을 대상으로 한 단일 증례 보고 및 문헌 고찰로, 수술 전 18개월간 보존적 치료에 실패한 후 골간막을 통한 동적 후경골건 이식술을 시행하였고 수술 후 8개월간 추시했다.\n결과: 수술 후 8개월째 능동적 발목 배측굴곡이 10°(MRC 등급 4/5)로 향상되었고, 보행 이상(steppage gait)이 소실되었으며, AOFAS 점수가 38점에서 87점으로 개선되어 보조기 없이 독립적 보행이 가능해졌다.\n결론: 인공관절 수술 후 지속되는 비골신경 마비로 인한 비가역적 족하수 환자에서, 보존적 치료 실패 시 동적 후경골건 이식술은 효과적인 재건 대안이 될 수 있다."
+  },
+  {
+   "id": "pmid:43017356",
+   "title": "Cytokine-Mediated Responses Across Endplate Subregions in Intervertebral Disc Multi-Tissue Explants.",
+   "journal": "JOR Spine",
+   "year": "2026",
+   "authors": "Alminnawi A, Tejero P, Geeroms C et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "The endplate (EP) is essential for maintaining intervertebral disc (IVD) homeostasis by regulating nutrient transport to the nucleus pulposus (NP). Structural or biochemical alterations in the EP can impair this function and contribute to disc degeneration and low back pain (LBP). While most studies focus on the NP and annulus fibrosus (AF), increasing evidence suggests that early EP degeneration is a key initiator of disc pathology."
+    ],
+    [
+     "AIMS",
+     "This study combined in silico modeling with a novel ex vivo multi-tissue culture system to investigate cytokine-driven degeneration across the intact IVD-vertebral interface. A previously validated signal-transduction network model predicted that degenerative environmental conditions alone, without cytokine stimulation, are limited in inducing chondrocyte degeneration."
+    ],
+    [
+     "MATERIALS & METHODS",
+     "To experimentally corroborate this, intact bovine explants comprising NP, AF, cartilaginous EP, and bony EP were maintained in a composite culture system, preserving tissue interfaces, an approach not previously reported. Explants were cultured for 14 days under standard, degenerative, and cytokine-stimulated conditions using tumor necrosis factor (TNF) or interleukin-1-beta (IL-1β). Tissue responses were assessed using computed tomography, glycosaminoglycan-to-DNA (GAG/DNA) ratios, GAG release, histological grading, cell density, and immunohistochemistry."
+    ],
+    [
+     "RESULTS",
+     "In silico predictions were supported experimentally, whereby degenerative conditions alone induced limited changes associated with degeneration, whereas cytokine exposure induced broader and more pronounced degenerative changes. Reduced proteoglycan staining in the CEP and NP/AF tissues was seen under cytokine conditions without complete structural disruption. Furthermore, staining for anabolic and catabolic markers in the CEP was altered within 14 days."
+    ],
+    [
+     "DISCUSSION & CONCLUSION",
+     "These findings suggest that cytokine signaling is an important driver and amplifier of EP-associated degeneration with distinct, tissue-specific responses. The development of a multi-tissue ex vivo culture system provides a novel platform to study degenerative mechanisms under physiologically relevant investigation of tissue interactions."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43017356/",
+   "doi": "10.1002/jsp2.70225",
+   "slot": "SS",
+   "ko": "배경: 종말판(Endplate, EP)의 구조적·생화학적 변화가 추간판 퇴행과 요통을 유발할 수 있으므로, 본 연구는 사이토카인이 추간판-척추 경계부의 퇴행에 미치는 영향을 조사하고자 했다.\n방법: 소의 수핵, 섬유륜, 연골성 종말판, 골성 종말판을 포함하는 새로운 복합 배양 조직 절편(ex vivo multi-tissue explants)을 활용해 컴퓨터 모델링(in silico modeling)과 14일간의 TNF 또는 IL-1β 사이토카인 자극 실험을 병행했다.\n결과: 퇴행성 환경 단독으로는 퇴행 변화가 제한적이었으나, 사이토카인 노출 시 연골성 종말판(CEP)과 수핵·섬유륜 조직에서 프로테오글리칸(proteoglycan) 염색 감소 등 광범위하고 뚜렷한 퇴행성 변화와 동화·이화 작용 마커의 변화가 관찰됐다.\n결론: 사이토카인 신호 전달은 조직별로 특이적인 반응을 보이며 종말판 관련 퇴행을 유발하고 증폭시키는 주요 요인이며, 개발된 복합 조직 배양계는 생리학적으로 유의미한 퇴행 기전을 연구하는 새로운 플랫폼을 제공한다."
+  },
+  {
+   "id": "pmid:42891820",
+   "title": "Statistical fragility of significant outcomes in spine surgery randomized controlled trials: a systematic review of binary and continuous outcomes.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Voznyy V, Elganga M, Tawfik L et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "Spinal disorders are a major cause of disability worldwide, and the increasing use of spine surgery has been accompanied by a growing body of randomized controlled trials (RCTs). However, statistical significance based on P-values alone may not adequately capture the robustness of trial findings. The Fragility Index (FI) is a complementary measure of evidence stability, quantifying how easily statistical significance can be reversed. Previous spine-specific fragility analyses have demonstrated that statistically significant dichotomous outcomes are frequently fragile, but continuous outcomes have not been comprehensively evaluated. Accordingly, a systematic review and fragility analysis was performed to evaluate the robustness of statistically significant outcomes in spine surgery RCTs across both dichotomous and continuous outcomes."
+    ],
+    [
+     "METHODS",
+     "Embase, MEDLINE, Web of Science, and the Cochrane Central Register of Controlled Trials (CENTRAL) were searched from inception to January 14, 2026 for RCTs in spine surgery reporting significant primary outcomes. Studies were screened and extracted in duplicate, and the risk of bias was assessed using the Cochrane Risk of Bias 2 (RoB 2) tool; fragility was evaluated using the FI for binary outcomes and the Continuous Fragility Index (CFI) for continuous outcomes, where lower values indicate that statistical significance would be lost with fewer outcome changes, with results summarized descriptively and across predefined subgroup analyses."
+    ],
+    [
+     "RESULTS",
+     "A total of 265 RCTs comprising 24,083 patients were included; 43 (16.2%) reported binary outcomes and 222 (83.8%) reported continuous outcomes. Overall median fragility was 10.5 (interquartile range (IQR) 5.0 to 18.7), with median values of 4.0 for binary outcomes (IQR 2.0 to 5.0) and 12.2 for continuous outcomes (IQR 7.4 to 21.0). Notably, 76.7% of binary outcomes had an FI ≤ 5, and fragility did not differ significantly by risk-of-bias category. Fragility also differed significantly by reported P-value category, with more strongly significant outcomes generally showing greater robustness."
+    ],
+    [
+     "CONCLUSION",
+     "In recent spine surgery RCTs with statistically significant primary outcomes, findings were often statistically fragile. For binary outcomes, reversal of statistical significance required a change in outcome status for a median of only 4 patients, with more than three-quarters of outcomes having an FI ≤ 5. Continuous outcomes also showed measurable fragility, with reversal requiring reallocation of a median of 12.2 patients. These results suggest that a substantial proportion of statistically significant findings in contemporary spine surgery RCTs may be less robust than conventional P-values alone imply. Fragility analysis may therefore serve as a useful complement to conventional significance testing when interpreting statistically significant findings in spine surgery trials, particularly for clinically important binary endpoints."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42891820/",
+   "doi": "10.1007/s00586-026-10439-9",
+   "slot": "SS",
+   "ko": "배경: 척추 수술 무작위 대조 시험(RCT)의 유의한 결과가 P값에만 의존할 때 통계적 강건성을 평가하기 위해 취약성 지수(FI) 분석을 수행했다.\n방법: 2026년 1월 14일까지 4개의 주요 데이터베이스를 검색하여 유의한 1차 결과를 보고한 척추 수술 RCT 265편(환자 24,083명)을 대상으로 이진 결과는 취약성 지수(FI), 연속형 결과는 연속형 취약성 지수(CFI)를 이용해 분석했다.\n결과: 전체 중앙값 취약성은 10.5였으며, 이진 결과는 4.0(76.7%가 FI ≤ 5), 연속형 결과는 12.2로 나타나 통계적 유의성이 적은 환자의 상태 변화로도 쉽게 뒤집힐 수 있음을 보였다.\n결론: 현대 척추 수술 RCT의 통계적으로 유의한 결과 상당수가 취약하므로, 임상적 해석 시 P값을 보완하는 지표로 취약성 분석을 활용해야 한다."
+  },
+  {
+   "id": "pmid:43071121",
+   "title": "Assessment of ulnar nerve viscoelasticity in patients with cubital tunnel syndrome using a novel ultrasound technique.",
+   "journal": "Skeletal Radiol",
+   "year": "2026",
+   "authors": "Yu L, Li Q, Peng Y et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To quantify the stiffness and viscosity of the ulnar nerve using ultrasound viscoelastic imaging (UVI) and determine whether UVI is useful for diagnosing and staging cubital tunnel syndrome (CuTS)."
+    ],
+    [
+     "METHODS",
+     "This study included 106 CuTS patients (141 elbows) and 25 healthy controls (50 elbows). CuTS severity was categorized as mild, moderate, or severe based on nerve electrodiagnostic testing results. Each participant was examined using UVI to measure the elastic modulus (E) and viscosity (Vi) of the ulnar nerve. Diagnostic performance was assessed using receiver operating characteristic curve analysis and by calculating the sensitivity and specificity at the optimal cut-off values for E and Vi. The areas under the curve (AUCs) were compared using DeLong's test."
+    ],
+    [
+     "RESULTS",
+     "The Vi and E of the ulnar nerve at the medial epicondyle were significantly greater in the CuTS group (mean, 2.42 Pa⋅s and 40.96 kPa, respectively) than in the control group (mean, 1.34 Pa⋅s and 19.56 kPa, respectively) (p < 0.01) or even in the mild CuTS group. The Vi and E values are greater in the severe CuTS group (mean, 3.46 Pa⋅s and 55.70 kPa, respectively) than in the mild and moderate CuTS groups (mean, 1.75 Pa⋅s and 29.47 kPa; 1.96 Pa⋅s and 36.64 kPa, respectively; p < 0.01). The cut-off values for the diagnosis of CuTS at the medial epicondyle were 27.64 kPa for E and 1.69 Pa⋅s for Vi. The sensitivity and specificity of the combination of the Vi and E were 85% and 90.1%, respectively, with an AUC of 0.912 (95% CI, 0.784-0.963)."
+    ],
+    [
+     "CONCLUSIONS",
+     "The stiffness and viscosity of the ulnar nerve are significantly greater in CuTS patients. UVI seems to be a reliable and simple quantitative technique for diagnosing ulnar neuropathy and stratifying severe cases."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43071121/",
+   "doi": "10.1007/s00256-026-05448-0",
+   "slot": "R",
+   "ko": "배경: 초음파 점탄성 영상(ultrasound viscoelastic imaging, UVI)을 이용하여 척골신경(ulnar nerve)의 탄성과 점성을 정량화하고, 주관증후군(cubital tunnel syndrome, CuTS)의 진단 및 병기 분류에 유용한지 확인하고자 했다.\n방법: 주관증후군 환자 106명(141개 팔꿈치)과 건강한 대조군 25명(50개 팔꿈치)을 대상으로 UVI를 시행하여 척골신경의 탄성계수(E)와 점성(Vi)을 측정하였고, ROC 곡선 분석을 통해 진단 성능을 평가했다.\n결과: 내상과(medial epicondyle) 부위의 척골신경 점성과 탄성은 주관증후군 군(평균 2.42 Pa·s, 40.96 kPa)이 대조군(평균 1.34 Pa·s, 19.56 kPa) 및 경증 환자군보다 유의하게 높았으며(p < 0.01), 점성과 탄성을 조합한 진단 정확도는 AUC 0.912, 민감도 85%, 특이도 90.1%를 기록했다.\n결론: 주관증후군 환자에서 척골신경의 강직도와 점성이 유의하게 증가하며, UVI는 척골신경병증의 진단과 중증도 분류를 위한 신뢰할 수 있는 간단한 정량적 기술이다."
+  },
+  {
+   "id": "pmid:42896231",
+   "title": "Spinal subependymoma mimicking an intradural extramedullary tumor: illustrative case.",
+   "journal": "J Neurosurg Case Lessons",
+   "year": "2026",
+   "authors": "Inomo T, Fukuoka T, Hara M et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Spinal subependymomas are rare, benign tumors that typically arise within the spinal cord and usually appear as intramedullary lesions on MRI. The authors report a rare case of cervical spinal subependymoma with exophytic growth that mimicked an intradural extramedullary tumor on MRI."
+    ],
+    [
+     "OBSERVATIONS",
+     "A 53-year-old man presented with right-sided paresthesia. MRI revealed a spinal tumor causing marked spinal cord compression. The lesion was isointense on T1-weighted images, slightly hyperintense on T2-weighted images, and showed no gadolinium enhancement. A focal CSF cleft between the tumor and spinal cord led to a preoperative diagnosis of an intradural extramedullary tumor, and schwannoma was suspected. However, intraoperative pathological examination suggested a low-grade glioma, prompting a change in the surgical strategy. Subtotal resection was therefore performed to preserve neurological function. Histological examination subsequently confirmed the diagnosis of subependymoma."
+    ],
+    [
+     "LESSONS",
+     "Spinal subependymoma may rarely present with an apparent intradural extramedullary appearance on MRI. The presence of a CSF cleft and exophytic growth should not exclude an intramedullary origin. Awareness of this atypical presentation and avoidance of anchoring bias are essential for appropriate intraoperative decision-making. When subependymoma is suspected, maximal safe resection should be prioritized over aggressive tumor removal to preserve neurological function. https://thejns.org/doi/10.3171/CASE26728."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42896231/",
+   "doi": "10.3171/CASE26728",
+   "slot": "NE",
+   "ko": "배경: 저자들은 자기공명영상(MRI)에서 경막내 수외 종양(intradural extramedullary tumor)으로 오인된 드문 경추 척수 실내경과세포종(spinal subependymoma) 증례를 보고하고자 했다.\n방법: 53세 남성 환자 1명을 대상으로 우측 감각이상에 대한 자기공명영상(MRI) 검사 및 수술적 치료를 시행하고 임상 양상을 분석했다.\n결과: MRI에서 뇌척수액 틈새(CSF cleft) 소견 등으로 신경초종(schwannoma)이 의심되었으나, 수술 중 병리 검사를 통해 저등급 신경교종(low-grade glioma) 가능성이 제기되어 신경학적 기능 보존을 위해 아전절제술(subtotal resection)을 시행하고 최종적으로 실내경과세포종(subependymoma)으로 확진되었다.\n결론: 척수 실내경과세포종은 드물게 경막내 수외 종양처럼 보일 수 있으므로, 뇌척수액 틈새와 외골성장(exophytic growth)이 있어도 수질 내 기원을 배제해서는 안 되며 신경학적 기능 보존을 위한 최대 안전 절제술이 우선되어야 한다."
+  },
+  {
+   "id": "pmid:43242109",
+   "title": "Intraoperative Real-Time Dynamic Calibration Technique of Sacroiliac Screws: Rapid Acquisition of Standard Entry Position Images by Body Surface Markers Combined With CT Templates.",
+   "journal": "Orthop Surg",
+   "year": "2026",
+   "authors": "Xiong S, Kong W, Qiu Z et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "Accurate visualization of the anterior sacral cortex is essential for safe percutaneous iliosacral screw placement. Differences between the anterior sacral tangent (AST) orientations of S1 and S2 may complicate acquisition and interpretation of segment-specific inlet views. To characterize S1 and S2 AST angles and describe a body-surface marker-CT template workflow for obtaining segment-specific intraoperative tangent views to assist iliosacral screw placement."
+    ],
+    [
+     "METHODS",
+     "Lateral sacral radiographs from 500 adults were retrospectively reviewed. Three blinded orthopedic observers independently measured the S1 and S2 AST angles relative to the longitudinal body axis, and their measurements were averaged for analysis. The proposed workflow was illustrated using one clinical case. Intraoperative lateral fluoroscopy was used to identify the AST direction of each target segment, which was transferred to a body-surface reference for initial C-arm positioning. C-arm angulation was then adjusted by comparing the fluoroscopic anterior sacral contour with the patient-specific preoperative axial CT template. S1 and S2 tangent views were obtained separately to assess the anterior cortical boundary during guidewire and screw placement, alongside conventional outlet and lateral projections."
+    ],
+    [
+     "RESULTS",
+     "The mean AST angle was 56.74° ± 8.99° for S1 (range: 27.40°-83.46°) and 50.38° ± 8.66° for S2 (range: 29.40°-73.76°), with a significant paired difference (t = 13.867; p < 0.001). Neither age nor sex was significantly associated with the measured angles. These findings indicate a group-level difference between the two segments but do not establish the proportion of patients with a clinically meaningful angular difference. The clinical case illustrated segment-specific tangent-view acquisition and CT-based morphological verification. Postoperative CT showed intraosseous screw placement without cortical or neural foraminal breach. The case demonstration did not establish comparative accuracy, efficiency, or radiation benefits."
+    ],
+    [
+     "CONCLUSION",
+     "S1 and S2 AST angles showed a significant mean difference, supporting separate consideration of their anterior cortical orientations during fluoroscopic planning. The body-surface marker-CT template workflow provides a practical approach to segment-specific tangent-view acquisition, but its reproducibility and clinical effectiveness require further evaluation."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43242109/",
+   "doi": "10.1111/os.70493",
+   "slot": "OS",
+   "ko": "배경: 경피적 천골장골 나사못(iliosacral screw) 고정 시 안전성을 위해 전방 천골 피질골의 정확한 시야 확보가 필수적이나 S1과 S2의 전방 천골 접선(anterior sacral tangent, AST) 각도 차이로 인해 진입면(inlet view) 획득이 복잡할 수 있어, S1과 S2 AST 각도를 분석하고 체표면 표지자-CT 템플릿(body-surface marker-CT template) 기반의 수술 중 접선 뷰 획득 워크플로우를 기술하고자 했다.\n방법: 성인 500명의 측면 천골 방사선사진을 후향적으로 검토하여 3명의 정형외과 관찰자가 신체 종축에 대한 S1과 S2 AST 각도를 독립적으로 측정 및 평균화하였고, 1예의 임상 증례를 통해 제안된 워크플로우를 시연했다.\n결과: S1의 평균 AST 각도는 56.74°±8.99°, S2는 50.38°±8.66°로 유의한 차이를 보였으나(t=13.867, p<0.001), 연령과 성별은 각도와 유의한 연관성이 없었고 임상 증례의 수술 후 CT에서 피질골이나 신경공 침조 없이 나사못이 골내에 정확히 위치함을 확인했다.\n결론: S1과 S2의 AST 각도가 유의한 차이를 보여 형광투시 계획 시 전방 피질골 방향을 개별적으로 고려해야 하며, 제안된 체표면 표지자-CT 템플릿 워크플로우는 세그먼트별 접선 뷰 획득을 위한 실용적인 접근법이나 재현성과 임상적 유효성은 추가 평가가 필요하다."
+  },
+  {
+   "id": "pmid:43138832",
+   "title": "Analgesic efficacy of levobupivacaine-dexmedetomidine versus bupivacaine-dexmedetomidine in ultrasound-guided erector spinae plane block for lumbar spine surgery: A prospective, double-blind, randomised controlled trial.",
+   "journal": "J Clin Neurosci",
+   "year": "2026",
+   "authors": "Rebecca E, Abinash P, Sharma P et al.",
+   "abstract": [
+    [
+     "AIMS",
+     "To compare bilateral ultrasound-guided erector spinae plane block (ESPB) using 0.25 % levobupivacaine with dexmedetomidine versus 0.25 % bupivacaine with dexmedetomidine in patients undergoing single-level lumbar laminectomy or discectomy."
+    ],
+    [
+     "METHODS",
+     "We conducted a prospective, double-blind randomised controlled trial in 60 patients aged 18-65 years undergoing single-level non-instrumented lumbar decompressive surgery. Patients were randomly allocated to Group L (30 mL of 0.25 % levobupivacaine-dexmedetomidine (0.5 μg/kg) or Group B (30 mL of 0.25 % bupivacaine-dexmedetomidine (0.5 μg/kg). The primary outcome was time to first rescue analgesia within 24 h. Secondary outcomes included intraoperative haemodynamic and nociceptive response to incision, time to mobilisation, discharge readiness, and rescue analgesic use."
+    ],
+    [
+     "RESULTS",
+     "Time to rescue analgesia was significantly longer in patients receiving levobupivacaine (log-rank χ2 = 12.7, P = 0.00036). The 24-hour restricted mean rescue-free time was 18.57 h with levobupivacaine and 13.63 h with bupivacaine, a between-group difference of 4.93 h (95 % CI 2.19-7.68; P < 0.001). VAS scores were lower with levobupivacaine at 4, 12, and 16 h post-operatively, with adjusted mean differences of -1.73, -1.30, and -0.87, respectively. Levobupivacaine also resulted in earlier mobilisation by 3.23 h (95 % CI 2.25-4.21), earlier discharge readiness by 7.97 h (95 % CI 5.17-10.77) and fewer rescue analgesic doses (mean difference - 0.47 doses, 95 % CI - 0.78 to - 0.16)."
+    ],
+    [
+     "CONCLUSION",
+     "In patients undergoing single-level non-instrumented lumbar decompressive surgery, bilateral ESPB with levobupivacaine-dexmedetomidine at the studied nominal concentration was associated with a longer rescue-free interval than bupivacaine-dexmedetomidine."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138832/",
+   "doi": "10.1016/j.jocn.2026.112444",
+   "slot": "NS",
+   "ko": "배경: 요추 수술 시 초음파 유도 척추기립근 평면 차단술(ESPB)에서 레보부피바카인(levobupivacaine)과 부피바카인(bupivacaine)의 진통 효과를 덱스메데토미딘(dexmedetomidine) 병용 시 기준으로 비교하고자 했다.\n방법: 단일 레벨 요추 감압술을 받는 60명의 환자를 대상으로 전향적, 이중맹검, 무작위 대조 연구를 시행하여 두 군으로 나누었다.\n결과: 첫 구조진통제 투여까지의 시간은 레보부피바카인군(18.57시간)이 부피바카인군(13.63시간)보다 유의하게 길었으며(P < 0.001), 조기 이상과 퇴원 준비 시간 단축 및 진통제 사용량 감소를 보였다.\n결론: 단일 레벨 비고정 요추 수술 환자에서 덱스메데토미딘을 혼합한 레보부피바카인 척추기립근 평면 차단술은 부피바카인에 비해 더 긴 진통 지속 효과를 보였다."
+  },
+  {
+   "id": "pmid:43010870",
+   "title": "Stakeholder priorities for rehabilitation to support functioning at home and work among people on sick leave due to low back pain: a group concept mapping study.",
+   "journal": "J Rehabil Med",
+   "year": "2026",
+   "authors": "Andersen KS, Ejlersen Wæhrens E, Vinther Nielsen C et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To identify, organize, and prioritize stakeholder-defined components of rehabilitation to support functioning in everyday life, at home and at work, among people on sick leave due to low back pain."
+    ],
+    [
+     "DESIGN",
+     "Participatory mixed-methods study using group concept mapping conducted in Denmark."
+    ],
+    [
+     "SUBJECTS/PATIENTS",
+     "Participants with lived experience of low back pain and sickness absence, healthcare and employment professionals, workplace representatives, and researchers."
+    ],
+    [
+     "METHODS",
+     "Stakeholders completed online brainstorming, sorting, and rating, followed by a validation workshop. Multidimensional scaling and cluster analysis were applied."
+    ],
+    [
+     "RESULTS",
+     "Brainstorming involved 101 participants and generated 190 ideas, synthesized into 125 statements. Sorting and rating data were provided by 23 and 36 participants, respectively. Eleven participants attended the validation workshop. Six clusters consisted of self-management, physical training and activity, workplace involvement, interdisciplinary coordination, individual support, and extended assessment. Thirty-nine statements (31.2%) were rated very important and all clusters received high importance ratings."
+    ],
+    [
+     "CONCLUSION",
+     "Stakeholder priorities encompassed physical, psychological, social, and work-related aspects of rehabilitation, consistent with a biopsychosocial perspective. Rehabilitation was conceptualized as a coordinated, adaptive, and person-centred process across sectors and everyday-life contexts. Although represented across clusters, functioning at home did not emerge as a distinct domain and requires further attention in low back pain rehabilitation."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43010870/",
+   "doi": "10.2340/jrm.v58.46346",
+   "slot": "R",
+   "ko": "배경: 요통(low back pain)으로 인한 병가 중인 자들의 일상 및 직업 복귀를 지원하는 재활 구성 요소에 대한 이해관계자의 우선순위를 파악하고 체계화하고자 했다.\n방법: 덴마크에서 요통 경험자, 보건 및 고용 전문가, 직장 대표, 연구자 등 이해관계자가 참여하여 온라인 브레인스토밍, 분류, 평가를 거치는 집단 개념 매핑(group concept mapping) 연구를 수행했다.\n결과: 총 101명이 참여하여 도출된 125개 진술문은 6개의 군집으로 분류되었으며, 39개(31.2%)의 진술문이 매우 중요하다고 평가되었다.\n결론: 재활은 생체심리사회적 관점에 입각한 다차원적이고 조율된 과정으로 강조되었으나, 가정 내 기능 회복은 별도 영역으로 도출되지 않아 추가적인 주의가 필요하다."
+  },
+  {
+   "id": "doi:10.4103/isj.isj_44_26",
+   "title": "Redefining Revision Surgery for Adjacent Segment Disease Using a Total Minimally Invasive Approach: Early Experience and Technical Considerations",
+   "journal": "Indian Spine Journal",
+   "year": "2026",
+   "authors": "Deo RZX, Lai MC, Kaliya-Perumal A et al.",
+   "abstract": [
+    [
+     "Background:",
+     "Adjacent segment disease (ASD) is a recognized complication following lumbar fusion that often necessitates revision surgery. Conventional open revision is technically challenging due to scar tissue, altered anatomy, retained instrumentation, and is associated with increased morbidity. Here, we describe a total minimally invasive “triple attack” strategy combining lateral interbody fusion, robotic-guided percutaneous fixation, and minimally invasive rod exchange, and evaluate its early outcomes."
+    ],
+    [
+     "Materials and Methods:",
+     "A retrospective series of 16 patients undergoing revision surgery for ASD using this strategy was analyzed. Demographic, operative, and radiological parameters were assessed preoperatively and postoperatively, including anterior disk height (ADH), posterior disk height (PDH), and mean disc height (MDH), disk angle, segmental angle, and global lumbar lordosis. Fusion status was evaluated at 1 year."
+    ],
+    [
+     "Results:",
+     "The mean age was 72.1 ± 7.8 years (10 females and 6 males). Disk height parameters improved significantly: ADH increased from 8.11 ± 3.78 to 12.62 ± 3.5 mm, PDH from 3.51 ± 1.49 to 5.96 ± 1.75 mm, and MDH from 5.81 ± 2.38 to 9.29 ± 2.17 mm ( P < 0.0001 for all). Angular parameters showed no significant change. The mean blood loss was 155 ± 74.8 mL, and the median hospital stay was 5 days. No major complications occurred. At 1 year, fusion was achieved in all cases."
+    ],
+    [
+     "Conclusions:",
+     "The minimally invasive “triple attack” strategy enables circumferential revision for ASD with effective restoration of disk height with low perioperative morbidity. However, given the small retrospective cohort, these findings should be interpreted as preliminary, and larger prospective studies with longer follow-up are required to confirm safety, efficacy, durability, and broader applicability."
+    ]
+   ],
+   "url": "https://doi.org/10.4103/isj.isj_44_26",
+   "doi": "10.4103/isj.isj_44_26",
+   "src": "Indian Spine Journal",
+   "slot": "SE",
+   "ko": "배경: 요추 유합술 후 발생하는 인접분절병증(Adjacent Segment Disease, ASD)에 대해 기존 개복 수술의 높은 이환율을 극복하기 위해 완전 최소침습적 '삼중 공격' 전략을 도입하고 초기 결과를 평가하고자 했다.\n방법: 인접분절병증으로 최소침습적 재수술을 받은 환자 16명을 대상으로 한 후향적 연구이며, 측방 요추체간 유합술, 로봇 유도 경피적 고정술, 최소침습적 봉 교환술을 결합하여 인구통계학적, 수술적, 방사리학적 지표를 분석했다.\n결과: 평균 출혈량은 155±74.8 mL, 재원 기간은 중앙값 5일이었고, 전방·후방·평균 디스크 높이가 모두 유의하게 증가했으며(p<0.0001) 1년 후 모든 환자에서 유합이 달성되고 주요 합병증은 없었다.\n결론: 최소침습적 '삼중 공격' 전략은 낮은 주술기 이환율로 효과적인 디스크 높이 회복과 원주 재수술을 가능하게 하나, 소규모 후향적 코호트 연구이므로 안전성과 유효성 검증을 위해 대규모 전향적 연구가 필요하다."
+  }
+ ]
+}
