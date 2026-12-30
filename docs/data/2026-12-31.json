@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-31",
+ "months": [
+  "2026-10-01~2026-12-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:43007264",
+   "title": "Risk of Venous Thromboembolism After Lumbar Spine Interbody Fusion: A Propensity-Matched Cohort Study.",
+   "journal": "J Am Acad Orthop Surg",
+   "year": "2026",
+   "authors": "Silvestre J, Ferdon RJ, Reitman CA et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Venous thromboembolism (VTE) is a feared complication after spine surgery, with limited data comparing approach-specific risk factors after lumbar interbody fusion. This study compared the rate of VTE complications after transforaminal lumbar interbody fusion (TLIF) and anterior lumbar interbody fusion (ALIF)."
+    ],
+    [
+     "METHODS",
+     "A multi-institutional electronic medical record database was queried for patients aged older than 18 years undergoing single-level or multilevel TLIF and ALIF between 2004 and 2024. Patients were evenly divided into single-level (n = 9,618) and multilevel (n = 1,774) TLIF and ALIF cohorts. Propensity score matching (1:1) was conducted using demographics, comorbidities, and anticoagulation use. Odds ratios (95% confidence intervals) of VTE and postoperative bleeding complications were calculated at 30, 60, and 90 days."
+    ],
+    [
+     "RESULTS",
+     "Compared with single-level TLIF, single-level ALIF was associated with higher odds of VTE events at 30 days (OR: 2.0, 95% CI, 1.4 to 2.9; P < 0.001), 60 days (OR: 1.8, 95% CI, 1.3 to 2.5; P < 0.001), and 90 days (OR: 1.7, 95% CI, 1.3 to 2.4; P < 0.001). Multilevel ALIF was also associated with higher odds of VTE events at 30 days (OR: 2.7, 95% CI: 1.2 to 5.1; P = 0.015), 60 days (OR: 2.0, 95% CI, 1.2 to 3.4; P = 0.010), and 90 days (OR: 1.9, 95% CI, 1.1 to 3.2; P = 0.015) when compared with multilevel TLIF. No significant differences were observed in postoperative bleeding complications between single-level and multilevel TLIF and ALIF cohorts at all study intervals (P > 0.05)."
+    ],
+    [
+     "DISCUSSION",
+     "ALIF was associated with increased VTE complications, with no differences in postoperative bleeding complications when compared with TLIF. These findings suggest that surgical approach should be considered in perioperative VTE risk stratification and patient counseling after lumbar interbody fusion surgery, highlighting the need for future prospective studies evaluating approach-specific VTE prevention strategies."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43007264/",
+   "doi": "10.5435/JAAOS-D-25-01188",
+   "slot": "OS",
+   "ko": "배경: 요추체간유합술 후 접근법에 따른 정맥혈전색전증(VTE) 위험을 비교한 데이터가 부족하여 본 연구를 수행했다.\n방법: 2004년부터 2024년까지 단일 및 다레벨 TLIF와 ALIF를 받은 18세 이상 환자를 대상으로 다기관 전자의무기록 데이터를 활용해 1:1 성향점수 매칭을 시행했다.\n결과: 단일 및 다레벨 ALIF는 TLIF에 비해 30일, 60일, 90일째에 VTE 발생 위험이 유의하게 높았으나(P < 0.05), 술후 출혈 합병증에는 차이가 없었다.\n결론: ALIF는 TLIF보다 VTE 합병증 위험이 높으므로, 요추체간유합술 시 수술 접근법을 고려한 주술기 VTE 위험 계층화와 환자 상담이 필요하다."
+  },
+  {
+   "id": "pmid:43030675",
+   "title": "Effects of Myofascial Chain-Based Radial Extracorporeal Shock Wave Therapy in Chronic Non-Specific Low Back Pain: A Randomized Controlled Trial.",
+   "journal": "J Clin Med",
+   "year": "2026",
+   "authors": "Choi I, Yim J",
+   "abstract": [
+    [
+     "",
+     "Background: Chronic non-specific low back pain (NSLBP) is a leading cause of disability worldwide. While radial extracorporeal shock wave therapy (rESWT) is commonly utilized, conventional protocols primarily target localized pain sites and may overlook global myofascial dysfunction. This study compared the clinical effectiveness of myofascial chain-based rESWT with conventional localized rESWT in patients with chronic NSLBP receiving standardized conservative therapy. Methods: In this prospective, assessor- and participant-blinded randomized controlled trial, 30 adults with chronic NSLBP were randomly assigned (1:1) to either a myofascial chain-based rESWT group (n = 15) or a localized rESWT group (n = 15). Both groups received four weekly sessions of active rESWT (3000 pulses/session) combined with identical physical therapy and home-based stabilization exercises. Primary outcomes were pain intensity (10-cm Visual Analog Scale, VAS) and functional disability (Oswestry Disability Index, ODI, 0-50 scale). The secondary outcome was lumbar flexion excursion assessed by the Modified Schober Test (MST). Assessments occurred at baseline (Week 0), immediately post-treatment (Week 5), and at 8-, 12-, and 16-week follow-ups, with the 16-week follow-up designated as the primary trial endpoint. Analyses were conducted based on the intention-to-treat (ITT) principle using repeated-measures ANOVA and ANCOVA. Results: All 30 participants were included in the primary ITT analysis. Both groups showed significant improvements over time across all outcomes (p < 0.001). Significant Group × Time interaction effects favored the myofascial chain group for VAS (F = 20.31, p < 0.001, ηp2 = 0.42) and ODI (F = 16.68, p < 0.001, ηp2 = 0.37). At the primary 16-week endpoint, repeated-measures model contrasts favored the myofascial chain group for VAS (mean difference: -0.65, 95% CI [-1.31 to 0.02], p = 0.057) and ODI (mean difference: -3.20, 95% CI [-5.62 to -0.78]). For lumbar mobility, ANCOVA adjusting for baseline imbalance demonstrated greater improvement in the myofascial chain group at 3 months (F = 5.54, p = 0.026, ηp2 = 0.170; adjusted mean difference: 0.19 cm, 95% CI [0.03 to 0.36]). Symptom recurrence did not significantly differ between groups (6.7% vs. 13.3%, p = 1.00). Expected mild procedure-related soreness and erythema were observed, but no severe treatment-related adverse events occurred. Conclusions: When added to standard rehabilitation, myofascial chain-based rESWT yielded greater reductions in pain and disability and better restoration of lumbar mobility than localized rESWT. Trial registration: Clinical Research Information Service (CRIS, KCT0011599; retrospectively registered on 13 February 2026). However, worst-case sensitivity analyses indicated that superiority at the 16-week endpoint was sensitive to missing data assumptions among participants who experienced recurrence. Therefore, these comparative findings should be interpreted cautiously as exploratory, and larger multicenter trials with higher retention rates are required to definitively establish long-term superiority."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43030675/",
+   "doi": "10.3390/jcm15218531",
+   "slot": "R",
+   "ko": "배경: 만성 비특이적 요통(chronic non-specific low back pain) 환자에서 근막경로 기반 방외충격파치료(myofascial chain-based rESWT)의 임상적 유효성을 국소적 rESWT와 비교하고자 했다.\n방법: 30명의 만성 비특이적 요통 성인 환자를 대상으로 전향적, 평가자 및 참가자 맹검 무작위 대조군 연구를 진행하여 두 군에 각각 15명씩 배정했다.\n결과: 16주 시점의 1차 평가변수에서 근막경로 군이 통증(VAS, p=0.057) 및 기능장애(ODI, 평균 차이 -3.20)와 요추 가동범위에서 더 큰 개선을 보였다.\n결론: 표준 재활치료에 근막경로 기반 rESWT를 병행하는 것이 국소적 rESWT보다 통증, 장애, 요추 가동성 회복에 더 효과적이나, 장기적 우월성 확립을 위해 대규모 다기관 연구가 필요하다."
+  },
+  {
+   "id": "pmid:42365740",
+   "title": "Lumbar and thoracic inter-vertebral discs: geographical and biological correlates of their variable geometry in Europe.",
+   "journal": "Eur J Radiol",
+   "year": "2026",
+   "authors": "Armbrecht G, O'Neill TW, Silman AJ et al.",
+   "abstract": [
+    [
+     "CONTEXT",
+     "There is little published population-based information on variations in the anatomical dimensions of lumbar and thoracic intervertebral discs observed in lateral projection."
+    ],
+    [
+     "PURPOSE",
+     "To document the simplified anatomy in lateral projection of intervertebral discs and its association with disability or disease in twenty-four male and female European Populations aged over fifty years."
+    ],
+    [
+     "STUDY SETTING",
+     "Within the published European Prospective Osteoporosis Study of Vertebral deformities and fractures."
+    ],
+    [
+     "PATIENT SAMPLES",
+     "population-based samples of 10,026 men and women aged over fifty years from fourteen European centres."
+    ],
+    [
+     "OUTCOME MEASURES",
+     "dimensional and dimension-free measures from lateral radiographs of the anatomical characteristics of three lumbar and six thoracic intervertebral discs per subject, retrieved trigonometrically from previous digitisations of vertebral body heights measured twice per subject (after excluding subjects with interval vertebral fractures). Each subject also completed at recruitment a nurse-supervised questionnaire that included questions about self-assessed health (5-point scale) and activities of daily living (3-level, 12-point scale)."
+    ],
+    [
+     "METHODS",
+     "Each participant had two interval lateral radiographs of the thoracic and lumbar spine. Six thoracic discs between thoracic vertebra (T) 4 and T9 and three lumbar discs between L1 and L4 were measured. Disc dimensions were adjusted for magnification when tube-film distance was known. Associations were evaluated between anatomical disc characteristics and the self-reported health outcomes quality of life and activities of daily living."
+    ],
+    [
+     "RESULTS",
+     "After adjustment for magnification, there were large variations between populations (as well as between participants) in the disc dimensions anterior, mid- and posterior disc height as well as width. The calculated dimension-free disc indices aspect ratio, wedge angle and convexity also varied significantly between countries as well as between subjects. Indices of spine sinuosity (curvature in the AP plane) calculated separately for discs and vertebrae also varied between countries; whereas sex had smaller effects on sinuosity after allowing for differences in body size between men and women. In contrast to vertebral fractures, none of these dimension-free vertebral disc indices was significantly associated with self-assessed quality of life or activities of daily living in men and women, even when restricted to those over 65 years of age."
+    ],
+    [
+     "CONCLUSIONS",
+     "These data showed substantial variations across the continent in the geometric characteristics of the inter-vertebral discs that have implications for future study design. These variations associated more with geographic location than with sex or age. Variations in radiological disc anatomy had no significant statistical associations with two widely used health indices in those over (or under) 65 years."
+    ],
+    [
+     "ADVANCES IN KNOWLEDGE",
+     "This is the first large scale descriptive population-based multi-centre anatomical study of admittedly simplified European intervertebral disc anatomy. Its main implications are that the dimensional measures studied vary geographically and (within the ranges commonly encountered) are not common determinants of disability in older people. Nevertheless, for future anatomical case-control studies of intervertebral disc disease, it would be wise to recruit controls who are geographically local to cases to avoid statistical confounding."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42365740/",
+   "doi": "10.1016/j.ejrad.2026.112755",
+   "slot": "R",
+   "ko": "배경: 유럽 50세 이상 성인을 대상으로 흉추 및 요추 추간판(intervertebral disc)의 해부학적 크기 변이가 장애나 질환과 갖는 연관성을 기록하고자 했다.\n방법: 유럽 14개 센터에서 모집된 50세 이상 남녀 10,026명을 대상으로 흉추 6개와 요추 3개의 측면 방사선 촬영을 통해 추간판 치수를 측정하고, 설문지를 통한 건강 및 일상생활 수행 능력을 평가했다.\n결과: 추간판의 크기와 형태 지수는 국가 및 개인 간에 큰 차이를 보였으나, 척추 골절과 달리 이러한 추간판 형태 지수는 남녀 모두에서 자가 평가된 삶의 질이나 일상생활 수행 능력과 통계적으로 유의한 연관성이 없었다.\n결론: 추간판의 기하학적 특성은 성별이나 연령보다 지역적 위치에 따라 더 큰 차이를 보였으며 방사선학적 추간판 해부학 변이는 고령자의 건강 지표와 유의한 연관성이 없어 향후 연구 시 지역적 대조군 설정이 중요하다."
+  },
+  {
+   "id": "pmid:42826409",
+   "title": "Factors associated with gait recovery following surgery for degenerative cervical myelopathy.",
+   "journal": "J Neurosurg Spine",
+   "year": "2026",
+   "authors": "Darabi H, Arora H, Wilcox JT et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "The objective was to quantify perioperative gait spatiotemporal parameters (STPs) in patients with degenerative cervical myelopathy (DCM) and to identify baseline predictors of gait recovery."
+    ],
+    [
+     "METHODS",
+     "This study evaluated a prospective observational cohort at a single academic center. Participants with DCM (n = 59) and non-DCM controls with cervical radiculopathy (n = 13) completed GAITRite walkway assessments at baseline, 6 months, and 12 months after standard-of-care treatments including surgery. STPs included gait speed, step/stride length, cadence, double support time, stride width, and Enhanced Gait Variability Index (eGVI). Relationships between STPs and common clinical scales, including the modified Japanese Orthopaedic Association lower extremity (mJOA-LE) subscore, Nurick grade, and Neck Disability Index (NDI), were evaluated with the Spearman ρ test. The Welch/Wilcoxon tests and linear mixed-effects models were used for between-group and longitudinal comparisons, respectively. Multivariable linear regression modeling was performed to evaluate independent predictors of gait recovery at last follow-up, including age, baseline STPs, mJOA-LE score, and Nurick grade."
+    ],
+    [
+     "RESULTS",
+     "At baseline, subjects with DCM demonstrated a distinct gait phenotype as compared to controls, characterized by significantly reduced gait speed (median [IQR] 83.1 [50.4-101.4] vs 105.1 [91.0-118.1] cm/sec, p = 0.003), shorter step length (51.7 [37.8-60.5] vs 59.1 [56.4-65.4] cm, p = 0.007), and shorter stride length (103.5 [75.1-120.3] vs 118.4 [113.0-130.4] cm, p = 0.006). Subjects with DCM also exhibited greater double support time (36.8% [32.7%-47.1%] vs 34.1% [30.8%-36.1%], p = 0.040) and lower cadence (95.1 [76.7-104.7] vs 103.7 [98.0-114.7] steps/min, p = 0.014). In contrast to NDI, mJOA-LE and Nurick scores showed significant correlations with STPs. After surgery, most STPs improved at 6 months and largely plateaued by 12 months. In multivariable models, the baseline value of each STP was the strongest predictor of change at last follow-up (all p < 0.01), with poorer baseline spatiotemporal performance predictive of greater interval recovery. Older age independently attenuated gains in gait speed and step/stride length (p ≤ 0.04). Baseline mJOA-LE and Nurick scores were not independent predictors of recovery after adjustment."
+    ],
+    [
+     "CONCLUSIONS",
+     "DCM is characterized by a slower and unstable gait with shorter stride lengths that significantly improves by 6 months after surgery and then plateaus. Baseline STPs track disease severity and postoperative gait recovery. Recovery magnitude depends primarily on baseline spatiotemporal performance and is attenuated by age, supporting the use of STPs and age-based stratification for prognostication."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42826409/",
+   "doi": "10.3171/2026.4.SPINE2610",
+   "slot": "SS",
+   "ko": "배경: 퇴행성 경추 척수증(DCM, degenerative cervical myelopathy) 환자의 수술 전후 보행 시공간 변인(STPs)을 정량화하고, 보행 회복을 예측하는 기저 요인을 파악하고자 했다.\n방법: 단일 대학 병원의 전향적 관찰 코호트를 대상으로 DCM 환자 59명과 경추 신경근병증 대조군 13명을 평가했으며, GAITRite 보행 검사를 기저 시점, 수술 후 6개월 및 12개월에 시행하고 다변수 선형 회귀 분석 등을 수행했다.\n결과: 수술 후 대부분의 보행 변인은 6개월째에 향상되고 12개월째에 정체되었으며, 기저 시점의 나쁜 보행 성능(보행 속도 감소, 보조 지지 시간 증가 등)은 더 큰 회복을 예측하는 가장 강력한 요인이었고 고령은 보행 회복을 독립적으로 저해했다.\n결론: DCM 환자의 보행 이상은 수술 후 6개월까지 유의하게 개선된 후 정체되며, 수술 후 보행 회복 예측을 위해 보행 시공간 변인(STPs)의 활용과 연령별 층화가 지지된다."
+  },
+  {
+   "id": "doi:10.1055/s-0046-1829341",
+   "title": "Unilateral Approach for Bilateral Lumbar Disc Herniation: A Tissue-Preserving Technique",
+   "journal": "Arquivos Brasileiros de Neurocirurgia: Brazilian Neurosurgery",
+   "year": "2026",
+   "authors": "Salih O, Durmaz S, Ozdemir B et al.",
+   "abstract": [
+    [
+     "",
+     "Minimally-invasive techniques are increasingly preferred for lumbar discectomy. To evaluate the feasibility and clinical outcomes of a tissue-preserving unilateral approach for managing bilateral lumbar disc herniation. We conducted a retrospective review of two patients who underwent bilateral root decompression via a single unilateral portal. The surgical technique focused on “over-the-top” decompression to address the contralateral side while minimizing structural disruption. Both patients were discharged on the first postoperative day without neurological deficits or residual pain. At the 1-year follow-up, both remained asymptomatic with no reported complications or recurrence. The unilateral approach for bilateral lumbar discectomy effectively preserves the spine's midline structures and enhances postoperative contralateral stability. This technique offers a viable alternative to traditional bilateral approaches, potentially reducing tissue trauma and surgical morbidity in patients presenting with bilateral radiculopathy."
+    ]
+   ],
+   "url": "https://doi.org/10.1055/s-0046-1829341",
+   "doi": "10.1055/s-0046-1829341",
+   "src": "Arquivos Brasileiros de Neurocirurgia",
+   "slot": "NE",
+   "ko": "배경: 양측성 요추 추간판 탈출증(bilateral lumbar disc herniation) 치료를 위해 조직 보존적인 단일 측면 접근법(unilateral approach)의 타당성과 임상적 결과를 평가하고자 했다.\n방법: 단일 측면 통로를 통해 양측 신경근 감압술을 받은 환자 2명을 대상으로 후향적 검토를 시행했다.\n결과: 두 환자 모두 신경학적 결손이나 잔류 통증 없이 수술 후 첫째 날에 퇴원했고, 1년 추시 관찰에서 합병증이나 재발 없이 무증상 상태를 유지했다.\n결론: 이 기법은 척추의 정중앙 구조를 효과적으로 보존하고 반대측 안정성을 향상시키며, 전통적인 양측성 접근법의 대안이 될 수 있다."
+  },
+  {
+   "id": "pmid:43108362",
+   "title": "Characteristics of spontaneous electromyographic activity and transcranial motor evoked potential during cervical ossification of the posterior longitudinal ligament surgery: a prospective multicenter observational study.",
+   "journal": "Asian Spine J",
+   "year": "2026",
+   "authors": "Hashimoto J, Kawabata S, Yoshida G et al.",
+   "abstract": [
+    [
+     "STUDY DESIGN",
+     "Multicenter, prospective, observational study."
+    ],
+    [
+     "PURPOSE",
+     "To identify high-risk surgical maneuvers by analyzing the timing and patterns of spontaneous electromyographic activity (sEMG) during cervical ossification of the posterior longitudinal ligament (OPLL) surgery."
+    ],
+    [
+     "OVERVIEW OF LITERATURE",
+     "sEMG is an intraoperative neurophysiological monitoring modality that can detect neural irritation immediately and provide feedback to the surgeon. Although the usefulness of sEMG has been reported, when and how it occurs remains poorly understood."
+    ],
+    [
+     "METHODS",
+     "We examined 126 patients who underwent anterior decompression and fusion (ADF), laminoplasty, and posterior decompression and fusion (PDF) for cervical OPLL at 16 institutions. The timing and incidence of sEMG and transcranial motor evoked potential (Tc-MEP) alerts were investigated. We also examined the accuracy of each modality for postoperative paralysis and the characteristics that predict paralysis. Risk factors for sEMG occurrence were determined using multivariate logistic regression analysis."
+    ],
+    [
+     "RESULTS",
+     "sEMG alerts occurred in 72% of all cases. Although sEMG alerts were significantly more frequent during ADF (88%) and PDF (74%) than during laminoplasty (43%), no single variable remained independently associated with sEMG occurrence in the multivariable model. sEMG alerts occurred most frequently during decompression in ADF (88%) and PDF (45%) and during lamina excavation in laminoplasty (33%). The sensitivity, specificity, positive predictive value, and negative predictive value were 100%, 29%, 5.5%, and 100% in sEMG; 100%, 87%, 25%, and 100% in Tc-MEP; and 100%, 89%, 29%, and 100% in combined Tc-MEP and sEMG, respectively. Although acute C5 palsy was associated with a significant reduction in Tc-MEP amplitude, the sEMG waveform characteristics (amplitude, frequency, or duration) did not predict paralysis."
+    ],
+    [
+     "CONCLUSIONS",
+     "sEMG alerts occurred frequently during high-risk maneuvers across surgical approaches for cervical OPLL. Although sEMG alone has limited predictive value for postoperative paralysis, it serves as a sensitive, real-time cautionary signal. Combining sEMG and Tc-MEP may improve intraoperative safety during complex cervical procedures."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43108362/",
+   "doi": "10.31616/asj.2026.0071",
+   "slot": "SE",
+   "ko": "배경: 경추 후종인대골화증(OPLL) 수술 중 발생하는 자발적 근전도(sEMG)의 발생 양상과 시기를 분석하여 고위험 수술 조작을 파악하고자 했다.\n방법: 16개 기관에서 경추 후종인대골화증으로 전방 감압 유합술(ADF), 후궁 성형술, 후방 감압 유합술(PDF)을 받은 환자 126명을 대상으로 sEMG와 경두개 운동유발전위(Tc-MEP)의 발생 빈도 및 진단 정확도를 전향적으로 관찰했다.\n결과: sEMG 경고는 전체의 72%에서 발생했으며, ADF(88%)와 PDF(74%)에서 후궁 성형술(43%)보다 빈번했고, sEMG 단독으로는 마비 예측력이 낮았으나 Tc-MEP와 병용 시 진단 정확도가 향상되었다.\n결론: sEMG는 수술 중 실시간 주의 신호로서 민감도가 높으므로, 복잡한 경추 수술 시 Tc-MEP와 병용하여 수술 안전성을 높이는 것이 권장된다."
+  },
+  {
+   "id": "pmid:42980789",
+   "title": "Guillain-Barré syndrome following spinal surgery: a systematic review and patient-level synthesis to inform early clinical recognition.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Yang Q, Tang J, Tang P et al.",
+   "abstract": [
+    [
+     "PURPOSE",
+     "To characterize the timing and clinical features of Guillain-Barré syndrome (GBS) reported after spinal surgery and identify recognition features supporting earlier parallel neurological assessment."
+    ],
+    [
+     "METHODS",
+     "We searched nine databases from inception through July 2026 without language restrictions. Eligible case reports and case series underwent descriptive patient-level synthesis, excluding aggregate-only data. The review was registered in PROSPERO (CRD420261486014)."
+    ],
+    [
+     "RESULTS",
+     "Fifty-one reports were included: 50 contributed 61 unique patients, and one aggregate-only series described 20 patients. Among 56 patients with quantifiable symptom onset, the median was 7.5 days (interquartile range, 5.0-12.0); 51 (91.1%) developed symptoms within 14 days."
+    ],
+    [
+     "CONCLUSION",
+     "Progressive deficits inadequately explained by structural findings, particularly with hyporeflexia or areflexia, should prompt parallel neurological assessment while remediable surgical causes are evaluated. The case-based evidence cannot establish incidence or causality, and the proposed framework requires prospective validation."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42980789/",
+   "doi": "10.1007/s00586-026-10494-2",
+   "slot": "SS",
+   "ko": "배경: 척추 수술 후 발생하는 길랑-바레 증후군(Guillain-Barré syndrome, GBS)의 임상적 특징과 발현 시기를 파악하여 조기 진단을 위한 지표를 마련하고자 했다.\n방법: 9개 데이터베이스를 통해 수집된 증례 보고 및 증례군 연구를 대상으로 환자 수준의 체계적 문헌 고찰을 수행했다.\n결과: 총 61명의 환자 중 51명(91.1%)이 수술 후 14일 이내에 증상이 발현되었으며, 증상 발현까지의 중앙값은 7.5일(사분위 범위 5.0-12.0일)이었다.\n결론: 수술 부위의 구조적 문제로 설명되지 않는 진행성 신경학적 결손과 반사 저하 또는 소실이 나타날 경우, 즉각적인 신경학적 평가를 병행해야 한다."
+  },
+  {
+   "id": "pmid:42953881",
+   "title": "Endoscopic versus non-endoscopic decompression for degenerative lumbar spinal stenosis in adults: a systematic review and meta-analysis of randomised trials.",
+   "journal": "Orthop Rev (Pavia)",
+   "year": "2026",
+   "authors": "Pammi S, Jayaram J, Rajan P et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Endoscopic decompression may reduce morbidity, but sustained benefits over non-endoscopic surgery remain uncertain."
+    ],
+    [
+     "OBJECTIVE",
+     "To assess disability, pain and harms in adult randomised comparisons of decompression without fusion."
+    ],
+    [
+     "METHODS",
+     "MEDLINE, Embase, CINAHL and the Cochrane Library were searched on 23 September 2026. English-language adult randomised trials comparing endoscopic and non-endoscopic decompression without fusion were eligible. Two reviewers independently selected studies and extracted data. Bias and certainty were assessed with the revised Cochrane risk-of-bias tool and the Grading of Recommendations Assessment, Development and Evaluation approach. Compatible estimates used random-effects models with modified Hartung-Knapp intervals. Registration and scope changes were retrospective (Open Science Framework: https://osf.io/qb9a6/). The review received no funding."
+    ],
+    [
+     "RESULTS",
+     "Sixteen reports described 12 trials allocating 1,212 participants. The protocol-planned 12-month Oswestry Disability Index analysis included four trials (302 participants): mean difference -4.54 points (95% confidence interval -5.95 to -3.13). Zhang F supplied 95.1% of the weight and had reporting concerns. The post hoc sensitivity without that trial included three microscopic comparisons (234 participants): -3.74 (-12.30 to 4.81; low certainty). Six-month disability and exploratory pain analyses were similarly sensitive or uncertain. Nine trials reported 23 durotomies (risk ratio 0.61, 95% confidence interval 0.23 to 1.59; very low certainty). Inconsistent measurement limited blood-loss and reoperation comparisons."
+    ],
+    [
+     "CONCLUSION",
+     "Endoscopic decompression has not shown a reliable sustained advantage in disability, pain or safety. The small pooled disability benefit depended heavily on one trial with reporting concerns. Procedure selection should consider the required decompression and surgical expertise; these findings do not establish equivalent safety."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42953881/",
+   "doi": "10.52965/001c.172721",
+   "slot": "OE",
+   "ko": "배경: 퇴행성 요추관 협착증(Degenerative lumbar spinal stenosis) 환자에서 내시경 감압술이 비내시경 수술 대비 장기적인 이점이 있는지 불확실하여 이를 평가하고자 했다.\n방법: 내시경 및 비내시경 감압술을 비교한 성인 무작위 대조 시험 12건(총 1,212명)을 대상으로 체계적 문헌고찰 및 메타분석을 수행했다.\n결과: 12개월 오스웨스트리 장애 지수(Oswestry Disability Index) 분석에서 내시경 수술이 통계적으로 유의한 이점을 보였으나, 특정 연구를 제외한 민감도 분석에서는 유의성이 사라졌으며 합병증(경막 파열 등)의 안전성 근거도 매우 낮았다.\n결론: 내시경 감압술이 장애 개선, 통증 완화, 안전성 측면에서 비내시경 수술보다 확실한 우위를 점한다고 보기 어려우므로, 수술법 선택 시 술자의 숙련도와 해부학적 필요성을 종합적으로 고려해야 한다."
+  },
+  {
+   "id": "pmid:42974825",
+   "title": "Management of aspirin in lumbar fusion: a systematic review and meta-analysis.",
+   "journal": "J Neurosurg Sci",
+   "year": "2026",
+   "authors": "DI Cosmo L, Barak EF, Pellicanò F et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "The perioperative management of acetylsalicylic acid (ASA) in spine surgery remains a daily clinical dilemma. While ASA discontinuation is traditionally recommended to minimize bleeding risk, cessation may expose patients with cardiovascular comorbidities to thromboembolic complications. In the absence of clear evidence-based guidelines, neurosurgeons frequently rely on institutional practices or personal judgment."
+    ],
+    [
+     "METHODS",
+     "Following PRISMA guidelines, PubMed, EMBASE, Scopus, and Cochrane databases were searched for studies published from January 2000 to September 2025 comparing perioperative ASA use versus no ASA in adult lumbar fusion surgery. Random-effects models calculated mean differences (MD) with 95% confidence intervals (CI). Risk of bias was assessed using ROBINS-I."
+    ],
+    [
+     "RESULTS",
+     "Four observational studies including 700 patients (316 ASA, 384 controls) were analyzed. ASA continuation or discontinuation did not significantly affect intraoperative blood loss (MD 31.29 mL; 95% CI -2.89 to 65.47; P=0.07), postoperative drainage, operative time, or hospital stay. Subgroup analysis stratified by timing of ASA discontinuation (≤3 days vs. ≥7 days) revealed no significant differences within or between subgroups. Complication rates, morbidity, and mortality were comparable across treatment arms."
+    ],
+    [
+     "CONCLUSIONS",
+     "Continuation of low-dose ASA during lumbar fusion does not appear to increase perioperative bleeding, complications, or mortality. Given the potential cardiovascular risks of interruption, discontinuation should be reserved for carefully selected patients following multidisciplinary evaluation and individualized risk assessment. However, the available evidence in this field is limited by retrospective designs and small sample sizes, requiring further high-quality prospective trials to confirm these findings."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42974825/",
+   "doi": "10.23736/S0390-5616.26.06762-7",
+   "slot": "NS",
+   "ko": "배경: 요추 유합술 시 아스피린(ASA) 복용 중단은 출혈 위험을 낮추지만 심혈관 합병증 위험을 높일 수 있어 임상적 의사결정에 어려움이 있다.\n방법: 요추 유합술 환자 700명(아스피린 복용군 316명, 대조군 384명)을 대상으로 아스피린 복용 여부에 따른 수술 전후 결과를 비교한 4개의 관찰 연구를 메타분석했다.\n결과: 아스피린 복용군과 대조군 간의 수술 중 출혈량(MD 31.29 mL, P=0.07), 수술 시간, 입원 기간 및 합병증 발생률에서 유의미한 차이가 없었다.\n결론: 저용량 아스피린 지속 복용이 출혈이나 합병증을 증가시키지 않으므로, 심혈관 위험을 고려해 다학제적 평가를 거쳐 신중하게 복용 지속 여부를 결정해야 한다."
+  },
+  {
+   "id": "pmid:42409205",
+   "title": "Applying an intersectional framework to characterize chronic pain disparities one year following traumatic spinal cord injury.",
+   "journal": "J Pain",
+   "year": "2026",
+   "authors": "Fundaun J, Falasinnu T, Pfyffer D et al.",
+   "abstract": [
+    [
+     "",
+     "Chronic pain affects nearly 70% of individuals following traumatic spinal cord injury (SCI) and is frequently reported as a disabling and undertreated complication. While disparities in SCI recovery are well-documented, evidence in chronic pain remains limited, with prior studies involving smaller cohorts and evaluating isolated social determinants rather than their intersectional contributions. We conducted a retrospective cohort study using the US Spinal Cord Injury Model Systems database, including 3514 adults with traumatic SCI. Exposures were race/ethnicity (non-Hispanic White, non-Hispanic Black), annual income (<$25,000 vs ≥$25,000), and education (high school or less vs higher). Outcomes were pain severity (0-10 numeric rating) and pain interference (SF-12; severe[3-4] vs minimal/moderate[0-2]). Models adjusted for demographic and injury characteristics. Intersectional analyses quantified the combined effects of multiple social disadvantages, and causal mediation analyses estimated average causal mediation effects (ACME). Non-Hispanic Black, lower-income, and lower-education participants had higher pain severity and more frequent severe pain interference than their counterparts (all p<0.0001). Non-Hispanic Black participants, low-income, low-education participants had +2.43 points (95%CI 2.06-2.79) higher pain severity and 2.96-fold (95%CI 2.15-4.07) higher odds of severe pain interference than non-Hispanic White, higher-income, higher-education participants (q<0.0001). Mobility scores, days out-of-the-house, private health insurance, and perceived health status significantly mediated disparities in pain severity (ACME 0.158-0.312) and pain interference (ACME 0.017-0.043; all q<0.001). Chronic pain after traumatic SCI disproportionately affects socially disadvantaged groups. These findings highlight intersectional disparities and identify modifiable mediators as targets for interventions to reduce inequitable pain outcomes following traumatic SCI. PERSPECTIVE: This retrospective multicenter cohort study quantified intersectional disparities in chronic pain one year following spinal cord injury and characterized modifiable individual and structural mediators that account for these inequities."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42409205/",
+   "doi": "10.1016/j.jpain.2026.106371",
+   "slot": "R",
+   "ko": "배경: 외상성 척추손상(SCI) 후 발생하는 만성 통증의 사회적 불평등을 교차성(intersectional) 관점에서 분석하고자 했다.\n방법: 미국 척추손상 모델 시스템 데이터베이스를 활용한 후향적 코호트 연구로, 성인 환자 3,514명을 대상으로 인종, 소득, 교육 수준에 따른 통증 강도와 통증 간섭(pain interference)을 평가했다.\n결과: 흑인, 저소득, 저학력 환자군은 백인, 고소득, 고학력군 대비 통증 강도가 2.43점 높았고(95% CI 2.06-2.79), 심각한 통증 간섭을 겪을 확률이 2.96배 높았다(p<0.0001).\n결론: 외상성 척추손상 후 만성 통증은 사회적 취약 계층에 불균형적으로 나타나며, 이동성 및 의료보험 등 교정 가능한 매개 요인을 통한 중재가 필요하다."
+  }
+ ]
+}
