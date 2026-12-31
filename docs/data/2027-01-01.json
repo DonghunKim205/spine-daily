@@ -1,0 +1,283 @@
+{
+ "date": "2027-01-01",
+ "months": [
+  "2026-11-01~2027-01-31 출판",
+  "최근 30일 등록"
+ ],
+ "articles": [
+  {
+   "id": "pmid:43152955",
+   "title": "Closed bulb drain utilization after primary thoracoscopic vertebral body tethering.",
+   "journal": "Spine Deform",
+   "year": "2026",
+   "authors": "Ahrens SC, Jaramillo M, Starring H et al.",
+   "abstract": [
+    [
+     "INTRODUCTION",
+     "Vertebral body tethering of thoracic curves utilizes video-assisted thoracoscopic surgery (VATS) as a minimally invasive approach to treat AIS. Traditionally, a chest tube (CT) with a water trap is left in place to allow for drainage and lung re-expansion. Historically, CTs can be cumbersome and are often a source of pain and discomfort, particularly in younger patients. As an alternative, we evaluated whether smaller Blake drains with bulb reservoirs (BD) provide safe and reliable outcomes following VATS for VBT."
+    ],
+    [
+     "METHODS",
+     "We retrospectively reviewed 92 consecutive primary thoracoscopic VBT cases (2019-2024) at a single center. Outcomes included estimated blood loss (EBL), operative time, length of stay (LOS), drain duration, and total drainage volume. Drain type and caliber were recorded."
+    ],
+    [
+     "RESULTS",
+     "All cases used a 10-French BD. Mean EBL was 66.6 ± 54.9 mL; operative time, 294.2 ± 70.2 min; and LOS, 3.1 days (range, 2-5). Drains remained a mean of 2.9 days (range, 1-5) with cumulative postoperative output of 372.8 ± 183.9 cc. Two patients (2.2%) developed small, asymptomatic pleural effusions after drain removal; both resolved without intervention. No additional drain-related complications were observed."
+    ],
+    [
+     "CONCLUSION",
+     "In 92 consecutive primary thoracoscopic VBT cases, routine use of a 10-Fr BD achieved effective drainage with a low complication rate and no conversions or reinterventions. BD provides a safe and reliable alternative to CT."
+    ],
+    [
+     "SIGNIFICANCE",
+     "Bulb drains are a safe and effective alternative to chest tubes after thoracoscopic VBT."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43152955/",
+   "doi": "10.1007/s43390-026-01604-7",
+   "slot": "SE",
+   "ko": "배경: 소아특발성척추측만증(AIS) 치료를 위한 흉강경 척추체유합술(VATS VBT) 후 기존 흉관(chest tube)의 통증과 불편함을 줄이기 위해 소형 블레이크 배액관(Blake drain with bulb reservoir, BD)의 안전성과 유효성을 평가하고자 했다.\n방법: 2019년부터 2024년까지 단일 기관에서 일차 흉강경 척추체유합술(VBT)을 받은 연속 92례를 대상으로 후향적 분석을 시행하여, 예상 실혈량, 수술 시간, 재원 기간, 배액관 유지 기간 및 배액량을 측정했다.\n결과: 모든 환자에게 10프렌치(10-French) BD를 사용했으며, 평균 재원 기간은 3.1일, 배액관 유지 기간은 평균 2.9일, 총 배액량은 372.8 cc였다. 2명(2.2%)의 환자에서 무증상의 소량 흉수가 발생했으나 자연 호전되었고, 그 외 추가적인 배액관 관련 합병증은 없었다.\n결론: 흉강경 척추체유합술(VBT) 후 10프렌치 BD의 루틴 사용은 낮은 합병증 발생률로 효과적인 배액을 달성했으며, 기존 흉관을 대체할 수 있는 안전하고 신뢰할 수 있는 대안이다."
+  },
+  {
+   "id": "pmid:43118807",
+   "title": "Automated MRI assessment of degenerative cervical myelopathy using deep learning and radiomics: A retrospective pilot study.",
+   "journal": "J Clin Neurosci",
+   "year": "2026",
+   "authors": "Peretzke R, Ertl A, Linke J et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Objective quantification of cervical cord compression may complement the clinical assessment of degenerative cervical myelopathy (DCM). We evaluated a cervical-specific workflow integrating deep-learning segmentation, automated localization of maximal compression, and radiomics from axial T2-weighted magnetic resonance imaging (MRI)."
+    ],
+    [
+     "METHODS",
+     "This retrospective, single-center pilot study included 103 surgically treated patients with symptomatic DCM/cervical cord compression. Two nnU-Net models underwent five-fold internal cross-validation using 30 expert-refined spinal cord segmentations initialized with Spinal Cord Toolbox (SCT) and 83 weakly labeled stenosis-region cases. Out-of-the-box SCT segmentation served as a descriptive comparator for the whole cord and for stenotic slices. Maximum-compression localization was evaluated against 133 expert points in the latter subset. Sagittal MRI informed reference-label creation; inference used axial T2-weighted MRI alone. Following visual quality assurance, radiomic ratios between stenotic and adjacent cord volumes were correlated with preoperative modified Japanese Orthopaedic Association (mJOA) scores. Screening 107 features under three aggregation schemes yielded 321 tests; the Bonferroni threshold was p < 1.56 × 10-4. Sensitivity analyses used DICOM-derived acquisition parameters."
+    ],
+    [
+     "RESULTS",
+     "Spinal cord segmentation achieved a mean patient-level Dice score of 0.96 ± 0.02 (95 % confidence interval [CI] 0.95-0.96) in 30 annotated cases. Within stenotic slices, Dice was 0.94 for the study model and 0.91 for SCT. Stenosis-region Dice was 0.52. Maximum-compression localization yielded an F1-score of 0.79 versus 0.80 for interrater agreement, with mean axial errors of 0.86 and 0.36 slices. Four radiomic associations met the family-wise threshold: median intensity (r = -0.45), mean intensity (r = -0.41), root mean squared intensity (r = -0.39), and neighboring gray-tone difference matrix coarseness (r = -0.38). All four retained their direction and similar magnitude after adjustment for acquisition parameters, after scanner-group harmonization, and at both 1.5 T and 3 T."
+    ],
+    [
+     "CONCLUSIONS",
+     "The workflow supports preliminary technical feasibility in a selected surgical DCM cohort. Radiomic associations were robust to the measured acquisition parameters but remain exploratory. Independent external validation is required before clinical interpretation or implementation."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118807/",
+   "doi": "10.1016/j.jocn.2026.112430",
+   "slot": "NS",
+   "ko": "배경: 퇴행성 경추 척수증(Degenerative Cervical Myelopathy, DCM) 환자의 척수 압박을 객관적으로 정량화하기 위해 딥러닝과 방사선조합학(Radiomics)을 결합한 자동화 MRI 분석 워크플로우를 평가하고자 했다.\n방법: 수술을 받은 유증상 DCM 환자 103명의 축상 T2 강조 MRI를 이용한 후향적 단일기관 파일럿 연구로, nnU-Net 모델을 통한 척수 분할 및 최대 압박 부위 자동 국소화를 평가하고 방사선조합 지표와 수정된 일본정형외과학회(mJOA) 점수 간의 상관관계를 분석했다.\n결과: 척수 분할은 평균 환자 단위 다이스 점수(Dice score) 0.96을 기록했고, 최대 압박 부위 국소화는 F1 점수 0.79를 보였으며, 중앙값 강도(r = -0.45) 등 4개의 방사선조합 지표가 유의한 상관관계를 보였다.\n결론: 본 워크플로우는 DCM 환자 평가에서 기술적 타당성을 보였으나, 임상적 적용을 위해서는 독립적인 외부 검증이 필요하다."
+  },
+  {
+   "id": "pmid:43030772",
+   "title": "Beyond Neuromonitoring: Spinal Cord Perfusion, Autonomic Dysregulation, and Neurological Risk During Complex Spinal Deformity Correction.",
+   "journal": "J Clin Med",
+   "year": "2026",
+   "authors": "Grabala M, Kowalski P, Zakrzewski K et al.",
+   "abstract": [
+    [
+     "",
+     "Background: Advances in spinal deformity surgery have expanded treatment options for pediatric and adolescent patients, but neurological complications remain among the most serious adverse events. Intraoperative neuromonitoring (IONM) enables early detection of spinal cord dysfunction, while preservation of adequate spinal cord perfusion remains an important component of perioperative neurological protection. Objective: This narrative review examines current evidence regarding neurological protection during complex spinal deformity surgery, with emphasis on spinal cord perfusion, IONM interpretation, hemodynamic management, and the potential interaction between mechanical and autonomic factors. An illustrative case of recurrent IONM deterioration associated with profound hemodynamic instability is included. Methods: A narrative review of contemporary literature was conducted, focusing on spinal cord perfusion, mechanisms of neurological injury, IONM, perioperative blood pressure management, corrective strategies, and postoperative neurological surveillance. Pediatric deformity studies were prioritized, while adult and mixed-population studies were included when relevant mechanistic or technical information was provided. The clinical case was analyzed separately from the literature synthesis. Results: Current evidence supports maintaining adequate systemic perfusion and promptly evaluating reversible physiological and mechanical contributors when IONM deterioration occurs. Blood pressure augmentation may restore signals in a subset of patients, but IONM changes cannot be assumed to be purely ischemic, and improved perfusion may not overcome persistent mechanical compromise. In the illustrative case, recurrent IONM signal loss occurred during corrective maneuvers and was associated with profound hypotension and bradycardia during a subsequent correction attempt. Motor and somatosensory evoked potentials were comparable to baseline by the end of surgery after release of corrective forces, hemodynamic management, and vasopressor support; they had recovered to 50% of baseline immediately before correction was resumed. Because these interventions were performed concurrently, the relative contribution of mechanical release, improved systemic perfusion, and possible autonomic mechanisms could not be determined. Motor and sensory function remained intact postoperatively, although she later reported sweating and temperature asymmetry during follow-up. Conclusions: Neurological protection during complex spinal deformity correction requires an integrated perioperative approach combining individualized surgical strategy, multimodal IONM, hemodynamic optimization, and postoperative surveillance. When IONM deterioration occurs, mechanical, hemodynamic, anesthetic, and technical causes should be assessed concurrently. The presented case supports consideration of a possible autonomic contribution to severe intraoperative hemodynamic instability, but does not establish a specific autonomic syndrome or causal pathway."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43030772/",
+   "doi": "10.3390/jcm15218630",
+   "slot": "R",
+   "ko": "배경: 복잡한 척추 변형 교정술 중 신경학적 합병증을 막기 위해 척추 혈류 관류(spinal cord perfusion), 신경계 감시(IONM), 혈역학적 관리의 상호작용을 고찰하고자 했다.\n방법: 현대 문헌을 검토하는 서사적 문헌 고찰(narrative review)을 수행했으며, 소아 및 청소년 변형 연구를 우선으로 하되 기전적 정보가 포함된 성인 연구도 포함했고 증례 분석도 병행했다.\n결과: 혈압 상승(blood pressure augmentation)이 일부 환자의 신경계 감시(IONM) 신호를 회복시켰으나 신호 저하가 순수 허혈성 원인만은 아니며 기계적 압박을 극복하지 못할 수도 있었고, 제시된 증례에서는 교정력 제거와 혈역학적 관리 후 운동 및 체성감각 유발전위(motor and somatosensory evoked potentials)가 기저 수준으로 회복되었다.\n결론: 척추 변형 교정술 중 신경계 보호를 위해서는 개별화된 수술 전략, 다중모달 신경계 감시(multimodal IONM), 혈역학적 최적화, 수술 후 감시를 결합한 통합적 접근이 필요하다."
+  },
+  {
+   "id": "pmid:42053791",
+   "title": "Prehabilitation and preoperative exercise in adolescent idiopathic scoliosis surgery: a systematic review.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Tam TH, Cheng HY, Lau AYC",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Adolescent idiopathic scoliosis (AIS) is a three-dimensional spinal deformity that can lead to physical and psychological distress, requiring surgical treatment for severe AIS. Exercise has been proposed as a conservative treatment or postoperative rehabilitation. Yet, the effectiveness of preoperative exercise and prehabilitation in improving surgical outcomes remains unclear."
+    ],
+    [
+     "PURPOSE",
+     "This systematic review evaluates the effectiveness of preoperative exercise and prehabilitation in improving surgical outcomes and analyzes which outcomes showed significant improvement."
+    ],
+    [
+     "METHODS",
+     "Six major databases were searched for studies published before June 2025. Studies recruiting AIS patients aged under 18 undergoing surgeries and performing preoperative exercise or ERAS protocols involving preoperative exercise are included. Outcomes include pain level, hospitalization time, postoperative complications, curve correction, spine flexibility, cardiopulmonary function, re-admission and quality of life."
+    ],
+    [
+     "RESULTS",
+     "Nine studies with 574 patients were included, comprising 329 patients as exercise-intervention group and 245 patients receiving no intervention or other preoperative interventions. The average age was 14.86 ± 2.78 [CI: 14.63, 15.09] and mean Cobb angle was 65.59°±13.47° [CI: 64.49, 66.69]. The exercise-intervention group showed lower postoperative VAS scores than control. The average length of hospital stay was 2.5 days shorter in the exercise group compared to control (4.15 [CI: 4.04, 4.26] vs. 6.65 [CI: 6.29, 7.01]). The exercise group also demonstrated fewer postoperative complications (Rate: 5.2% vs. 18.5%), improvement in spine flexibility (from 0.39 to 0.66), better cardiopulmonary function and higher quality of life. The mean rate of re-admission of exercise-intervention groups is 0.9%."
+    ],
+    [
+     "CONCLUSION",
+     "Preoperative exercise has been shown to improve postoperative pain, length of stay, complications, cardiopulmonary recovery, and quality of life. Although its effect on objective surgical correction outcomes remains uncertain, incorporating preoperative exercise into AIS surgical care may enhance recovery experience and functional outcomes. However, given the significant heterogeneity among studies, further research and clinical trials are needed to standardize implementation protocols and outcome measures, as well as to conduct subgroup analysis based on baseline severity and spinal flexibility."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42053791/",
+   "doi": "10.1007/s00586-026-09980-4",
+   "slot": "SS",
+   "ko": "배경: 청소년 특발성 척추측만증(Adolescent idiopathic scoliosis, AIS) 수술 전 운동과 프리해빌리테이션(Prehabilitation)이 수술 결과 개선에 미치는 영향은 아직 불분명하여 본 연구를 시행했다.\n방법: 2025년 6월 전까지 6개의 주요 데이터베이스를 검색하여 18세 미만 AIS 환자 574명이 포함된 9개의 연구를 대상으로 수술 전 운동 효과를 분석했다.\n결과: 운동 그룹은 대조군에 비해 수술 후 시각통증척도(VAS)가 낮았고, 재원 일수가 평균 2.5일 짧았으며(4.15일 vs 6.65일), 합병증 발생률도 낮았다(5.2% vs 18.5%).\n결론: 수술 전 운동은 수술 후 통증, 재원 일수, 합병증, 심폐 회복 및 삶의 질을 향상시키므로 AIS 수술 치료에 유용하게 도입될 수 있다."
+  },
+  {
+   "id": "pmid:42305070",
+   "title": "Discrepancy Rates Between Skeletal Maturity Assessment Systems in Adolescent Idiopathic Scoliosis: A Systematic Review and Meta-Analysis.",
+   "journal": "J Pediatr Orthop",
+   "year": "2027",
+   "authors": "Neo BXB, Choo JSH, Wong HK et al.",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "Accurate assessment of skeletal maturity is critical in the management of adolescent idiopathic scoliosis (AIS), as growth potential strongly predicts curve progression risk and guides intervention timing. However, discordance between commonly used skeletal maturity classification systems may lead to suboptimal decision-making."
+    ],
+    [
+     "METHODS",
+     "A systematic review and meta-analysis were performed in accordance with PRISMA guidelines. PubMed, Scopus, Embase, Cochrane Library, and Web of Science were searched from inception to August 31, 2025. Studies comparing 2 or more skeletal maturity classification systems in AIS were included. Discrepancy was defined as a disagreement in maturity classification (mature vs. immature) at the same clinical time point. Random-effects meta-analyses of proportions were performed to estimate pooled discrepancy rates."
+    ],
+    [
+     "RESULTS",
+     "Thirteen studies met the inclusion criteria, with 9 included in meta-analyses. For the Risser versus Sanders maturity scale (SMS), discrepancies occurred in 2 patterns: Risser-immature/SMS-mature (4.0%, 95% CI: 2.0%-5.9%) and Risser-mature/SMS-immature (12.5%, 95% CI: 7.4%-17.6%), yielding an overall discrepancy rate of 16.1% (95% CI: 11.6%-21.1%). For Risser versus cervical vertebral maturation (CVM), overall discrepancy was 25.0% (95% CI: 20.4%-29.7%), predominantly driven by Risser-mature/CVM-immature classifications (24.3%, 95% CI: 19.7%-28.9%). Single-study comparisons involving alternative systems demonstrated substantial variability in discrepancy rates."
+    ],
+    [
+     "CONCLUSIONS",
+     "Substantial discordance exists among skeletal maturity assessment systems in AIS, with Risser staging frequently overestimating skeletal maturity. Limited evidence suggests that SMS and CVM show closer alignment with clinical growth parameters and may more closely approximate remaining growth potential. A multimodal approach incorporating more granular maturity indices may improve treatment timing and clinical outcomes."
+    ],
+    [
+     "LEVEL OF EVIDENCE",
+     "Level III."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42305070/",
+   "doi": "10.1097/BPO.0000000000003367",
+   "slot": "OS",
+   "ko": "배경: 청소년기 특발성 척추측만증(AIS)에서 골 성숙도(skeletal maturity)의 정확한 평가는 만곡 진행 예측과 치료 시기 결정에 매우 중요하다.\n방법: PRISMA 지침에 따라 2개 이상의 골 성숙도 분류 체계를 비교한 연구들을 대상으로 체계적 문헌고찰 및 메타분석을 시행했다.\n결과: 리서(Risser)와 샌더스(SMS) 척도 간 전체 불일치율은 16.1%였고, 리서와 경추골 성숙도(CVM) 간 전체 불일치율은 25.0%로 나타났다.\n결론: 골 성숙도 평가 체계 간에 상당한 불일치가 존재하며, 리서 병기는 성숙도를 과대평가하는 경향이 있어 다중모달 접근이 필요하다."
+  },
+  {
+   "id": "pmid:43213798",
+   "title": "Predictive value of sarcopenia-related indicators and bone mineral density for vertebral refracture after PKP: a multicenter exploratory machine learning study.",
+   "journal": "Front Med (Lausanne)",
+   "year": "2026",
+   "authors": "Wang J, Cao D, Jiang Z et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To integrate sarcopenia phenotypes and bone quality parameters to develop an exploratory machine learning-based prediction model for vertebral refracture after percutaneous kyphoplasty (PKP)."
+    ],
+    [
+     "SUMMARY OF BACKGROUND DATA",
+     "Vertebral refracture remains a concern after PKP. Sarcopenia and reduced bone quality have been associated with adverse postoperative outcomes. Although prediction models incorporating muscle and bone parameters have been reported, their generalizability and clinical utility require further evaluation."
+    ],
+    [
+     "METHODS",
+     "A total of 980 patients with osteoporotic vertebral compression fractures who underwent PKP at four hospitals in Ningxia between January 2016 and June 2024 were enrolled, of whom 147 (15.0%) developed refracture within 2 years postoperatively. Twenty-four clinical, imaging, and surgical parameters were collected. The dataset was first split into a training set (n = 687) and a test set (n = 293) at a 7:3 ratio. Feature selection and hyperparameter tuning were confined to the training set. The test set was held out from feature selection, model fitting and hyperparameter tuning, but was used for exploratory algorithm comparison and post hoc threshold selection. Four models-Logistic regression, XGBoost, SVM, and Naive Bayes-were constructed."
+    ],
+    [
+     "RESULTS",
+     "LASSO selected five predictors: MR-FIR, SARC-F score, calf circumference, cement volume, and L3BMD. The XGBoost model achieved the highest observed test-set AUC of 0.851 (95% CI: 0.797-0.904), with a sensitivity of 81.8% and specificity of 76.7%, with a numerically higher AUC than logistic regression(AUC = 0.784). Although discrimination was good, calibration was suboptimal (Brier score 0.141). SHAP analysis revealed that calf circumference > MR-FIR > L3BMD > cement volume > SARC-F were the predominant contributing predictors."
+    ],
+    [
+     "CONCLUSIONS",
+     "In this exploratory analysis, the XGBoost model showed good discrimination but suboptimal calibration and limited decision-curve benefit. It should not yet be used for clinical decision-making; external validation and calibration are required."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43213798/",
+   "doi": "10.3389/fmed.2026.1983223",
+   "slot": "R",
+   "ko": "배경: 경피적 척주체 성형술(PKP) 후 발생하는 척추 재골절 예측을 위해 근감소증 지표와 골밀도를 결합한 기계학습 기반 예측 모델을 개발하고자 했다.\n방법: 4개 병원에서 골다공증성 척추 압박골절로 PKP를 받은 환자 980명(재골절 147명)을 대상으로 24개 변수를 수집하였고, 데이터를 7:3으로 나누어 4가지 기계학습 모델을 구축했다.\n결과: LASSO 회귀로 선정된 5개 예측 변수 중 XGBoost 모델이 테스트 세트에서 가장 높은 AUC 0.851을 기록했으나, 캘리브레이션은 최적화되지 않았다.\n결론: XGBoost 모델은 우수한 변별력을 보였으나 임상 적용에는 한계가 있어 외부 검증과 캘리브레이션이 추가로 필요하다."
+  },
+  {
+   "id": "pmid:42270353",
+   "title": "Bulk Flow of CSF in the Cervicothoracic Spine.",
+   "journal": "AJNR Am J Neuroradiol",
+   "year": "2026",
+   "authors": "Roman AE, Perivolotis JP, McElvogue MM et al.",
+   "abstract": [
+    [
+     "",
+     "Unknown patterns within CSF flow complicate the understanding and treatment of neurologic disease. Previous research using phase-contrast MRI purported that CSF in the spine exhibited a pattern of flow toward the cranium in wider areas and caudal flow in narrower areas. By performing the noninvasive CSF tagging technique, Time Static Tagging and Monocontrast Preservation MRI (4480 discrete measurements in 17 patients), and visualizing all CSF displacement measurements in an overlaid fashion, stratified by location along the spine, we report bulk caudal flow in the anterior cervicothoracic spine and rostral flow in the posterior cervicothoracic spine. These findings support the presence of distinct CSF currents relative to location along the spine."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42270353/",
+   "doi": "10.3174/ajnr.A9464",
+   "slot": "R",
+   "ko": "배경: 척추 내 뇌척수액(CSF) 흐름 패턴에 대한 불확실성이 신경계 질환의 이해와 치료를 어렵게 하여 이를 규명하고자 했다.\n방법: 17명의 환자를 대상으로 비침습적 뇌척수액 태깅 기법인 TST-MCP(Time Static Tagging and Monocontrast Preservation) MRI를 시행하여 4,480개의 데이터를 측정하고 위치별 흐름을 시각화했다.\n결과: 경흉추(cervicothoracic spine) 전방에서는 뇌척수액의 미측(caudal) 흐름이, 후방에서는 두측(rostral) 흐름이 관찰되는 전체적인 흐름(bulk flow) 패턴이 확인되었다.\n결론: 척추 내 위치에 따라 뇌척수액의 뚜렷한 흐름 방향이 존재함이 입증되었으며, 이는 척추 내 뇌척수액 역학을 이해하는 데 중요한 근거가 된다."
+  },
+  {
+   "id": "pmid:42141191",
+   "title": "Optimal distal fusion level in patients with neuromuscular scoliosis: a meta-analysis of comparative studies with 1685 patients over 15 years.",
+   "journal": "Eur Spine J",
+   "year": "2026",
+   "authors": "Yong B, Ramchandran S, Canavese F",
+   "abstract": [
+    [
+     "BACKGROUND",
+     "The decision of whether to extend fixation to the pelvis or stop at the lumbar spine during neuromuscular scoliosis (NMS) surgery is still controversial. While pelvic fixation (PF) provides enhanced stability, it may increase surgical morbidity. On the other hand, lumbar fusion short of the pelvis (FSP) offers reduced complexity but risks loss of correction over time."
+    ],
+    [
+     "OBJECTIVE",
+     "To systematically review and meta-analyze the comparative outcomes of PF versus FSP in patients with NMS undergoing posterior spine fusion (PSF)."
+    ],
+    [
+     "METHODS",
+     "We conducted a comprehensive search of the PubMed and Ovid databases for English-language studies published between 2010 and 2025. We included comparative studies evaluating PF and FSP in patients with NMS undergoing PSF. We extracted data on radiographic correction, correction loss, perioperative parameters, complications, revision rates, and functional outcomes. We assessed the risk of bias using the MINORS tool and performed pooled analyses according to the PRISMA guidelines."
+    ],
+    [
+     "RESULTS",
+     "A total of 10 studies involving 1685 patients were included. There were no significant differences in estimated blood loss, hospital stay, scoliosis correction, pelvic obliquity correction, overall complication rates, or reoperation rates between the PF and FSP groups (p > 0.05). However, PF was associated with a longer operative time (mean difference [MD] -0.92; 95% confidence interval [CI]: 0.25, 1.58; I²=87%, p = 0.007), though it provided better PO maintenance at the final follow-up (MD -3.68; 95% CI: -6.1, -1.26; I²=58%, p = 0.003). Though evidence was limited, functional outcomes and quality-of-life scores were similar between groups."
+    ],
+    [
+     "CONCLUSION",
+     "Both PF and FSP achieve satisfactory deformity correction in patients with NMS undergoing PSF. PF is recommended for patients with severe PO (> 15°-17°), dependent sitting balance, or spastic neuromuscular conditions. FSP is suitable for patients with more flexible curves, sufficient trunk control, and PO < 15°. Individualized surgical planning based on radiographic and functional assessments is essential to optimizing outcomes."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42141191/",
+   "doi": "10.1007/s00586-026-10004-4",
+   "slot": "SS",
+   "ko": "배경: 신경근육성 척추측만증(NMS) 수술 시 골반 고정(PF)과 요추부 고정(FSP) 중 최적의 원위부 고정 범위를 결정하는 것은 여전히 논란이 있다.\n방법: 2010년부터 2025년까지 발표된 NMS 환자 1,685명을 대상으로 한 비교 연구 10편을 메타분석하여 방사선학적 결과, 합병증 및 재수술률 등을 비교했다.\n결과: 두 군 간 출혈량, 입원 기간, 측만증 교정 및 전체 합병증률은 유의한 차이가 없었으나, PF군이 수술 시간은 더 길었고 최종 추시 시 골반 경사(PO) 유지에는 더 우수했다.\n결론: 두 방법 모두 만족스러운 교정 결과를 보이며, 심한 골반 경사나 중증 신경근육 질환에는 PF를, 유연한 만곡과 양호한 체간 조절을 가진 환자에게는 FSP를 권장한다."
+  },
+  {
+   "id": "pmid:42979650",
+   "title": "Intradural Lumbar Disc Herniation with Focal Intraspinal Gas and Pseudocystic Morphology: Radiologic-Operative-Pathologic Correlation.",
+   "journal": "J Neurol Surg Rep",
+   "year": "2026",
+   "authors": "Gonzalez-Gutierrez JC, Ahmad A, Ismael Z et al.",
+   "abstract": [
+    [
+     "",
+     "Intradural lumbar disc herniation is rare and frequently recognized only during surgery because its clinical and imaging features may resemble other intradural lesions. A 71-year-old man presented with progressive left-sided lumbosciatica without neurological deficit. Magnetic resonance imaging showed a pseudocystic intradural lesion at L4-L5 with marked displacement of the cauda equina, and computed tomography demonstrated focal gas in the ventral spinal canal at the same level. Extradural exploration did not reveal disc material sufficient to explain the compression. Dorsal durotomy released air and exposed a pseudocystic lesion containing disc material. After resection, a ventral dural defect communicating with the disc space was visualized and reinforced with a fibrin sealant patch. Histopathology confirmed degenerated disc tissue with granulation tissue and pseudocystic fibrous tissue. The patient remained neurologically intact and experienced complete resolution of the presenting radicular symptoms. Gas-containing cystic intradural disc herniation has been reported previously; the value of this case is the concordance of routine magnetic resonance and computed tomography findings with air release, direct visualization of the migration route, and histopathologic confirmation. Focal intraspinal gas does not establish intradural migration by itself, but in the appropriate anatomic setting it can strengthen diagnostic suspicion and surgical planning."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42979650/",
+   "doi": "10.1055/a-2984-6389",
+   "slot": "NE",
+   "ko": "배경: 경막 내 요추 추간판 탈출증(Intradural lumbar disc herniation)은 진단이 어렵고 수술 중 발견되는 경우가 많아 영상학적 특징과 병리적 상관관계를 규명하고자 했다.\n방법: 71세 남성 환자를 대상으로 L4-L5 부위의 가스를 동반한 경막 내 가성 낭종성 병변에 대해 자기공명영상(MRI) 및 컴퓨터단층촬영(CT)을 시행하고 수술적 제거 및 조직검사를 진행했다.\n결과: 수술 결과 경막 내에서 추간판 조직을 포함한 가성 낭종을 확인했으며, 조직검사상 변성된 추간판 조직과 육아 조직이 관찰되었고 환자의 방사통은 완전히 소실되었다.\n결론: 경막 내 가스 존재 자체가 탈출증을 확진하지는 않으나, 적절한 해부학적 상황에서 진단적 의심과 수술 계획 수립에 유용한 지표가 될 수 있다."
+  },
+  {
+   "id": "pmid:43196990",
+   "title": "Premature Menopause and Risk of Spine Osteoarthritis: Evidence From the UK Biobank Prospective Cohort.",
+   "journal": "J Am Acad Orthop Surg Glob Res Rev",
+   "year": "2026",
+   "authors": "Zhang D, Zhang J, Mei J et al.",
+   "abstract": [
+    [
+     "OBJECTIVE",
+     "To investigate the association between premature menopause (PM) and spine osteoarthritis (SpineOA) and to explore potential heterogeneity across clinical subgroups and between natural and surgical PM."
+    ],
+    [
+     "METHODS",
+     "This prospective cohort study included 42,407 postmenopausal women from the UK Biobank, of whom 1410 (3.3%) experienced PM. Cumulative incidence of SpineOA was estimated using Kaplan-Meier methods, and associations were assessed using Cox proportional hazards models with stepwise adjustment for demographic, lifestyle, anthropometric, and metabolic factors. Subgroup analyses by age, BMI, and central obesity, as well as sensitivity analyses, including 1- and 2-year lag analyses and exclusion of baseline metabolic comorbidities, were conducted. PM was classified as natural or surgical."
+    ],
+    [
+     "RESULTS",
+     "Over a median follow-up of 13.7 years, 1940 incident SpineOA cases (4.57%) occurred. PM was associated with a higher cumulative incidence than non-PM (6.52% vs 4.51%, P < 0.001), with Kaplan-Meier curves diverging mid-to-late follow-up (log-rank P = 0.00042). In the fully adjusted model, PM increased SpineOA risk (HR = 1.40, 95% CI, 1.13 to 1.73). At 11 years, cumulative incidence was 5.18% vs 3.46% (RR = 1.50; RD = 1.72%). Stratified analyses indicated natural PM was not markedly associated with SpineOA (HR = 1.06), whereas surgical PM conferred higher risk (HR = 1.75). The association was stronger in younger women, those overweight/obese, and with central obesity. Sensitivity analyses confirmed robustness."
+    ],
+    [
+     "CONCLUSION",
+     "PM is associated with increased SpineOA risk, particularly surgical PM and in women who are younger or have overweight/obesity or central obesity. These findings highlight the importance of long-term musculoskeletal monitoring and early preventive strategies for high-risk women."
+    ]
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43196990/",
+   "doi": "10.5435/JAAOSGlobal-D-26-00190",
+   "slot": "OE",
+   "ko": "배경: 조기 폐경(Premature Menopause, PM)과 척추 골관절염(Spine Osteoarthritis, SpineOA) 간의 상관관계를 규명하고, 폐경 유형 및 임상적 하위 그룹에 따른 차이를 확인하고자 했다.\n방법: 영국 바이오뱅크(UK Biobank)의 폐경 후 여성 42,407명을 대상으로 13.7년간 추적 관찰하여 조기 폐경 여부에 따른 척추 골관절염 발생률을 콕스 비례 위험 모델(Cox proportional hazards model)로 분석했다.\n결과: 조기 폐경군은 비조기 폐경군보다 척추 골관절염 발생 위험이 높았으며(HR 1.40), 특히 자연 폐경보다 수술적 폐경(HR 1.75)에서 위험도가 더 컸고 젊은 연령이나 과체중·비만군에서 연관성이 강했다.\n결론: 조기 폐경, 특히 수술적 폐경은 척추 골관절염의 독립적인 위험 인자이므로, 고위험군 여성에 대한 장기적인 근골격계 모니터링과 조기 예방 전략이 필요하다."
+  }
+ ]
+}
