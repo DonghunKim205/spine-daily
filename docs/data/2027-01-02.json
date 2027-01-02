@@ -291,22 +291,37 @@
    "ko": "배경: 척추 손상(SCI) 환자에서 보행 훈련 전 경척추 전기 자극(transspinal stimulation)이 피질척수 흥분성(corticospinal excitability)에 미치는 영향을 규명하고자 했다.\n방법: 만성 척추 손상 환자 9명을 대상으로 40회의 세션을 통해 보행 훈련 전 경척추 전기 자극(30Hz)을 시행하였으며, 전경골근(TA)의 운동 유발 전위(MEP)와 가자미근 H-반사 등을 측정했다.\n결과: 능동적 기립 상태에서 자극을 받은 그룹은 전경골근 운동 유발 전위가 증가하고 보행 주기 중 생리학적 패턴과 유사한 위상 의존적 조절을 보였으며, 가자미근 H-반사에 대한 피질 신경 조절이 억제성으로 변화했다.\n결론: 보행 훈련 전 경척추 전기 자극은 만성 척추 손상 환자의 피질척수 흥분성과 척수 반사 회로의 피질 조절을 개선하여 건강한 사람과 유사한 신경학적 변화를 유도한다."
   },
   {
-   "id": "doi:10.1016/j.inat.2026.102415",
-   "title": "Contralateral retrograde flow diverter deployment for vertebral artery dissection after failed anterograde access: technical note",
-   "journal": "Interdisciplinary Neurosurgery",
-   "year": "2026",
-   "authors": "Yoo HD, Chung SY",
+   "id": "pmid:43260974",
+   "title": "Clinical efficacy of low-profile anterior cervical approach in anterior cervical discectomy and fusion.",
+   "journal": "Brain Spine",
+   "year": "2027",
+   "authors": "Wu T, Yan Q, Teng Y et al.",
    "abstract": [
     [
-     "",
-     "Objective Flow diverter deployment for vertebral artery (VA) dissecting aneurysms is typically performed via an anterograde ipsilateral approach, but this strategy may be unsafe or unfeasible in the presence of true lumen collapse or intraluminal thrombus. How and when to convert to a contralateral retrograde approach after failed anterograde access remains poorly defined. We report a case of contralateral retrograde flow diverter deployment and propose anatomical and procedural considerations for this conversion. Methods A 58-year-old woman with a right V4 dissecting aneurysm underwent elective flow diversion. After anterograde catheterisation failed because a dissected segment of the right VA could not be traversed and thrombus formed, a contralateral retrograde approach was performed via the left VA and basilar artery. A 3.5 × 25 mm Pipeline Embolization Device (PED; Medtronic, Irvine, California, USA) was deployed across the lesion. We considered vertebrobasilar junction angle, contralateral VA calibre, and basilar artery patency as practical anatomical considerations relevant to retrograde access. Results Retrograde PED deployment was technically successful. Postoperative MRI showed multifocal posterior-circulation embolic infarcts; the resulting alexia without agraphia and right visual-field defect improved. Follow-up angiography at 6 and 12 months demonstrated progressive reduction in aneurysm filling with preserved vertebrobasilar flow. The vertebrobasilar junction angle was approximately 76°. Conclusions Contralateral retrograde flow diverter deployment is an option when anterograde access to a VA dissecting aneurysm cannot be achieved, but it may be complicated by posterior-circulation thromboembolism, particularly when the ipsilateral VA contains thrombus. Pre-procedural anatomical assessment, confirmation of the antiplatelet response, and early recognition of anterograde failure are important considerations."
+     "INTRODUCTION",
+     "Comparative evidence among low-profile, conventional cage-plate, and zero-profile ROI-C constructs for anterior cervical discectomy and fusion (ACDF) remains limited."
+    ],
+    [
+     "RESEARCH QUESTION",
+     "To compare clinical and radiographic outcomes among three fixation constructs in one-to three-level ACDF."
+    ],
+    [
+     "MATERIAL AND METHODS",
+     "We retrospectively reviewed 136 consecutive patients who underwent one-to three-level ACDF between March 2023 and April 2024 using cage-plate, low-profile, or ROI-C fixation. Operative time, blood loss, clinical and radiographic outcomes, and complications were compared among groups."
+    ],
+    [
+     "RESULTS",
+     "All patients were followed up for at least 20 months. There were no statistically significant differences in preoperative data among these three groups. In two-level ACDF, the low-profile group had a shorter mean operative time than the cage-plate group (138.5 versus 170.4 min; Holm P = 0.016). NDI and JOA improved in all groups, without significant adjusted between-group differences at final follow-up. Low-profile fixation had greater adjusted final C2-C7 lordosis than cage-plate fixation (difference, 3.80°, Holm P = 0.034). Dysphagia was more frequent with cage-plate fixation at 3 months, 12 months, and final follow-up; no late dysphagia was recorded with low-profile fixation."
+    ],
+    [
+     "DISCUSSION AND CONCLUSION",
+     "In this cohort, low-profile fixation was associated with shorter operative time in two-level ACDF and greater final cervical lordosis than conventional cage-plate fixation. No late dysphagia was recorded in the low-profile group. These findings highlight the potential advantages of low-profile fixation, which merit confirmation in larger prospective studies accounting for baseline diagnosis and other relevant clinical and surgical factors."
     ]
    ],
-   "url": "https://doi.org/10.1016/j.inat.2026.102415",
-   "doi": "10.1016/j.inat.2026.102415",
-   "src": "Interdisciplinary Neurosurgery",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43260974/",
+   "doi": "10.1016/j.bas.2026.107786",
    "slot": "NE",
-   "ko": "배경: 척추동맥(VA) 박리성 동맥류 치료 시 순행적 접근이 불가능한 경우, 반대측 역행적 접근법의 적용 기준과 기술적 고려사항을 제시하고자 했다.\n방법: 순행적 접근 실패 후 좌측 척추동맥을 통해 역행적으로 파이프라인 색전 장치(PED)를 삽입한 58세 여성 환자의 증례를 분석했다.\n결과: 역행적 스텐트 삽입은 기술적으로 성공했으나 수술 후 다발성 후순환계 색전성 뇌경색이 발생했으며, 12개월 추적 관찰 결과 동맥류 충만은 점진적으로 감소했다.\n결론: 역행적 접근은 순행적 접근 실패 시 유효한 대안이나 혈전 색전증 위험이 있으므로, 사전 해부학적 평가와 항혈소판제 반응 확인이 필수적이다."
+   "ko": "배경: 전방 경추 유합술(ACDF)에서 로우 프로파일(low-profile) 고정 장치와 기존 케이지-플레이트 또는 ROI-C 장치 간의 임상 및 방사선학적 결과를 비교하고자 했다.\n방법: 1~3분절 ACDF를 시행한 136명의 환자를 대상으로 수술 시간, 출혈량, 임상 점수(NDI, JOA), 경추 전만각 및 연하곤란 발생률을 후향적으로 비교했다.\n결과: 2분절 ACDF에서 로우 프로파일 그룹은 케이지-플레이트 그룹보다 수술 시간이 짧았고, 최종 추적 관찰 시 경추 전만각이 더 컸으며, 장기적인 연하곤란 발생이 없었다.\n결론: 로우 프로파일 고정 장치는 수술 효율성과 경추 전만 유지에 유리하며 연하곤란 합병증을 줄일 수 있는 잠재적 장점이 있다."
   }
  ]
 }
