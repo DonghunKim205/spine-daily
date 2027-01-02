@@ -229,6 +229,10 @@ PN_TITLE_TERMS = [
     "ulnar nerve", "median nerve", "radial nerve", "peroneal nerve", "common fibular nerve", "sciatic nerve",
     "schwannoma*", "neurofibroma*", "nerve sheath tumo*", "neuroma*",
 ]
+# 뇌혈관(척추동맥 박리·동맥류 등) 논문: PubMed는 따로 검색해 빼고, Crossref는 제목으로 뺌
+NEUROVASC_TITLE = ["vertebral artery dissection", "vertebral artery aneurysm", "vertebral artery stenosis",
+                   "vertebral artery occlusion", "vertebral artery stent", "vertebrobasilar", "basilar artery", "flow diverter",
+                   "flow diversion", "intracranial aneurysm", "dissecting aneurysm"]
 NOT_SPINE_TITLE = ["spinocerebellar", "Friedreich", "vestibular schwannoma", "acoustic neuroma", "spinal anesthesia", "spinal anaesthesia", "spinal muscular atrophy",
                    "lumbar puncture", "lumbar plexus", "lumbar drain", "cervical cancer",
                    "uterine cervical"]
@@ -328,6 +332,8 @@ EXCLUDE_RULES_A.append(f"({REGION_ONLY} NOT {REGION_KEEP})")
 # 가려움(소양증)·아토피 피부염 연구는 '척수 후각' 등으로 걸려 들어와도 척추외과·통증 조절과 무관 → 뺌
 ITCH_TERMS = '(itch*[tiab] OR pruritus[tiab] OR pruritic[tiab] OR pruritogen*[tiab] OR "atopic dermatitis"[tiab] OR "Pruritus"[mh])'
 EXCLUDE_RULES_A.append(ITCH_TERMS)
+EXCLUDE_RULES_A.append("(" + " OR ".join(f'"{t}"[ti]' for t in NEUROVASC_TITLE)
+                       + ' OR "Vertebral Artery Dissection"[majr] OR "Vertebrobasilar Insufficiency"[majr] OR "Intracranial Aneurysm"[majr])')
 # 신경과·류마티스 내과 논문(다발경화증 등 탈수초 질환, 척추관절염)은 수술·골절·변형·압박성 척수병증을 다룰 때만 받음
 DEMYEL_TERMS = ('("Multiple Sclerosis"[mh] OR "multiple sclerosis"[tiab] OR "Neuromyelitis Optica"[mh] OR neuromyelitis[tiab]'
                 ' OR NMOSD[tiab] OR MOGAD[tiab] OR "Demyelinating Diseases"[mh] OR "transverse myelitis"[tiab]'
@@ -509,7 +515,7 @@ def spine_title_check():
     yes = re.compile("|".join(pat(t) for t in SPINE_TITLE_TERMS), re.I)
     pn = re.compile("|".join(pat(t) for t in PN_TITLE_TERMS), re.I)
     pn_no = re.compile("|".join(pat(t) for t in PN_NOT_TITLE), re.I)
-    no = re.compile("|".join(re.escape(t) for t in NOT_SPINE_TITLE), re.I)
+    no = re.compile("|".join(re.escape(t) for t in NOT_SPINE_TITLE + NEUROVASC_TITLE), re.I)
     return lambda title: bool(yes.search(title) or (pn.search(title) and not pn_no.search(title))) and not no.search(title)
 
 
